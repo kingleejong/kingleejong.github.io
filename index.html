@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<title>대왕실록</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="대왕실록 — 이종대왕이 날마다 적고, 선생님들이 날마다 꺼내 읽는 교실의 기록. 질의 실록, 지도사례 연재, 놀이 서고, 집현전.">
+<meta property="og:title" content="대왕실록">
+<meta property="og:description" content="교실을 지키는 하루치 기록. 이종대왕의 질의 실록, 지도사례 연재, 놀이 서고, 집현전 소식.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a teacher-author's home that should feel like an old royal record
+   IDEA 조선왕조실록 서책: 한지, 먹 계선, 인주 도장, 판심이 있는 펼친 책장
+   PICTURE 첫 화면의 펼친 실록 한 면, 오늘의 한 문장이 세로쓰기로 적힘
+   COLOUR 한지 #f1e8d4, 먹 #1c1a17, 인주 #b5301c, 쪽빛 #2b3d61
+   TYPE Song Myung 제목 + Gowun Batang 본문
+   LAYOUT 노트북: 왼쪽 제목·작가의 한줄, 오른쪽 넓은 책장 / 폰: 제목, 책장, 한줄 순 */
+:root{color-scheme:light dark;--bg:light-dark(#f1e8d4,#16140f);--paper:light-dark(#f8f2e4,#221f18);--ink:light-dark(#1c1a17,#ece3cf);--soft:light-dark(#5b5345,#b3a78f);--line:light-dark(#cbbd9f,#4a4232);--seal:light-dark(#b5301c,#d9553c);--jjok:light-dark(#2b3d61,#8fa6d6);--band:light-dark(#1c1a17,#0d0c09);--bandink:#efe5cf}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Gowun Batang",serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Song Myung",serif;font-weight:400;letter-spacing:-.01em;line-height:1.15;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+.top{background:var(--band);color:var(--bandink);padding-block:14px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--band);z-index:6}
+.top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Song Myung",serif;font-size:22px}
+.seal{display:inline-grid;place-items:center;width:38px;height:38px;background:var(--seal);color:#fff4e6;font-family:"Song Myung",serif;font-size:13px;line-height:1.05;text-align:center;border-radius:3px;box-shadow:inset 0 0 0 2px #fff4e6,inset 0 0 0 3px var(--seal)}
+nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:15px}
+nav a{text-decoration:none;opacity:.85;padding:6px 0}
+nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.title h1{font-size:clamp(56px,8vw,96px);line-height:1}
+.title .sub{color:var(--soft);margin:14px 0 26px;font-size:18px}
+.date{display:inline-flex;gap:10px;align-items:baseline;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 2px;font-size:15px}
+.date b{color:var(--seal);font-weight:700}
+.hanjul{margin-top:28px;background:var(--paper);border:1px solid var(--line);padding:22px 24px 20px;position:relative}
+.hanjul .k{font-size:14px;color:var(--seal);font-weight:700}
+.hanjul p{font-family:"Song Myung",serif;font-size:clamp(24px,2.6vw,30px);line-height:1.35;margin:8px 0 10px}
+.hanjul small{color:var(--soft);font-size:14px}
+.hanjul .stamp{position:absolute;right:18px;top:-16px;transform:rotate(-6deg)}
+.book{background:var(--paper);border:2px solid var(--ink);padding:10px;box-shadow:10px 10px 0 color-mix(in srgb,var(--ink) 14%,transparent);display:flex;flex-direction:column}
+.page{flex:1;display:grid;grid-template-columns:minmax(0,.6fr) 40px minmax(0,1.4fr);border:1px solid var(--ink);min-height:440px}
+.half{position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/7 - 1px),var(--line) calc(100%/7 - 1px) calc(100%/7));padding:22px 14px;display:flex;justify-content:center}
+.v{writing-mode:vertical-rl;text-orientation:upright;font-family:"Song Myung",serif;font-size:clamp(20px,2vw,26px);line-height:1.9;letter-spacing:.06em;max-height:400px}
+.v.small{font-family:"Gowun Batang",serif;font-size:16px;line-height:2.3;letter-spacing:.02em;color:var(--soft)}
+.v em{font-style:normal;color:var(--seal)}
+.spine{border-left:1px solid var(--ink);border-right:1px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0;font-size:13px;writing-mode:vertical-rl;letter-spacing:.3em}
+.spine i{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:10px solid var(--ink)}
+.bigseal{position:absolute;left:18px;bottom:22px;width:78px;height:78px;background:color-mix(in srgb,var(--seal) 88%,transparent);color:#fff4e6;display:grid;grid-template-columns:1fr 1fr;place-items:center;font-family:"Song Myung",serif;font-size:24px;padding:6px;transform:rotate(4deg);box-shadow:inset 0 0 0 3px #fff4e6;mix-blend-mode:multiply}
+.bookfoot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--soft);padding:10px 4px 0}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:24px}
+.sechead p{margin:0;color:var(--soft);max-width:44ch}
+.qa{background:var(--band);color:var(--bandink)}
+.qa .sechead{border-color:var(--bandink)}
+.qa .sechead p{color:#b9ad95}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.search input{flex:1 1 260px;font:16px "Gowun Batang",serif;padding:12px 14px;border:1px solid #6d6350;background:#24211b;color:var(--bandink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font:15px "Gowun Batang",serif;padding:9px 14px;border:1px solid #6d6350;background:transparent;color:var(--bandink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--seal);border-color:var(--seal)}
+.qlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:1px;background:#4a4232;border:1px solid #4a4232}
+.q{background:var(--band);padding:20px 22px}
+.q .tag{font-size:13px;color:#e6a08f}
+.q h3{font-size:22px;margin:6px 0 10px}
+.q p{margin:0;color:#d6cbb3;font-size:16px}
+.q .who{display:block;margin-top:12px;font-size:14px;color:#e6a08f}
+.empty{padding:24px;color:#b9ad95}
+.serial .wrap>.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.feature{border:2px solid var(--ink);background:var(--paper);padding:clamp(22px,3vw,36px)}
+.feature .ep{color:var(--seal);font-weight:700;font-size:15px}
+.feature h3{font-size:clamp(28px,3.2vw,38px);margin:8px 0 14px}
+.feature blockquote{margin:0 0 16px;padding-left:16px;border-left:3px solid var(--seal);font-size:17px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;padding:12px 20px;font-size:16px}
+.eps{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.eps li{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:16px 2px;border-bottom:1px solid var(--line)}
+.eps b{color:var(--seal);white-space:nowrap}
+.eps span{grid-column:2;color:var(--soft);font-size:15px}
+.shelf{background:color-mix(in srgb,var(--jjok) 10%,var(--bg))}
+.tabs{display:flex;gap:0;border:1px solid var(--jjok);width:max-content;max-width:100%;overflow-x:auto;margin-bottom:22px}
+.tabs button{font:16px "Gowun Batang",serif;padding:10px 18px;border:0;background:transparent;color:var(--jjok);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--jjok);color:var(--bg)}
+.spines{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px}
+.sp{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--jjok);padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;min-height:132px}
+.sp h3{font-size:22px}
+.sp span{font-size:14px;color:var(--soft)}
+.sp em{font-style:normal;margin-top:auto;font-size:14px;color:var(--jjok)}
+.books .wrap>.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cover{aspect-ratio:3/4.2;border:1px solid var(--ink);padding:16px 14px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.cover h3{font-size:clamp(19px,2vw,24px);line-height:1.25}
+.cover small{font-size:13px}
+.c1{background:var(--seal);color:#fff4e6}.c2{background:var(--jjok);color:#f1ecdf}.c3{background:var(--ink);color:var(--bg)}
+.talk{border:2px solid var(--ink);padding:24px;background:var(--paper)}
+.talk ul{margin:10px 0 18px;padding-left:20px}
+.talk .mail{font-size:16px;overflow-wrap:anywhere}
+.jobo .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;border-top:2px solid var(--ink)}
+.notice{padding:18px 20px 20px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.notice .t{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.notice .t b{color:var(--seal)}
+.notice .t span{color:var(--soft);white-space:nowrap}
+.notice h3{font-size:22px;margin:8px 0 6px}
+.notice p{margin:0;font-size:15px;color:var(--soft)}
+.jip{background:var(--jjok);color:#f1ecdf}
+.jip .sechead{border-color:#f1ecdf}
+.jip .sechead p{color:#cdd5e6}
+.jip .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px)}
+.motto{font-family:"Song Myung",serif;font-size:clamp(34px,4.4vw,52px);line-height:1.2;margin:0 0 14px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0 0}
+.facts div{border-top:1px solid #f1ecdf;padding-top:8px}
+.facts b{display:block;font-family:"Song Myung",serif;font-size:30px;font-weight:400}
+.facts span{font-size:14px;color:#cdd5e6}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#5a6b91;border:1px solid #5a6b91}
+.acts div{background:var(--jjok);padding:18px 20px}
+.acts h3{font-size:22px;margin-bottom:4px}
+.acts p{margin:0;font-size:15px;color:#d9dfeb}
+.lecture{margin-top:22px;background:#f1ecdf;color:#1c1a17;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.lecture h3{font-size:26px}
+.lecture p{margin:4px 0 0;font-size:15px;color:#5b5345}
+.lecture .btn{background:var(--seal);color:#fff4e6}
+.munan .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.munan form{background:var(--paper);border:2px solid var(--ink);padding:22px;display:grid;gap:12px}
+.munan label{font-size:15px;color:var(--soft)}
+.munan input,.munan textarea{width:100%;font:16px "Gowun Batang",serif;padding:11px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.munan textarea{min-height:110px;resize:vertical}
+.munan button{justify-self:start;font:16px "Gowun Batang",serif;padding:11px 20px;border:0;background:var(--seal);color:#fff4e6;cursor:pointer}
+.munan button:disabled{opacity:.5;cursor:default}
+.mstat{font-size:14px;color:var(--soft);min-height:1.4em;margin:0}
+.scroll-list{display:grid;gap:12px}
+.entry{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--seal);padding:14px 18px}
+.entry p{margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.entry small{color:var(--soft);font-size:14px}
+.entry.sample{border-left-color:var(--line)}
+@media(max-width:860px){.jip .grid,.munan .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.acts{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--band);color:#b9ad95;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.hero .wrap,.serial .wrap>.grid,.books .wrap>.grid{grid-template-columns:minmax(0,1fr)}.page{min-height:380px}nav{margin-left:0}}
+@media(max-width:520px){.page{grid-template-columns:minmax(0,.6fr) 28px minmax(0,1.4fr)}.half{padding:16px 6px}.v{font-size:18px;line-height:1.8;max-height:330px}.v.small{font-size:14px}.bigseal{width:58px;height:58px;font-size:18px;left:8px}.covers{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cover{padding:10px 8px}.cover h3{font-size:15px}nav{font-size:14px;gap:2px 12px}}
+@media(prefers-reduced-motion:no-preference){.hanjul .stamp{animation:press .6s ease-out .3s both}@keyframes press{from{transform:rotate(-6deg) scale(1.6);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}}
+</style>
+
+
+<style>img{max-width:100%}</style>
+</head>
+<body>
+<header class="top band"><div class="wrap">
+  <a class="logo" href="#top"><span class="seal">대왕<br>실록</span>대왕실록</a>
+  <nav>
+    <a href="#today">오늘의 실록</a><a href="#jobo">조보</a><a href="#qa">질의 실록</a><a href="#serial">지도사례 연재</a><a href="#shelf">놀이 서고</a><a href="#jiphyeonjeon">집현전</a><a href="#books">책</a><a href="#munan">문안록</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<section class="hero band" id="today"><div class="wrap">
+  <div class="title">
+    <h1>대왕실록</h1>
+    <p class="sub">교실을 지키는 하루치 기록.<br>이종대왕이 날마다 적고, 선생님들이 날마다 꺼내 읽는 곳.</p>
+    <div class="date"><span id="today-date">2026년 12월 8일 화요일</span><b>화분</b></div>
+    <div class="hanjul">
+      <span class="stamp seal">작가<br>한줄</span>
+      <div class="k">작가의 한줄</div>
+      <p>고치려 하지 말고, 주도권만.<br>남은 날은 출근만 하세요.</p>
+      <small>퇴근은 알아서 옵니다. — 이종대왕</small>
+    </div>
+  </div>
+  <figure class="book" style="margin:0">
+    <div class="page">
+      <div class="half">
+        <div class="v small">단단력 <em>오늘의 한 문장</em><br>화분 · 분리하는 날</div>
+        <div class="bigseal"><span>大</span><span>王</span><span>實</span><span>錄</span></div>
+      </div>
+      <div class="spine"><i></i>大王實錄<i></i></div>
+      <div class="half">
+        <div class="v">서투른 교사는<br>따르지 않는 한두 명에<br>집중하고,<br><em>훌륭한 교사는</em><br><em>나를 따르는 아이들에</em><br><em>집중한다.</em></div>
+      </div>
+    </div>
+    <figcaption class="bookfoot"><span>『단단력』 6월 23일 · 77일차</span><a href="#books">일력 보러 가기</a></figcaption>
+  </figure>
+</div>
+</section>
+
+<section class="jobo band" id="jobo" style="padding-top:0"><div class="wrap">
+  <div class="sechead" style="border:0;margin-bottom:12px"><h2>조보</h2><p>대왕실록과 집현전의 새 소식을 알립니다.</p></div>
+  <div class="list">
+    <article class="notice"><div class="t"><b>집현전</b><span>12월 11일 마감</span></div><h3>겨울 온라인 노릿말싸미</h3><p>역대 처음 겨울방학에 열리는 온싸미. 단단크루 선생님 중 특별 게스트를 모집합니다.</p></article>
+    <article class="notice"><div class="t"><b>집현전</b><span>11.25 ~ 12.25</span></div><h3>2027 신규 회원 모집</h3><p>교실을 널리 이롭게 할 선생님을 찾습니다. 인스타그램 프로필 링크에서 신청하세요.</p></article>
+    <article class="notice"><div class="t"><b>연수</b><span>2027년 2월</span></div><h3>15차시 온라인 직무연수</h3><p>단단경영 전 과정을 티처빌직무연수원에서 만납니다.</p></article>
+    <article class="notice"><div class="t"><b>책</b><span>2026년 9월</span></div><h3>『교사를 지키는 단단한 생활지도』</h3><p>100가지 교실 상황과 선제적 말하기 멘트를 담았습니다.</p></article>
+  </div>
+</div></section>
+
+<section class="qa band" id="qa"><div class="wrap">
+  <div class="sechead"><h2>질의 실록</h2><p>단단크루 톡방에서 오간 질문과 이종대왕의 답을 모았습니다. 새 질문은 지금처럼 톡방에 남겨 주세요.</p></div>
+  <div class="search">
+    <input id="q" type="search" placeholder="검색: 도난, 학부모, 인정하기…" aria-label="질의 검색">
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="qlist" id="qlist"></div>
+</div></section>
+
+<section class="serial band" id="serial"><div class="wrap">
+  <div class="sechead"><h2>지도사례 연재</h2><p>『교사를 지키는 단단한 생활지도』의 사례를 매주 한 편씩 꺼내 읽습니다.</p></div>
+  <div class="grid">
+    <article class="feature">
+      <div class="ep">이번 주 · 제3화</div>
+      <h3>혼낼수록 엇나가는 아이, 편을 바꿔야 답이 보입니다</h3>
+      <blockquote>“선생님은 너를 도와주려고 부른 거야. 솔직하게 인정해야 선생님도 힘을 써줄 수 있어.”</blockquote>
+      <p>체육 시간에 친구를 때린 아이, 보복을 두려워하는 아이. 둘 다 지키는 첫마디는 무엇일까요.</p>
+      <a class="btn" href="#serial">연재 읽기</a>
+    </article>
+    <ul class="eps">
+      <li><b>제2화</b>담임이라는 무거운 왕관, 잠시 내려놓아도 괜찮습니다<span>병가 다음 날, 교실은 생각보다 멀쩡합니다</span></li>
+      <li><b>제1화</b>몸 장난, 무조건 금지보다 강력한 조건부 허락의 마법<span>세게 때리지 않기, 누르지 않기, 중요한 곳 만지지 않기</span></li>
+      <li><b>다음 주</b>“야, 너 이리 와!” 소리쳐도 꿈쩍도 안 하는 아이<span>12월 15일 공개</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="shelf band" id="shelf"><div class="wrap">
+  <div class="sechead"><h2>놀이 서고</h2><p>판깔기 멘트와 함께 쓰는 교실놀이, 수업놀이, 유튜브 영상을 한 서가에 꽂아 두었습니다.</p></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="spines" id="spines"></div>
+</div></section>
+
+<section class="jip band" id="jiphyeonjeon"><div class="wrap">
+  <div class="sechead"><h2>집현전</h2><p>이종대왕이 이끄는 전국 단위 수업놀이 연구회입니다.</p></div>
+  <div class="grid">
+    <div>
+      <p class="motto">교실을<br>널리 이롭게 하라</p>
+      <p>놀이를 중심으로 에듀테크, 학급경영 분과까지. 현장 선생님들이 직접 만들고, 직접 써 보고, 나눕니다.</p>
+      <div class="facts">
+        <div><b>약 40명</b><span>전국의 연구 회원</span></div>
+        <div><b>1,600명+</b><span>여름 온싸미 신청</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="acts">
+        <div><h3>자료 개발</h3><p>학년·분과별 자료를 매주 한 번 이상 올립니다.</p></div>
+        <div><h3>정기모임</h3><p>한 달에 한 번 모여 놀이를 직접 해 보고 다듬습니다.</p></div>
+        <div><h3>노릿말싸미</h3><p>놀이 연수 축제. 라디오 듣듯 편안한 온라인 버전, 온싸미도 엽니다.</p></div>
+        <div><h3>박람회와 협업</h3><p>교육 박람회 부스를 운영하고 출판사와 함께 자료를 만듭니다.</p></div>
+      </div>
+      <div class="lecture">
+        <div><h3>집현전 강사단 출강</h3><p>교실놀이·수업놀이 연수, 학교로 찾아갑니다.</p></div>
+        <a class="btn" href="https://forms.gle/VSr1eX3xbES8PAA68">연수 신청하기</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="books band" id="books"><div class="wrap">
+  <div class="sechead"><h2>책</h2><p>매일의 기록이 책이 되었습니다.</p></div>
+  <div class="grid">
+    <div class="covers">
+      <div class="cover c1"><small>매일 미션 일력</small><h3>단단력</h3><small>이종대왕</small></div>
+      <div class="cover c2"><small>2025</small><h3>교사를 지키는 단단한 학급경영</h3><small>이종대왕</small></div>
+      <div class="cover c3"><small>2026 · 테크빌교육</small><h3>교사를 지키는 단단한 생활지도</h3><small>100가지 교실 상황</small></div>
+    </div>
+    <div class="talk">
+      <h3 style="font-size:28px">이종대왕</h3>
+      <p>20년 차 초등교사. 단단크루 6천 명과 매일 아침 교실을 지키는 힘을 나눕니다.</p>
+      <p class="mail">이메일 6943ljh0314@gmail.com<br>인스타그램 @king.leejong</p>
+      <a class="btn" href="mailto:6943ljh0314@gmail.com">협업 문의</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="munan band" id="munan"><div class="wrap">
+  <div class="sechead"><h2>문안록</h2><p>대왕께 올리는 안부 인사. 오늘 교실 이야기, 고마운 마음, 무엇이든 좋습니다.</p></div>
+  <div class="grid">
+    <div class="talk"><h3 style="font-size:26px">문안 올리기</h3><p>문안록은 곧 열립니다. 그동안은 인스타그램 @king.leejong 으로 안부를 전해 주세요.</p><span class="btn" style="opacity:.5">곧 열립니다</span></div>
+    <div class="scroll-list"><div class="entry sample"><p>첫 문안을 기다리고 있습니다.</p><small>문안록</small></div></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap"><span>대왕실록 · 이종대왕</span><span>무단 전재와 복제를 금합니다.</span></div></footer>
+
+<script>
+{
+const QA=[
+ {t:'도난·분실',h:'물건이 없어졌는데 범인을 모릅니다',a:'엎드리고 전체 인정하기, 다 함께 찾기, 단호한 경고, 피해 아이 위로. 여기까지가 선생님 몫입니다.',d:'12월 1일'},
+ {t:'다툼',h:'연필 하나를 서로 자기 거라고 웁니다',a:'둘 다 거짓말할 애들 아니다. 500원짜리 연필보다 중요한 건 배려다. 자, 누가 양보할래?',d:'12월 2일'},
+ {t:'학부모',h:'다른 반 아이에게 한 대 맞았는데 부모님께 연락해야 할까요',a:'얼굴에 상처, 병원 갈 정도, 지도했는데 반복될 때. 선생님도 자기 기준이 있어야 합니다.',d:'12월 7일'},
+ {t:'물건',h:'부서진 테이프 값을 이자 쳐서 갚으라고 합니다',a:'학생 물건의 주인은 부모입니다. 이자 받겠다고 부모님 동의서 받아 오라고 하세요.',d:'11월 24일'},
+ {t:'분리',h:'제가 없는 날 반이 무너졌어요',a:'아이들을 고친 게 아니라 주도권을 잡고 계신 겁니다. 강사 앞 모습이 아이들의 본성입니다.',d:'11월 18일'},
+ {t:'인정하기',h:'증인 10명을 세우고 1시간 만에 인정받았습니다',a:'그건 취조입니다. 이런 아이일수록 더 성실하게 판을 까세요. 도와주려고 부른 거다.',d:'11월 17일'}
+];
+const tags=['전체',...new Set(QA.map(x=>x.t))];let cur='전체';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const qi=document.getElementById('q'),ql=document.getElementById('qlist'),ch=document.getElementById('chips');
+ch.innerHTML=tags.map(t=>`<button type="button" aria-pressed="${t===cur}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+function renderQ(){const k=qi.value.trim();const r=QA.filter(x=>(cur==='전체'||x.t===cur)&&(!k||(x.h+x.a+x.t).includes(k)));
+ ql.innerHTML=r.length?r.map(x=>`<article class="q"><span class="tag">${esc(x.t)}</span><h3>${esc(x.h)}</h3><p>${esc(x.a)}</p><span class="who">이종대왕 답 · ${esc(x.d)}</span></article>`).join(''):'<div class="empty">찾는 질문이 아직 없습니다. 다른 낱말로 찾아보세요.</div>'}
+ch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.t;ch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderQ()});
+qi.addEventListener('input',renderQ);renderQ();
+
+const SHELF={
+ '교실놀이':[['애플바나나오렌지','판깔기 쇼츠 1편','전 학년'],['미션! 그리스 신화','2학기 첫날','중·고학년'],['사랑합니다 손님 모셔오기','판정개입 금지 판깔기','전 학년'],['폴짝 스피드 피구','체육 놀이','중·고학년'],['흡혈귀를 찾아라','비 오는 날','전 학년'],['미션 마피아','PPT 포함','고학년']],
+ '수업놀이':[['고고전진','개인전 복습','전 학년'],['딩고','개념 정리','전 학년'],['탑텐','단원 마무리','전 학년'],['단어대장','사회·과학 낱말','중·고학년'],['찢기빙고','수학 복습','저학년'],['천하통일 탑텐','학기말','전 학년']],
+ '유튜브':[['판깔기 멘트 모음','이종대왕 채널','영상'],['4원칙 첫날 멘트','새 학기','영상'],['놀이 규칙 세우기','판정개입 금지','영상'],['낙서를 기억해','개학식 루틴','영상']]
+};
+const tb=document.getElementById('tabs'),sp=document.getElementById('spines');let tab='교실놀이';
+tb.innerHTML=Object.keys(SHELF).map(k=>`<button role="tab" aria-selected="${k===tab}" data-k="${k}">${k}</button>`).join('');
+function renderS(){sp.innerHTML=SHELF[tab].map(([n,s,g])=>`<div class="sp"><h3>${esc(n)}</h3><span>${esc(s)}</span><em>${esc(g)}</em></div>`).join('')}
+tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.k;tb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));renderS()});
+renderS();
+
+const d=new Date(),w='일월화수목금토'[d.getDay()];
+document.getElementById('today-date').textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${w}요일`;
+}
+</script>
+
+</body>
+</html>
