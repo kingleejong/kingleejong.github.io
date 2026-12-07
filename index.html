@@ -129,6 +129,20 @@ a.cover:has(img) small,a.cover:has(img) h3{display:none}
 .talk{align-self:start;border:2px solid var(--ink);padding:24px;background:var(--paper)}
 .talk ul{margin:10px 0 18px;padding-left:20px}
 .talk .mail{font-size:16px;overflow-wrap:anywhere}
+.visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.count{border:2px solid var(--ink);background:var(--paper);padding:22px 24px;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+.count span{display:block;font-size:15px;color:var(--soft)}
+.count strong{font-family:"Song Myung",serif;font-weight:400;font-size:clamp(34px,4vw,46px);line-height:1.1;color:var(--seal)}
+.count p{grid-column:1/-1;margin:6px 0 0;font-size:15px;color:var(--soft)}
+#ol-form{display:flex;gap:8px;flex-wrap:wrap}
+#ol-form input{font:16px "Gowun Batang",serif;padding:11px 12px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:0;min-width:0}
+#ol-msg{flex:3 1 260px}#ol-name{flex:1 1 120px}
+#ol-form .btn{border:0;cursor:pointer;font-family:inherit;background:var(--seal);color:#fff4e6}
+#ol-form .btn:disabled{opacity:.5}
+.ol-note{margin:8px 0 0;font-size:15px;color:var(--soft);min-height:1em}
+.ol-list{list-style:none;margin:12px 0 0;padding:0;max-height:420px;overflow-y:auto}
+.ol-list li{padding:10px 2px;border-bottom:1px dashed var(--line);overflow-wrap:anywhere}
+.ol-list small{color:var(--soft);font-size:14px;margin-left:8px;white-space:nowrap}
 .jobo .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;border-top:2px solid var(--ink)}
 .notice{padding:18px 20px 20px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
 .notice .t{display:flex;justify-content:space-between;gap:10px;font-size:14px}
@@ -153,7 +167,7 @@ a.cover:has(img) small,a.cover:has(img) h3{display:none}
 .lecture h3{font-size:26px}
 .lecture p{margin:4px 0 0;font-size:15px;color:#5b5345}
 .lecture .btn{background:var(--seal);color:#fff4e6}
-@media(max-width:860px){.jip .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.visit-grid{grid-template-columns:minmax(0,1fr)}.jip .grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.acts{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--band);color:#b9ad95;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -169,7 +183,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <header class="top band"><div class="wrap">
   <a class="logo" href="#top"><span class="seal">대왕<br>실록</span>대왕실록</a>
   <nav>
-    <a href="#today">오늘의 실록</a><a href="#jobo">조보</a><a href="#qa">질의 실록</a><a href="#serial">지도사례 연재</a><a href="#shelf">놀이 서고</a><a href="#jiphyeonjeon">집현전</a><a href="#books">책</a>
+    <a href="#today">오늘의 실록</a><a href="#jobo">조보</a><a href="#qa">질의 실록</a><a href="#serial">지도사례 연재</a><a href="#shelf">놀이 서고</a><a href="#jiphyeonjeon">집현전</a><a href="#books">책</a><a href="#visit">다녀갑니다</a>
   </nav>
 </div></header>
 
@@ -291,6 +305,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p>20년 차 초등교사. 단단크루 6천 명과 매일 아침 교실을 지키는 힘을 나눕니다.</p>
       <p class="mail">이메일 6943ljh0314@gmail.com<br>인스타그램 @king.leejong</p>
       <a class="btn" href="mailto:6943ljh0314@gmail.com">협업 문의</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="visit band" id="visit"><div class="wrap">
+  <div class="sechead"><h2>다녀갑니다</h2><p id="visit-sub" style="word-break:keep-all">들르신 김에 한 줄 남겨 주세요. 인사 한마디면 충분합니다.</p></div>
+  <div class="visit-grid">
+    <div class="count" aria-live="polite">
+      <div><span>오늘</span><strong id="v-today">·</strong></div>
+      <div><span>모두</span><strong id="v-total">·</strong></div>
+      <p>분이 다녀가셨습니다</p>
+    </div>
+    <div class="oneline">
+      <form id="ol-form" hidden>
+        <input id="ol-msg" maxlength="80" placeholder="한 줄 남기기 (예: 오늘도 출근했습니다!)" aria-label="한 줄 남기기" required>
+        <input id="ol-name" maxlength="20" placeholder="이름 (선택)" aria-label="이름">
+        <button class="btn" type="submit">남기기</button>
+      </form>
+      <p class="ol-note" id="ol-note" role="status"></p>
+      <ul class="ol-list" id="ol-list"></ul>
     </div>
   </div>
 </div></section>
@@ -772,6 +806,60 @@ tb.innerHTML=Object.keys(SHELF).map(k=>`<button role="tab" aria-selected="${k===
 function renderS(){sp.innerHTML=SHELF[tab].map(([n,s,g,u,bd])=>{const t=u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(n)} 유튜브 영상 보기 (새 창)">${esc(n)}</a>`:esc(n);return `<div class="sp ${u?'on':'off'}"><h3>${t}</h3><span>${esc(s)}</span>${bd?`<a class="bd" href="${esc(bd)}" target="_blank" rel="noopener">보드 링크</a>`:''}<em>${esc(g)}<b>${u?'▶ 영상 보기':'영상 준비 중'}</b></em></div>`}).join('')}
 tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.k;tb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));renderS()});
 renderS();
+
+/* 방문자 수: abacus 무료 카운터 (한 브라우저당 하루 1번만 셈) */
+{
+ const NS='kingleejong.github.io',API='https://abacus.jasoncameron.dev';
+ const kst=new Date(Date.now()+9*3600e3).toISOString().slice(0,10).replace(/-/g,'');
+ let seen=null;try{seen=localStorage.getItem('dw-visit')}catch(_){}
+ const act=seen===kst?'get':'hit';
+ const num=k=>fetch(`${API}/${act}/${NS}/${k}`).then(r=>r.ok?r.json():{value:act==='get'?0:null}).then(j=>j.value);
+ Promise.all([num('total'),num('d-'+kst)]).then(([t,dd])=>{
+  if(t==null)throw 0;
+  document.getElementById('v-total').textContent=Number(t).toLocaleString('ko-KR');
+  document.getElementById('v-today').textContent=Number(dd||0).toLocaleString('ko-KR');
+  try{localStorage.setItem('dw-visit',kst)}catch(_){}
+ }).catch(()=>{document.querySelector('.count').hidden=true});
+}
+
+/* 한 줄 남기기: 구글폼으로 받고, 응답 시트에서 '숨김' 칸에 O 표시한 줄만 가림 */
+{
+ const OL={
+  form:'',     // 구글폼 응답 주소 (…/formResponse)
+  msgEntry:'', // "한 줄" 질문 entry 번호 (예: entry.123456)
+  nameEntry:'',// "이름" 질문 entry 번호
+  sheetCsv:''  // 웹에 게시한 응답 시트 CSV 주소
+ };
+ const f=document.getElementById('ol-form'),note=document.getElementById('ol-note'),list=document.getElementById('ol-list');
+ const mine=[];
+ const li=(m,n,ds)=>`<li>${esc(m)}<small>${esc(n||'익명')}${ds?' · '+esc(ds):''}</small></li>`;
+ if(!(OL.form&&OL.msgEntry))document.getElementById('visit-sub').textContent='찾아 주셔서 고맙습니다. 한 줄 남기는 자리는 곧 열립니다.';
+ if(OL.form&&OL.msgEntry){f.hidden=false;
+  f.addEventListener('submit',async e=>{e.preventDefault();
+   const m=document.getElementById('ol-msg').value.trim(),n=document.getElementById('ol-name').value.trim();
+   if(!m){note.textContent='한 줄만 적어 주세요.';return}
+   const b=f.querySelector('button');b.disabled=true;note.textContent='남기는 중…';
+   const fd=new FormData();fd.append(OL.msgEntry,m);if(OL.nameEntry)fd.append(OL.nameEntry,n);
+   try{await fetch(OL.form,{method:'POST',mode:'no-cors',body:fd});f.reset();note.textContent='고맙습니다. 잘 남겨졌습니다.';
+    list.insertAdjacentHTML('afterbegin',li(m,n,'방금'))}
+   catch(_){note.textContent='남기지 못했습니다. 잠시 뒤 다시 해 주세요.'}
+   b.disabled=false});
+ }
+ function parseCsv(t){const rows=[];let r=[],v='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+   if(q){if(c==='"'){if(t[i+1]==='"'){v+='"';i++}else q=false}else v+=c}
+   else if(c==='"')q=true;else if(c===','){r.push(v);v=''}
+   else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(v);rows.push(r);r=[];v=''}
+   else v+=c}
+  if(v||r.length){r.push(v);rows.push(r)}return rows}
+ if(OL.sheetCsv){fetch(OL.sheetCsv).then(r=>r.text()).then(t=>{
+  const [h,...rows]=parseCsv(t);if(!h)return;
+  const iM=h.findIndex(x=>x.includes('한 줄')),iN=h.findIndex(x=>x.includes('이름')),iH=h.findIndex(x=>x.includes('숨김'));
+  const ok=rows.filter(r=>r[iM]&&!(iH>=0&&(r[iH]||'').trim())).reverse().slice(0,100);
+  const md=s=>{const m=String(s).match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);return m?`${+m[2]}월 ${+m[3]}일`:''};
+  list.insertAdjacentHTML('beforeend',ok.map(r=>li(r[iM],iN>=0?r[iN]:'',md(r[0]))).join(''));
+ }).catch(()=>{})}
+}
 
 const d=new Date(),w='일월화수목금토'[d.getDay()];
 document.getElementById('today-date').textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${w}요일`;
