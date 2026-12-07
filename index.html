@@ -124,20 +124,7 @@ nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
 .lecture h3{font-size:26px}
 .lecture p{margin:4px 0 0;font-size:15px;color:#5b5345}
 .lecture .btn{background:var(--seal);color:#fff4e6}
-.munan .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:start}
-.munan form{background:var(--paper);border:2px solid var(--ink);padding:22px;display:grid;gap:12px}
-.munan label{font-size:15px;color:var(--soft)}
-.munan input,.munan textarea{width:100%;font:16px "Gowun Batang",serif;padding:11px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.munan textarea{min-height:110px;resize:vertical}
-.munan button{justify-self:start;font:16px "Gowun Batang",serif;padding:11px 20px;border:0;background:var(--seal);color:#fff4e6;cursor:pointer}
-.munan button:disabled{opacity:.5;cursor:default}
-.mstat{font-size:14px;color:var(--soft);min-height:1.4em;margin:0}
-.scroll-list{display:grid;gap:12px}
-.entry{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--seal);padding:14px 18px}
-.entry p{margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
-.entry small{color:var(--soft);font-size:14px}
-.entry.sample{border-left-color:var(--line)}
-@media(max-width:860px){.jip .grid,.munan .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.jip .grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.acts{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--band);color:#b9ad95;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -153,7 +140,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <header class="top band"><div class="wrap">
   <a class="logo" href="#top"><span class="seal">대왕<br>실록</span>대왕실록</a>
   <nav>
-    <a href="#today">오늘의 실록</a><a href="#jobo">조보</a><a href="#qa">질의 실록</a><a href="#serial">지도사례 연재</a><a href="#shelf">놀이 서고</a><a href="#jiphyeonjeon">집현전</a><a href="#books">책</a><a href="#munan">문안록</a>
+    <a href="#today">오늘의 실록</a><a href="#jobo">조보</a><a href="#qa">질의 실록</a><a href="#serial">지도사례 연재</a><a href="#shelf">놀이 서고</a><a href="#jiphyeonjeon">집현전</a><a href="#books">책</a>
   </nav>
 </div></header>
 
@@ -272,13 +259,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section class="munan band" id="munan"><div class="wrap">
-  <div class="sechead"><h2>문안록</h2><p>대왕께 올리는 안부 인사. 오늘 교실 이야기, 고마운 마음, 무엇이든 좋습니다.</p></div>
-  <div class="grid">
-    <div class="talk"><h3 style="font-size:26px">문안 올리기</h3><p>문안록은 곧 열립니다. 그동안은 인스타그램 @king.leejong 으로 안부를 전해 주세요.</p><span class="btn" style="opacity:.5">곧 열립니다</span></div>
-    <div class="scroll-list"><div class="entry sample"><p>첫 문안을 기다리고 있습니다.</p><small>문안록</small></div></div>
-  </div>
-</div></section>
 </main>
 
 <footer class="band"><div class="wrap"><span>대왕실록 · 이종대왕</span><span>무단 전재와 복제를 금합니다.</span></div></footer>
