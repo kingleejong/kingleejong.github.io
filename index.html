@@ -7,6 +7,16 @@
 <meta name="description" content="대왕실록 — 이종대왕이 날마다 적고, 선생님들이 날마다 꺼내 읽는 교실의 기록. 질의 실록, 지도사례 연재, 놀이 서고, 집현전.">
 <meta property="og:title" content="대왕실록">
 <meta property="og:description" content="교실을 지키는 하루치 기록. 이종대왕의 질의 실록, 지도사례 연재, 놀이 서고, 집현전 소식.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="대왕실록">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://kingleejong.github.io/">
+<meta property="og:image" content="https://kingleejong.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="대왕실록, 교실을 지키는 하루치 기록">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c1a17">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
@@ -20,12 +30,13 @@
 :root{color-scheme:light dark;--bg:light-dark(#f1e8d4,#16140f);--paper:light-dark(#f8f2e4,#221f18);--ink:light-dark(#1c1a17,#ece3cf);--soft:light-dark(#5b5345,#b3a78f);--line:light-dark(#cbbd9f,#4a4232);--seal:light-dark(#b5301c,#d9553c);--jjok:light-dark(#2b3d61,#8fa6d6);--band:light-dark(#1c1a17,#0d0c09);--bandink:#efe5cf}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Gowun Batang",serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Gowun Batang",serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:"Song Myung",serif;font-weight:400;letter-spacing:-.01em;line-height:1.15;margin:0}
 h2{font-size:clamp(30px,4vw,44px)}
+html{scroll-padding-top:80px}
 .top{background:var(--band);color:var(--bandink);padding-block:14px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--band);z-index:6}
 .top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
@@ -50,7 +61,7 @@ nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
 .v{writing-mode:vertical-rl;text-orientation:upright;font-family:"Song Myung",serif;font-size:clamp(20px,2vw,26px);line-height:1.9;letter-spacing:.06em;max-height:400px}
 .v.small{font-family:"Gowun Batang",serif;font-size:16px;line-height:2.3;letter-spacing:.02em;color:var(--soft)}
 .v em{font-style:normal;color:var(--seal)}
-.spine{border-left:1px solid var(--ink);border-right:1px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0;font-size:13px;writing-mode:vertical-rl;letter-spacing:.3em}
+.spine{border-left:1px solid var(--ink);border-right:1px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0;font-size:13px;writing-mode:vertical-rl;text-orientation:upright;flex-direction:row;letter-spacing:.3em;white-space:nowrap}
 .spine i{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:10px solid var(--ink)}
 .bigseal{position:absolute;left:18px;bottom:22px;width:78px;height:78px;background:color-mix(in srgb,var(--seal) 88%,transparent);color:#fff4e6;display:grid;grid-template-columns:1fr 1fr;place-items:center;font-family:"Song Myung",serif;font-size:24px;padding:6px;transform:rotate(4deg);box-shadow:inset 0 0 0 3px #fff4e6;mix-blend-mode:multiply}
 .bookfoot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--soft);padding:10px 4px 0}
@@ -183,10 +194,18 @@ a.cover:has(img) small,a.cover:has(img) h3{display:none}
 .lecture .btn{background:var(--seal);color:#fff4e6}
 @media(max-width:860px){.visit-grid{grid-template-columns:minmax(0,1fr)}.jip .grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.acts{grid-template-columns:minmax(0,1fr)}}
+.trail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--line);padding-top:clamp(22px,3vw,32px)}
+.trail a{display:flex;align-items:center;gap:14px;background:var(--paper);border:2px solid var(--ink);padding:14px 16px;color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.trail a:hover,.trail a:focus-visible{transform:translateY(-3px);box-shadow:5px 5px 0 color-mix(in srgb,var(--ink) 20%,transparent)}
+.tseal{flex:none;width:52px;height:52px;display:grid;place-items:center;background:var(--seal);color:#fff4e6;font-family:"Song Myung",serif;font-size:28px;box-shadow:inset 0 0 0 3px #fff4e6,0 0 0 1px var(--seal);transform:rotate(-4deg)}
+.tt{display:flex;flex-direction:column;min-width:0}.tt b{font-family:"Song Myung",serif;font-weight:400;font-size:20px}.tt small{font-size:13px;color:var(--soft)}.tt em{font-style:normal;font-size:13px;color:var(--jjok);overflow-wrap:anywhere}
+.trail a:hover .tt b,.trail a:focus-visible .tt b{color:var(--seal)}
+footer .sns{display:flex;gap:14px;align-items:center}footer .sns a{color:#b9ad95;display:inline-flex}footer .sns a:hover{color:#efe5cf}footer .sns svg{width:20px;height:20px}
+@media(max-width:860px){.trail{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--band);color:#b9ad95;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:860px){.hero .wrap,.serial .wrap>.grid,.books .wrap>.grid{grid-template-columns:minmax(0,1fr)}.page{min-height:380px}nav{margin-left:0}}
-@media(max-width:520px){.page{grid-template-columns:minmax(0,.6fr) 28px minmax(0,1.4fr)}.half{padding:16px 6px}.v{font-size:18px;line-height:1.8;max-height:330px}.v.small{font-size:14px}.bigseal{width:58px;height:58px;font-size:18px;left:8px}.covers{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cover{padding:10px 8px}.cover h3{font-size:15px}nav{font-size:14px;gap:2px 12px}}
+@media(max-width:520px){.page{grid-template-columns:minmax(0,.6fr) 28px minmax(0,1.4fr)}.half{padding:16px 6px}.v{font-size:18px;line-height:1.8;max-height:330px}.v.small{font-size:14px}.bigseal{width:58px;height:58px;font-size:18px;left:8px}.covers{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cover{padding:10px 8px}.cover h3{font-size:15px}.top{padding-block:8px}.top .wrap{gap:4px}nav{font-size:14px;gap:0 14px;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;flex:none}html{scroll-padding-top:96px}.spine{font-size:11px;letter-spacing:.15em;padding:10px 0}.spine i{border-left-width:5px;border-right-width:5px;border-top-width:7px}.spines{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sp{padding:12px 12px 10px;min-height:104px;gap:4px;border-top-width:4px}.sp h3{font-size:17px;line-height:1.3;word-break:keep-all}.sp span{font-size:13px}.sp em{font-size:13px;flex-wrap:wrap;gap:2px 8px}.sp b{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){.hanjul .stamp{animation:press .6s ease-out .3s both}@keyframes press{from{transform:rotate(-6deg) scale(1.6);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}}
 </style>
 
@@ -197,7 +216,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <header class="top band"><div class="wrap">
   <a class="logo" href="#top"><span class="seal">대왕<br>실록</span>대왕실록</a>
   <nav>
-    <a href="#today">오늘의 실록</a><a href="#jobo">조보</a><a href="#qa">질의 실록</a><a href="#serial">지도사례 연재</a><a href="#shelf">놀이 서고</a><a href="#jiphyeonjeon">집현전</a><a href="#books">책</a><a href="#visit">다녀갑니다</a>
+    <a href="#today">오늘의 실록</a><a href="#jobo">조보</a><a href="#qa">질의 실록</a><a href="#serial">지도사례 연재</a><a href="#shelf">놀이 서고</a><a href="#jiphyeonjeon">집현전</a><a href="#books">발자취</a><a href="#visit">다녀갑니다</a>
   </nav>
 </div></header>
 
@@ -206,7 +225,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="title">
     <h1>대왕실록</h1>
     <p class="sub">교실을 지키는 하루치 기록.<br>이종대왕이 날마다 적고, 선생님들이 날마다 꺼내 읽는 곳.</p>
-    <div class="date"><span id="today-date">2026년 12월 8일 화요일</span><b>화분</b></div>
+    <div class="date"><span id="today-date">2026년 12월 8일 화요일</span><b id="dan-tag">화분</b></div>
     <div class="hanjul">
       <span class="stamp seal">작가<br>한줄</span>
       <div class="k">작가의 한줄</div>
@@ -217,15 +236,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <figure class="book" style="margin:0">
     <div class="page">
       <div class="half">
-        <div class="v small">단단력 <em>오늘의 한 문장</em><br>화분 · 분리하는 날</div>
+        <div class="v small" id="dan-label">단단력 <em>오늘의 한 문장</em><br>화분 · 분리하는 날</div>
         <div class="bigseal"><span>大</span><span>王</span><span>實</span><span>錄</span></div>
       </div>
       <div class="spine"><i></i>大王實錄<i></i></div>
       <div class="half">
-        <div class="v">남은 20번의 출근은<br>고행이 아니라,<br><em>결승선으로 향하는</em><br><em>영광의 행진입니다.</em></div>
+        <div class="v" id="dan-text">남은 스무 번의 출근,<br>고생길이 아니라<br><em>결승선을 향한</em><br><em>당당한 행진입니다.</em></div>
       </div>
     </div>
-    <figcaption class="bookfoot"><span>『단단력』 12월 8일 · 174일차</span><a href="#books">일력 보러 가기</a></figcaption>
+    <figcaption class="bookfoot"><span id="dan-foot">『단단력』 12월 8일 · 174일차</span><a href="#books">일력 보러 가기</a></figcaption>
   </figure>
 </div>
 </section>
@@ -294,7 +313,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 
 <section class="books band" id="books"><div class="wrap">
-  <div class="sechead"><h2>책</h2><p>매일의 기록이 책이 되었습니다.</p></div>
+  <div class="sechead"><h2>발자취</h2><p>매일의 기록이 책이 되고, 영상과 글이 되었습니다.</p></div>
   <div class="grid">
     <div class="covers">
       <a class="cover c1" href="https://www.yes24.com/product/goods/178042058" target="_blank" rel="noopener" aria-label="『단단력』 예스24에서 보기"><small>매일 미션 일력</small><h3>단단력</h3><small>이종대왕</small><img src="https://image.yes24.com/goods/178042058/XL" alt="『단단력』 표지" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></a>
@@ -313,6 +332,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="mail">이메일 6943ljh0314@gmail.com<br>인스타그램 @king.leejong</p>
       <a class="btn" href="mailto:6943ljh0314@gmail.com">협업 문의</a>
     </div>
+  </div>
+  <div class="trail" aria-label="인스타그램, 유튜브, 블로그 바로가기">
+    <a href="https://instagram.com/king.leejong" target="_blank" rel="noopener"><span class="tseal">印</span><span class="tt"><b>인스타그램</b><small>매일 아침 단단한 한 줄</small><em>@king.leejong</em></span></a>
+    <a href="https://youtube.com/@kingleejong" target="_blank" rel="noopener"><span class="tseal">影</span><span class="tt"><b>유튜브</b><small>교실놀이·학급경영 영상</small><em>@kingleejong</em></span></a>
+    <a href="https://blog.naver.com/ljh6969" target="_blank" rel="noopener"><span class="tseal">記</span><span class="tt"><b>네이버 블로그</b><small>긴 호흡의 교실 기록</small><em>blog.naver.com/ljh6969</em></span></a>
   </div>
 </div></section>
 
@@ -338,7 +362,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 </main>
 
-<footer class="band"><div class="wrap"><span>대왕실록 · 이종대왕</span><span>무단 전재와 복제를 금합니다.</span></div></footer>
+<footer class="band"><div class="wrap"><span>대왕실록 · 이종대왕</span><span class="sns"><a href="https://instagram.com/king.leejong" target="_blank" rel="noopener" aria-label="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a><a href="https://youtube.com/@kingleejong" target="_blank" rel="noopener" aria-label="유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://blog.naver.com/ljh6969" target="_blank" rel="noopener" aria-label="네이버 블로그"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 8h8M8 12h5" stroke="currentColor" stroke-width="2"/></svg></a></span><span>무단 전재와 복제를 금합니다.</span></div></footer>
 
 <script>window.SERIAL_DATA=[{"no": 1, "title": "몸 장난, 무조건 금지보다 강력한 조건부 허락", "quote": "이 세 가지만 지킨다고 약속하면, 선생님은 계속 허락해 줄게.", "lead": "쉬는 시간마다 뒤엉켜 노는 아이들. ‘금지!’를 외치기 전에 선부터 그어 주세요.", "body": [{"h": "이런 장면, 익숙하시죠"}, "저학년·중학년 교실에서는 쉬는 시간마다 강아지들처럼 뒤엉켜 뒹구는 아이들을 만납니다. 다칠까 봐 당장 “몸 장난 금지!”를 외치고 싶지만, 몸을 부딪치며 노는 건 이 시기 아이들의 자연스러운 발달 특성입니다.", "넘치는 에너지를 완벽하게 막으려 들면 교사는 1년 내내 아이들의 본능과 싸우게 됩니다. 막을 수 없는 본능이라면, 억누르기보다 ‘조건부 허락’으로 선을 분명히 그어 주는 편이 현명합니다. 절대 안 되는 것 몇 가지만 정하고, 그 안의 자잘한 장난은 한 걸음 물러서서 넘어가 주는 여유가 필요합니다.", {"h": "1단계 · 1:1로 불러 공감하고, 조건을 건넵니다"}, "몸 장난이 심해지려는 찰나, 두 아이를 조용히 불러냅니다. 먼저 싸우는 게 아니라 노는 중인지 확인하고, 공감으로 말문을 엽니다.", {"q": "“선생님도 어릴 때 친구들이랑 몸으로 부딪치며 노는 거 정말 좋아했어. 그래서 무조건 막지 않고 웬만하면 허락해 주려고 해. 대신 조건이 있어.”"}, "그리고 책임의 무게를 얹습니다. 선을 넘어 누군가 다치면 둘의 몸 장난은 그날로 끝이라는 것, 그래서 딱 세 가지만 지키자는 것입니다.", {"q": "첫째, 세게 때리지 않기. 둘째, 체중을 실어 누르지 않기. 셋째, 중요한 곳 만지지 않기."}, "하나를 더 못 박아 둡니다. 좋아서 놀다가 한쪽이 기분 상했다고 달려와 이르는 건 받아 주지 않는다는 것. 그런 일이 생기면 둘 다 몸 장난 금지입니다. 감당이 안 되면 애초에 몸으로 놀지 말라고 분명히 말해 줍니다.", {"h": "2단계 · 반 전체에 ‘몸 장난 3원칙’을 선언합니다"}, "1:1 지도가 끝나면, 혹은 종이 친 직후 반 전체를 집중시키고 같은 기준을 공개합니다.", {"q": "“우리 반은 몸 장난을 조건부로 허락합니다. 선생님이 허락하는 건 놀이이지 폭력이 아닙니다. 약속을 어겨 누군가 다치면, 그 즉시 우리 반 몸 장난은 전면 금지입니다.”"}, "세 가지 원칙(세게 때리지 않기, 누르지 않기, 중요한 곳 만지지 않기)을 칠판에 적어 두고, ‘좋아서 놀았으면 기분 상하는 일도 둘이 책임진다’는 말로 마무리합니다.", {"h": "왜 이 방법이 통할까요"}, "아이들의 몸 장난을 교사가 매의 눈으로 일일이 감시하는 건 불가능에 가깝습니다. 조건부 허락은 교사가 통제력을 잃는 게 아니라, 오히려 큰 사고를 막는 가장 확실한 안전장치입니다. ‘이 선을 넘으면 우리가 누리던 자유를 잃는다’는 걸 아는 순간, 아이들은 교사가 보지 않아도 서로 조심합니다.", "완벽한 통제라는 환상은 내려놓고, 안전의 뼈대인 3원칙만 단단히 세워 두세요. 그 안에서 벌어지는 소소한 투닥거림은 지켜봐 주셔도 괜찮습니다. 선생님의 에너지는 지키고, 아이들에게는 스스로 조절하는 힘을 길러 주는 방법입니다."], "src": "『교사를 지키는 단단한 생활지도』 Part 3 ‘쉬는 시간’ 사례를 줄여 옮겼습니다. 전문과 더 많은 멘트는 책에서 만나 보세요."}, {"no": 0, "tag": "다음 회", "title": "“야, 너 일로 와!” 소리쳐도 꿈쩍도 안 하는 아이", "lead": "한 편씩 이어서 올립니다"}];</script>
 <script>
@@ -866,8 +890,213 @@ renderS();
   b.disabled=false});
 }
 
-const d=new Date(),w='일월화수목금토'[d.getDay()];
-document.getElementById('today-date').textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${w}요일`;
+const d=new Date(Date.now()+9*3600e3),w='일월화수목금토'[d.getUTCDay()];
+document.getElementById('today-date').textContent=`${d.getUTCFullYear()}년 ${d.getUTCMonth()+1}월 ${d.getUTCDate()}일 ${w}요일`;
+
+/* 단단력 오늘의 한 문장: 한국 시간 기준, 그날(주말·휴일엔 직전 수업일) 문장 */
+const DAN=["303|첫날엔 설렘 대신/포커페이스로./교실 한가운데에/원칙의 깃발을.",
+"304|오늘은 하나만/지키세요./아침 시간엔 조용히,/자기 할 일.",
+"305|아침 고요 하나만/붙잡아도/학급은 제 궤도에/오릅니다.",
+"306|첫 주를 버틴 선생님,/고생하셨습니다./마지막 시간은/함께 노는 시간으로.",
+"309|깃발을 꽂았다면/이제는 지키는 인내./집요함이/교실을 끌어올립니다.",
+"310|오늘은 아침 고요를/살짝 시험하는 날./성공도 실패도/모두 정답입니다.",
+"311|관성은 잔소리를,/의지는/원칙을/만듭니다.",
+"312|잘못을 털어놓는 일이/두려움이 아니라/박수받을/용기가 되도록.",
+"313|아쉬운 날일수록/준비한 놀이를./기분 좋은 예외가/마음을 엽니다.",
+"316|자리 바꾸는 날./설레는 혜택이자/교실을 다잡는/예리한 도구입니다.",
+"317|원칙이 아이들/목소리로 울릴 때/질서는 비로소/아이들의 것이 됩니다.",
+"318|학급경영은 기술보다/원칙을 지키는/집요함에서/나옵니다.",
+"319|교사는 단거리 선수가/아니라/한 해를 완주하는/마라토너입니다.",
+"320|금요일엔/화내지 마세요./화에 쓴 힘은/주말까지 물들입니다.",
+"323|월요일은 미는 날./주말이 끝났다는/선명한 신호를/보내 주세요.",
+"324|선생님이 잠시/비운 자리는/아이들이 스스로/서 볼 기회입니다.",
+"325|운전대 잡은 기사에게/참견이 없어야/버스가 안전합니다./교실도 그렇습니다.",
+"326|목요일엔/숨을 고르고/아이들 글에서/보람을 거두세요.",
+"327|약점을 지적하기보다/아이 스스로/찾아 말하게/해 보세요.",
+"330|원치 않는 자리에서도/빛을 잃지 않는/사람이 되자고/말해 주세요.",
+"331|3월의 성벽을/쌓으신 선생님,/오늘 퇴근길은/가볍게.",
+"401|4월의 목표는 하나,/3월보다 조금 더/잘 지켜지는/4원칙.",
+"402|지치지 않는/교사가/아이들에게는/가장 큰 선물입니다.",
+"403|학습지 백 장보다/4원칙이 먼저/떠오르면/4월은 천사가 됩니다.",
+"406|단톡방을 나가는/잠깐의 용기가/친구 모두를/지켜 냅니다.",
+"407|혼나는 데 익숙한/아이의 귀를 여는 건/호통이 아니라/따뜻한 한마디.",
+"408|선생님의 수고에/감사할 줄 알 때/아이는/한 뼘 자랍니다.",
+"409|입을 닫고/연필을 들면/아이들은 제 마음과/대화를 시작합니다.",
+"410|놀란 순간/화 대신 의연함을./그 선택은/평온한 주말로.",
+"413|남의 마음에/낸 상처는/반드시/나에게 돌아옵니다.",
+"414|한 아이의 문제는/몇 주 만에/생긴 게 아닙니다./선생님 탓이 아닙니다.",
+"415|비교는/관계를 시들게 하고/믿음은/열정을 깨웁니다.",
+"416|잔소리는/귀를 닫게 하고/일관된 원칙은/양심을 깨웁니다.",
+"417|오늘 참은/한 번의 화는/주말의 평화로/이어집니다.",
+"420|월요일,/오늘은 단호하게/한 번/밀어 보세요.",
+"421|한 명을 못 바꿔도/나머지가 원칙 안에/있다면 선생님은/이미 훌륭합니다.",
+"422|당연한 자유는/방종이 되고/감사하며 지킨 자유는/아이를 키웁니다.",
+"423|마법의 주문/“그럴 수 있어.”/너그러움이/모둠을 축제로.",
+"424|오늘은 확실히/당기는 날./발견한 좋은 순간을/아낌없이 칭찬하세요.",
+"427|뒷담화는/결국 나에게/돌아오는/부메랑입니다.",
+"428|내가 없는 곳의 일까지/자책하지 마세요./다만 다 안다는/신호는 주세요.",
+"429|배려를 당연함 대신/고마움으로 받을 때/관계는/따뜻해집니다.",
+"430|4월의/마지막 날입니다./버텨 오신 선생님께/깊은 존경을.",
+"501|오늘의 목표는 하나./화내지 않고/웃으며/하교시키기.",
+"506|연휴 뒤에도/흔들림 없는 원칙,/그것이 단단한/선생님의 증거입니다.",
+"507|필요한 건/순간의 폭발력이 아니라/학기 말까지 가는/지구력입니다.",
+"508|계획에 없던 놀이도/아이들의 진짜 모습이/만들어 낼 수/있습니다.",
+"511|재미있는 일만 하면/아이로 남고/해야 할 일을 해내면/어른이 됩니다.",
+"512|주도권 깜짝 테스트./성공해도 실패해도/주도권은/단단해집니다.",
+"513|4원칙을 지키는 모습이/선생님이 받고 싶은/가장 고운/카네이션입니다.",
+"514|금쪽이와 씨름 말고/“지금 몇 명이 어겨요”/숫자로/말해 보세요.",
+"515|오늘 지킨 4원칙은/일 년 내내/시들지 않는/카네이션이 됩니다.",
+"518|특별한 날보다/평범한 날/자리를 지키는 제자가/더 감동입니다.",
+"519|인정한 아이엔 박수,/지킨 아이엔 확신을./배려는/당연한 게 아닙니다.",
+"520|오늘부터 사흘,/선생님을/지켜 주는/연습을 합니다.",
+"521|잘했더라도/오늘은 주도권을/한 번 더/단단히 다지는 날.",
+"522|긴 연휴 앞입니다./오늘은/절대/화내지 마세요.",
+"526|자주 바꿔 준 자리는/권리가 아니라/수업에 충실할 때/누리는 혜택입니다.",
+"527|생색은/부끄러운 자랑이 아니라/감사를 가르치는/교육입니다.",
+"528|피로가 쌓이는/목요일,/에너지를 아끼는/영리한 하루를.",
+"529|넉넉한 칭찬은/그 칭찬에 어울리는/사람이 되고 싶게/만듭니다.",
+"601|오늘의 행동은/내일의 기억이 되고/선생님의 기록은/생기부가 됩니다.",
+"602|선생님의 수첩에는/실수도 남고/숨은 장점도/보석처럼 남습니다.",
+"604|선생님이 적고 싶은 건/완벽함이 아니라/실수 뒤의/용기입니다.",
+"605|선생님의 수첩은/감시 장부가 아니라/보석을 담는/보물 지도입니다.",
+"608|지울 수 없는 기록도/솔직한 인정이/성장의 발자국으로/바꿉니다.",
+"609|모든 걸 통제할 수/있다는 환상을/버려야/교사가 삽니다.",
+"610|백 번의 잔소리보다/칠판에 붙인/한 줄이/더 힘이 셉니다.",
+"611|한 차시의 완벽보다/큰 흐름을 보세요./선생님이 지치지 않아야/아이들도 행복합니다.",
+"612|말없이 원칙을/지켜 온/조용한 영웅들을/칭찬해 주세요.",
+"615|완벽한 학생이 아니라/한 번이라도/고치려는 제자를/기다립니다.",
+"616|민원도/예고 없는 사고입니다./절차대로 의연하게,/마음은 분리하세요.",
+"617|즐거운 40분 뒤에는/보이지 않는/선생님의 밤이/있습니다.",
+"618|선생님의 집중을/지켜 주는 일은/더 좋은 수업을 받을/나의 권리입니다.",
+"619|선생님을 향한/작은 배려에/칭찬과 기록으로/답해 주세요.",
+"622|교실은 선생님/혼자가 아니라/아이들의 호응으로/만들어집니다.",
+"623|따르지 않는 한두 명/보다 따라오는/아이들에게/마음을 쏟으세요.",
+"624|당연해 보이는/수고 뒤의 헌신을/당당히/보여 주세요.",
+"625|숨을 고르고/아이들 글에서 보람을./미숙한 표현에는/의연하게.",
+"626|금요일엔/화내지 말자./금쪽이는 주말이면/초기화된다.",
+"629|아이들에게/정확히 부탁하세요./“선생님의 명예를/지켜 다오.”",
+"630|교실의 평화는/다 통제할 때가 아니라/핵심에 집중할 때/찾아옵니다.",
+"701|7월은 1학기를/매듭짓고/2학기를 정하는/중요한 달입니다.",
+"702|기록의 빈칸은/아이가 스스로 채울/성장의 자리로/남겨 두세요.",
+"703|낮은 점수에서 출발해/한 시간마다 조금씩./마지막은/놀이로 마무리.",
+"706|약속을 지키는/교사 곁에는/배려하는 제자가/어울립니다.",
+"707|서류는 완벽보다/기한 안에 완수./반려는 실패가 아니라/길 안내입니다.",
+"708|베푼 혜택을/당당히 보여 주세요./배려는/당연한 게 아닙니다.",
+"709|배려가 통제로/바뀌는 건/한순간임을/알려 주세요.",
+"710|칠판에/동그라미 세 개./잔소리보다/힘이 셉니다.",
+"713|축제가 될지/복습이 될지는/아이들의 태도가/정합니다.",
+"714|방학 열흘 전,/담임의 무게를 내려놓고/한 발 물러선/참관자가 되어 보세요.",
+"715|칠판 위 즐거움은/원칙을 어기면/한 글자씩/사라집니다.",
+"716|진도가 끝난/교과서는/훌륭한/미술 재료가 됩니다.",
+"720|남은 날은/기강보다/‘4그’ 주문으로/마음을 지키세요.",
+"721|방학 숙제는/4원칙을/집에서도/지켜 보기.",
+"722|1학기 중 딱 하루,/아이들이 선생님께/행복을 선물하는/날을 정해 보세요.",
+"723|누린 행복이/당연하지 않았음을/웃으며/떠올리는 시간.",
+"724|오늘은/열 번 되뇌세요./“오늘 하루,/화내지 말자.”",
+"727|방학에 준비한 수업이/지친 2학기의/선생님을/살립니다.",
+"821|2학기는 리셋입니다./다 잡으려 말고/4원칙에만/집중하세요.",
+"824|허공 잔소리 대신/한 명 한 명에게/짧고/정확하게.",
+"825|놀이는/당연한 권리가 아니라/지켜서 얻는/선물입니다.",
+"826|원칙은/엄격하게,/베풂은/시원하게.",
+"827|아침 고요를 다시/시험하는 날./성공도 실패도/모두 정답입니다.",
+"828|2학기에도/놀이를 할지,/선택은/여러분의 몫입니다.",
+"831|이번 주는 4원칙이/습관으로 앉도록./집요함이/교실을 끌어올립니다.",
+"901|단톡방을 나온 아이는/선생님이/끝까지 돕겠다고/약속해 주세요.",
+"902|수업 자료는/하늘에서 떨어지지/않습니다./선생님의 시간입니다.",
+"903|목요일은/에너지 다이어트 날./힘을 빼면/아이들이 몰입합니다.",
+"904|칭찬은/아끼는 것이 아니라/전략적인/투자입니다.",
+"907|자리 바꾸는 날./흔들리는 교실을/새 대열로/다잡아 보세요.",
+"908|치료보다/예방 주사가/백 배/낫습니다.",
+"909|먼저 베풀고/약속을 지키면/아이들도 약속을/어길 명분이 없습니다.",
+"910|목소리를/아낄수록/원칙에/무게가 실립니다.",
+"911|오늘 한 번/참으면/주말 48시간이/평화롭습니다.",
+"914|직접 꾸짖기보다/가상의 선배 이야기로/스스로/돌아보게 하세요.",
+"915|금쪽이가 그대로여도/교실이 돌아간다면/선생님은/이미 이긴 겁니다.",
+"916|가끔 찾아오는/깜짝 선물이/더 오래/기억됩니다.",
+"917|다시 한번,/“그럴 수 있어.”/너그러움이/모둠을 살립니다.",
+"918|칭찬은/아낄수록 귀한 게/아니라 쓸수록/보물이 됩니다.",
+"921|연휴 앞 한 주는/전략적으로/조금/느슨하게.",
+"922|모두를 한 잣대로/재지 마세요./오늘은/핵심 행동 하나에만.",
+"923|연휴 앞 사실상 불금./오늘의 인내가/며칠의 평화를/지켜 줍니다.",
+"928|연휴 뒤 월요일은/가르치는 날이 아니라/되찾는/날입니다.",
+"929|주도권/깜짝 테스트./망설임 없이,/단호하게.",
+"930|소란했던 9월의/마지막 날./지켜 오신 선생님께/깊은 존경을.",
+"1001|선생님 입은 쉬고/아이들 손이/움직이는/하루.",
+"1002|긴 주말 앞 불금./돌발 상황은/다음 주 이야깃거리로/웃어넘기세요.",
+"1006|연휴 뒤엔/뒷담화 지도로/한 주를/밀며 시작하세요.",
+"1007|아침의 자유가/당연하지 않음을/오늘은/생색내 보세요.",
+"1008|크리스마스까지/쉼 없는 구간 앞,/오늘은/전략적 휴식.",
+"1012|무심코 내뱉는 불평이/선생님의 열정을/멈추게 할 수/있다고 알려 주세요.",
+"1013|금쪽이 지도는/고치는 일이 아니라/맞춰 가는/일입니다.",
+"1014|선생님은 우리를/배려하는데 우리는?/그 물음이/교실을 데웁니다.",
+"1015|오늘의 게이지는/몇 퍼센트일까요./백까지 채우는/작은 기적을.",
+"1016|지시 대신/선택권을 넘기면/책임도/아이들의 몫이 됩니다.",
+"1019|“오늘부터/자리 안 바꿉니다.”/주도권/깜짝 테스트.",
+"1020|분리할 것은 분리하되/주도권을 흔드는 일엔/예외 없이/단호하게.",
+"1021|민망함은 내려놓고/선생님의 수고를/당당히/알려 주세요.",
+"1022|수업 일수 75%를/넘었습니다./이제 결승선이/보이는 구간입니다.",
+"1023|사고는 일어나는 것이라/미리 정해 두면/마음이/덜 흔들립니다.",
+"1026|누군가를 아프게 하는/사람만은/되지 말자고/가르쳐 주세요.",
+"1027|진도는 묶고 압축해/선생님의 힘을/아끼는 데/쓰세요.",
+"1028|이제/선생님의 수첩이/기록을/시작합니다.",
+"1029|숨을 고르고/아이들 글에서/11월을 버틸/힘을 얻으세요.",
+"1030|금요일의 의연함은/가장 남는/마음/투자입니다.",
+"1102|생기부는/선생님의 소설이 아니라/아이들이 써 온/행동의 기록입니다.",
+"1103|학교는 선생님 없이도/돌아가지만/선생님의 삶은/나 없이 멈춥니다.",
+"1104|진도 스퍼트의 11월,/중심을 잡는 무기는/수업의/주도권입니다.",
+"1105|빡빡한 11월일수록/목요일엔/선생님의 힘을/먼저 지키세요.",
+"1106|화는 예상 못 한/일에서 옵니다./모든 사고를/미리 예약해 두세요.",
+"1109|남에게 피해를 주면/생기부에/어떻게 남을지/함께 생각해 보세요.",
+"1110|인정하지 않는 습관은/생기부에/어떻게 남을지/함께 생각해 보세요.",
+"1111|손 들지 않고/말하는 습관은/생기부에/어떻게 남을까요.",
+"1112|아침 고요를/지키지 않으면/생기부에/어떻게 남을까요.",
+"1113|4원칙을 끝까지/지킨 아이는/품격 있는 학생으로/기록됩니다.",
+"1116|생기부가 정해지는/실전 기록 주간,/월요일을/힘 있게 밀어 주세요.",
+"1117|모든 걸 내 탓으로/여기는 건 착함이/아닙니다./툭툭 털고 돌아오세요.",
+"1118|선생님의 생색은/아이들의/감사 근육을/기르는 훈련입니다.",
+"1119|한 차시의 완벽보다/효율적인 압축을./선생님이 지치지 않아야/아이들도 행복합니다.",
+"1120|생기부라는/마법 지팡이 앞에선/누구나/주인공이 되고 싶지요.",
+"1123|유종의 미를/강조하고/12월의 자유를/약속할 때입니다.",
+"1124|주도권엔 사자처럼,/나머지엔/방학 기다리는/부처처럼.",
+"1125|계획에 없던 놀이도/끝까지 지키는 태도가/만들어 낼 수/있습니다.",
+"1126|최고의 교사는/자신이 없어도/교실이 빛나게 하는/사람입니다.",
+"1127|결승선이 선명합니다./오늘 목표는 하나,/화내지 않고/웃으며 하교.",
+"1130|자리 바꾸기는/선생님의 일관성을/증명하는/경영입니다.",
+"1201|결승선이 가까울수록/교사의 말은 짧게,/아이들의 행동은/신중하게.",
+"1202|축제가 될지/복습이 될지는/오직 아이들의/태도로 정해집니다.",
+"1203|오늘부터 스무 날,/단기 계약으로 온 듯/낯선 눈으로/교실을 보세요.",
+"1204|12월은/출근만 하면/오늘의 미션/끝입니다.",
+"1207|진흙탕 싸움 대신/언덕 위에서/망원경으로 바라보는/여유를.",
+"1208|남은 스무 번의 출근,/고생길이 아니라/결승선을 향한/당당한 행진입니다.",
+"1209|아이들을/웃게 하는 교사가/아이들의 마음을/얻습니다.",
+"1210|빨리 달릴/필요 없습니다./건강하게 완주하면/그게 금메달입니다.",
+"1211|‘4그’ 주문은/세상으로 나갈/아이들에게/단단한 갑옷이 됩니다.",
+"1214|칠판 위 하고픈 일,/오늘부터는/태도에 따라/매일 할 수도.",
+"1215|출근하고 퇴근하는 것,/그것만으로도/선생님은 충분히/잘하고 있습니다.",
+"1216|결승선 열흘 앞./무거운 책임은 내려놓고/교실을 바라보는/참관자가 되세요.",
+"1217|교사가 평온하면/교실은/쉼터가/됩니다.",
+"1218|각 잡는 수업은/한두 시간,/나머지는 준비된/활동에 맡기세요.",
+"1221|정성이 클수록/담기는 마음도/깊어집니다.",
+"1222|비우는 건/버리는 게 아니라/소중한 것을 채울/자리를 만드는 일.",
+"1223|교사는 소방관이 아니라/불씨가 안 생기게/판을 짜는/설계자입니다.",
+"1224|한 해 교실을/온기로 채운 선생님이/아이들의 가장 큰/크리스마스 선물입니다.",
+"1228|2학기 중 딱 하루,/아이들이 선생님께/행복을 선물하는/날입니다.",
+"1229|새 선생님의 원칙을/존중하는 모습이/가르친 이의 품격을/완성합니다.",
+"1230|배운 원칙대로/잘 살아가는 것이/제자의/참된 도리입니다.",
+"1231|무사히 여기까지/와 주셔서/진심으로/고맙습니다."];
+{
+ const k=new Date(Date.now()+9*3600e3),y=k.getUTCFullYear(),md=(k.getUTCMonth()+1)*100+k.getUTCDate();
+ let i=0;
+ if(y>2026)i=DAN.length-1;
+ else if(y==2026)DAN.forEach((r,j)=>{if(+r.split('|')[0]<=md)i=j});
+ const [ds,txt]=DAN[i].split('|'),m=Math.floor(ds/100),dd=ds%100,wd=new Date(2026,m-1,dd).getDay();
+ const T=[,'월밀','화분','수생','목힘','금당'][wd],N=[,'미는 날','분리하는 날','생색내는 날','힘 빼는 날','당기는 날'][wd];
+ const ls=txt.split('/'),h=Math.max(1,ls.length-2);
+ document.getElementById('dan-text').innerHTML=ls.map((x,j)=>j<h?x:`<em>${x}</em>`).join('<br>');
+ document.getElementById('dan-label').innerHTML=`단단력 <em>오늘의 한 문장</em><br>${T} · ${N}`;
+ const tg=document.getElementById('dan-tag');tg.textContent=T;tg.hidden=!(y==2026&&+ds==md);
+ document.getElementById('dan-foot').textContent=`『단단력』 ${m}월 ${dd}일 · ${i+1}일차`;
+}
 }
 
 /* 지도사례 연재: SERIAL 맨 앞이 최신 화 */
