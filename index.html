@@ -131,10 +131,10 @@ body:has(.reader[open]){overflow:hidden}
 .shelf{background:color-mix(in srgb,var(--jjok) 10%,var(--bg))}
 .shelfhint{margin:0 0 12px;font-size:15px;color:var(--soft)}
 .shelfbar{display:flex;justify-content:space-between;align-items:center;gap:14px 20px;flex-wrap:wrap;margin-bottom:16px}.shelfbar .shelfhint{margin:0;flex:1 1 280px}
-.madeball{display:inline-flex;align-items:center;gap:8px;padding:4px 2px;font-size:15px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);white-space:nowrap}
-.madeball:hover,.madeball:focus-visible{color:var(--seal);border-color:var(--seal)}.madeball:focus-visible{outline:2px solid var(--seal);outline-offset:3px}
-.mb-ball{width:20px;height:20px;flex:none}
-.sp .pg{position:relative;z-index:1;align-self:flex-start;font-size:13px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}.sp .pg:hover{color:var(--seal)}
+.madeball{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;font-family:"Song Myung",serif;font-size:19px;letter-spacing:.02em;color:var(--seal);text-decoration:none;border-left:4px solid var(--seal);background:color-mix(in srgb,var(--seal) 9%,transparent);white-space:nowrap;transition:background .15s}
+.madeball:hover,.madeball:focus-visible{background:color-mix(in srgb,var(--seal) 16%,transparent)}.madeball:hover .mb-go,.madeball:focus-visible .mb-go{transform:translateX(3px)}.madeball:focus-visible{outline:2px solid var(--seal);outline-offset:3px}.mb-go{display:inline-block;transition:transform .15s}
+.mb-ball{width:28px;height:28px;flex:none}
+.sp .pg{position:relative;z-index:1;align-self:flex-start;font-size:13px;color:var(--seal);text-decoration:underline;text-underline-offset:3px}.sp .pg:hover{color:var(--seal)}
 /* 서책 두 권: 선장본 표지(꿰맨 실, 사주쌍변 광곽, 제첨, 낙관) */
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2vw,22px);max-width:900px;margin-bottom:28px}
 /* 한지 서책 표지: 사주쌍변 광곽, 먹색 제목, 인주 한자, 고른 책에 낙관 */
@@ -406,7 +406,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="sechead"><h2>놀이 서고</h2><p>교실에서 직접 해 본 놀이와 미술 활동을 한 서가에 꽂아 두었습니다. 이름을 누르면 유튜브 영상이 열립니다.</p></div>
   <div class="shelfbar">
     <p class="shelfhint">세 권의 서책이 있습니다. 표지를 눌러 교실놀이, 수업놀이, 미술활동을 바꿔 펼쳐 보세요.</p>
-    <a class="madeball" href="https://shop.teacherville.co.kr/goods/view?no=1199418" target="_blank" rel="noopener"><svg class="mb-ball" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="4"/><path d="M8 26c10 6 38 6 48 0M8 38c10-6 38-6 48 0M32 5c-9 12-9 42 0 54" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>판정개입금지 피구공 보러가기 →</a>
+    <a class="madeball" href="https://shop.teacherville.co.kr/goods/view?no=1199418" target="_blank" rel="noopener"><svg class="mb-ball" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="4"/><path d="M8 26c10 6 38 6 48 0M8 38c10-6 38-6 48 0M32 5c-9 12-9 42 0 54" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>판정개입금지 피구공 보러가기 <span class="mb-go" aria-hidden="true">→</span></a>
   </div>
   <div class="tabs" role="tablist" id="tabs" aria-label="놀이 서책 고르기"></div>
   <div class="spines" id="spines"></div>
