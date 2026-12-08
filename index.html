@@ -131,12 +131,10 @@ body:has(.reader[open]){overflow:hidden}
 .shelf{background:color-mix(in srgb,var(--jjok) 10%,var(--bg))}
 .shelfhint{margin:0 0 12px;font-size:15px;color:var(--soft)}
 .shelfbar{display:flex;justify-content:space-between;align-items:center;gap:14px 20px;flex-wrap:wrap;margin-bottom:16px}.shelfbar .shelfhint{margin:0;flex:1 1 280px}
-.madeball{position:relative;display:flex;align-items:center;gap:12px;padding:10px 46px 10px 12px;border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:-6px;background:var(--paper);color:var(--ink);text-decoration:none;box-shadow:4px 4px 0 color-mix(in srgb,var(--seal) 35%,transparent);transition:transform .15s,box-shadow .15s}
-.madeball:hover,.madeball:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 color-mix(in srgb,var(--seal) 45%,transparent)}.madeball:focus-visible{outline:3px solid var(--seal);outline-offset:3px}
-.mb-ball{width:44px;height:44px;flex:none;color:var(--ink)}
-.mb-t{display:flex;flex-direction:column;line-height:1.25}.mb-t small{font-size:12.5px;color:var(--soft)}.mb-t b{font-family:"Song Myung",serif;font-weight:400;font-size:22px;letter-spacing:.06em}.mb-t em{font-style:normal;font-size:13.5px;color:var(--seal);font-weight:700}
-.mb-seal{position:absolute;right:10px;top:50%;width:28px;height:36px;margin-top:-18px;display:grid;place-items:center;font-family:"Song Myung",serif;font-size:12px;line-height:1.1;text-align:center;color:#fff4e6;background:var(--seal);box-shadow:inset 0 0 0 2px #fff4e6;transform:rotate(5deg)}
-@media(max-width:520px){.madeball{width:100%}}
+.madeball{display:inline-flex;align-items:center;gap:8px;padding:4px 2px;font-size:15px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);white-space:nowrap}
+.madeball:hover,.madeball:focus-visible{color:var(--seal);border-color:var(--seal)}.madeball:focus-visible{outline:2px solid var(--seal);outline-offset:3px}
+.mb-ball{width:20px;height:20px;flex:none}
+.sp .pg{position:relative;z-index:1;align-self:flex-start;font-size:13px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}.sp .pg:hover{color:var(--seal)}
 /* 서책 두 권: 선장본 표지(꿰맨 실, 사주쌍변 광곽, 제첨, 낙관) */
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2vw,22px);max-width:900px;margin-bottom:28px}
 /* 한지 서책 표지: 사주쌍변 광곽, 먹색 제목, 인주 한자, 고른 책에 낙관 */
@@ -408,11 +406,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="sechead"><h2>놀이 서고</h2><p>교실에서 직접 해 본 놀이와 미술 활동을 한 서가에 꽂아 두었습니다. 이름을 누르면 유튜브 영상이 열립니다.</p></div>
   <div class="shelfbar">
     <p class="shelfhint">세 권의 서책이 있습니다. 표지를 눌러 교실놀이, 수업놀이, 미술활동을 바꿔 펼쳐 보세요.</p>
-    <a class="madeball" href="https://shop.teacherville.co.kr/goods/view?no=1199418" target="_blank" rel="noopener" aria-label="이종대왕이 직접 만든 놀이공, 쌤동네에서 보기 (새 창)">
-      <svg class="mb-ball" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#f8f2e4" stroke="currentColor" stroke-width="3"/><path d="M8 26c10 6 38 6 48 0M8 38c10-6 38-6 48 0M32 5c-9 12-9 42 0 54" fill="none" stroke="#b5301c" stroke-width="2.6" stroke-linecap="round"/></svg>
-      <span class="mb-t"><small>이종대왕이 직접 만든</small><b>놀이공</b><em>쌤동네에서 보기 →</em></span>
-      <span class="mb-seal" aria-hidden="true">親<br>製</span>
-    </a>
+    <a class="madeball" href="https://shop.teacherville.co.kr/goods/view?no=1199418" target="_blank" rel="noopener"><svg class="mb-ball" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="4"/><path d="M8 26c10 6 38 6 48 0M8 38c10-6 38-6 48 0M32 5c-9 12-9 42 0 54" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>판정개입금지 피구공 보러가기 →</a>
   </div>
   <div class="tabs" role="tablist" id="tabs" aria-label="놀이 서책 고르기"></div>
   <div class="spines" id="spines"></div>
@@ -2337,7 +2331,7 @@ const SHELF={
 const tb=document.getElementById('tabs'),sp=document.getElementById('spines');let tab='교실놀이';
 const HZ={'교실놀이':'敎室遊戲','수업놀이':'授業遊戲','미술활동':'美術活動'};
 tb.innerHTML=Object.keys(SHELF).map(k=>`<button type="button" role="tab" aria-selected="${k===tab}" data-k="${k}" aria-label="${k} ${SHELF[k].length}편"><span class="stamp2" aria-hidden="true">펼침</span><span class="tt">${k}</span><span class="hz" aria-hidden="true">${HZ[k]||''}</span><span class="n" aria-hidden="true"><b>${SHELF[k].length}</b>편</span></button>`).join('');
-function renderS(){sp.innerHTML=SHELF[tab].map(([n,s,g,u,bd,bl])=>{const t=u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(n)} 유튜브 영상 보기 (새 창)">${esc(n)}</a>`:esc(n);return `<div class="sp ${u?'on':'off'}"><h3>${t}</h3><span>${esc(s)}</span>${bd?`<a class="bd" href="${esc(bd)}" target="_blank" rel="noopener">${esc(bl||'보드 링크')}</a>`:''}<em>${esc(g)}<b>${u?'▶ 영상 보기':'영상 준비 중'}</b></em></div>`}).join('')}
+function renderS(){sp.innerHTML=SHELF[tab].map(([n,s,g,u,bd,bl])=>{const t=u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(n)} 유튜브 영상 보기 (새 창)">${esc(n)}</a>`:esc(n);return `<div class="sp ${u?'on':'off'}"><h3>${t}</h3><span>${esc(s)}</span>${bd?`<a class="bd" href="${esc(bd)}" target="_blank" rel="noopener">${esc(bl||'보드 링크')}</a>`:''}${/피구/.test(n)?'<a class="pg" href="https://shop.teacherville.co.kr/goods/view?no=1199418" target="_blank" rel="noopener">판정개입금지 피구공</a>':''}<em>${esc(g)}<b>${u?'▶ 영상 보기':'영상 준비 중'}</b></em></div>`}).join('')}
 tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.k;tb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));renderS()});
 renderS();
 
