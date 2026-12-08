@@ -131,21 +131,19 @@ body:has(.reader[open]){overflow:hidden}
 .shelf{background:color-mix(in srgb,var(--jjok) 10%,var(--bg))}
 .shelfhint{margin:0 0 12px;font-size:15px;color:var(--soft)}
 /* 서책 두 권: 선장본 표지(꿰맨 실, 사주쌍변 광곽, 제첨, 낙관) */
-.tabs{display:grid;grid-template-columns:1fr 1fr;max-width:640px;margin-bottom:28px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:6px 0}
-/* 붓글씨 목차: 큰 제목 두 개를 먹선 사이에, 고른 쪽에 인주 밑줄과 낙관 */
-.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 10px 14px;border:0;background:none;color:var(--ink);font-family:"Song Myung",serif;cursor:pointer;text-align:center;opacity:.7;transition:opacity .15s}
-.tabs button+button{border-left:1px solid var(--ink)}
-.tabs button .tt{padding:0 6px;font-size:clamp(30px,4vw,42px);line-height:1.2;letter-spacing:.02em}
-.tabs button[aria-selected=true] .tt{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--seal) 28%,transparent) 62% 90%,transparent 90%)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,22px);max-width:620px;margin-bottom:28px}
+/* 한지 서책 표지: 사주쌍변 광곽, 먹색 제목, 인주 한자, 고른 책에 낙관 */
+.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 14px 18px;border:3px solid var(--ink);outline:1px solid var(--ink);outline-offset:-9px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .26 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font-family:"Song Myung",serif;cursor:pointer;text-align:center;opacity:.8;transition:opacity .15s,box-shadow .15s}
+.tabs button .tt{font-size:clamp(26px,3.2vw,34px);line-height:1.2;letter-spacing:.04em}
 .tabs button .hz{font-size:13px;letter-spacing:.35em;color:var(--seal)}
 .tabs button .n{font-family:"Gowun Batang",serif;font-size:14px;color:var(--soft)}
 .tabs button .n b{font-size:20px;font-weight:700;margin-right:2px}
-.tabs button .stamp2{position:absolute;right:10px;top:12px;width:30px;height:30px;display:none;place-items:center;font-size:11px;line-height:1.05;color:#fff4e6;background:var(--seal);box-shadow:inset 0 0 0 2px #fff4e6;transform:rotate(6deg)}
-.tabs button[aria-selected=true]{opacity:1}
+.tabs button .stamp2{position:absolute;right:14px;bottom:14px;width:30px;height:30px;display:none;place-items:center;font-size:11px;line-height:1.05;color:#fff4e6;background:var(--seal);box-shadow:inset 0 0 0 2px #fff4e6;transform:rotate(6deg)}
+.tabs button[aria-selected=true]{opacity:1;background-color:light-dark(#f6efdd,#2a261d);box-shadow:6px 6px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
 .tabs button[aria-selected=true] .stamp2{display:grid}
-.tabs button[aria-selected=false]:hover{opacity:.9}
-.tabs button:focus-visible{outline:3px solid var(--seal);outline-offset:-3px}
-@media(max-width:520px){.tabs button{padding:14px 4px 12px}.tabs button .hz{letter-spacing:.2em;font-size:12px}.tabs button .stamp2{width:24px;height:24px;font-size:9px;right:6px;top:6px}}
+.tabs button[aria-selected=false]:hover{opacity:.92}
+.tabs button:focus-visible{outline:3px solid var(--seal);outline-offset:3px}
+@media(max-width:520px){.tabs button{padding:18px 6px 14px}.tabs button .hz{letter-spacing:.2em;font-size:12px}.tabs button .stamp2{width:24px;height:24px;font-size:9px;right:11px;bottom:11px}}
 .spines{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px}
 /* 놀이 카드: 실록 판식 한 장(이중 테두리, 한지 결, 판심 어미) */
 .sp{position:relative;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .26 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:-6px;padding:26px 18px 16px;display:flex;flex-direction:column;gap:6px;min-height:140px}
@@ -381,7 +379,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="shelf band" id="shelf"><div class="wrap">
   <div class="sechead"><h2>놀이 서고</h2><p>교실에서 직접 해 본 놀이를 한 서가에 꽂아 두었습니다. 놀이 이름을 누르면 유튜브 영상이 열립니다.</p></div>
-  <p class="shelfhint">교실놀이와 수업놀이, 두 권이 꽂혀 있습니다. 제목을 눌러 바꿔 펼쳐 보세요.</p>
+  <p class="shelfhint">두 권의 서책이 있습니다. 표지를 눌러 교실놀이와 수업놀이를 바꿔 펼쳐 보세요.</p>
   <div class="tabs" role="tablist" id="tabs" aria-label="놀이 서책 고르기"></div>
   <div class="spines" id="spines"></div>
 </div></section>
