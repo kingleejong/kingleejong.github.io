@@ -158,8 +158,12 @@ a.cover:has(img) small,a.cover:has(img) h3{display:none}
 .count span{display:block;font-size:15px;color:var(--soft)}
 .count strong{font-family:"Song Myung",serif;font-weight:400;font-size:clamp(34px,4vw,46px);line-height:1.1;color:var(--seal)}
 .count p{grid-column:1/-1;margin:6px 0 0;font-size:15px;color:var(--soft)}
-.ol-frame{border:2px solid var(--ink);background:#fff;height:430px;overflow:hidden}
-.ol-frame iframe{width:100%;height:100%;border:0;display:block}
+#ol-form{display:flex;gap:8px;flex-wrap:wrap}
+#ol-form input{font:16px "Gowun Batang",serif;padding:11px 12px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:0;min-width:0}
+#ol-msg{flex:3 1 260px}#ol-name{flex:1 1 120px}
+#ol-form .btn{border:0;cursor:pointer;font-family:inherit;background:var(--seal);color:#fff4e6}
+#ol-form .btn:disabled{opacity:.5}
+.ol-note{margin:8px 0 0;font-size:15px;color:var(--soft);min-height:1em}
 .count[hidden]{display:none}
 .ol-list{list-style:none;margin:12px 0 0;padding:0;max-height:420px;overflow-y:auto}
 .ol-list li{padding:10px 2px;border-bottom:1px dashed var(--line);overflow-wrap:anywhere}
@@ -345,7 +349,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p>분이 다녀가셨습니다</p>
     </div>
     <div class="oneline">
-      <div class="ol-frame"><iframe id="ol-iframe" title="한 줄 남기기" loading="lazy" src="https://docs.google.com/forms/d/e/1FAIpQLScX5I1nGmVZToViRBBhc1Cg4B4nRfcEtGcAtpdCdseJYU6NLg/viewform?embedded=true">불러오는 중…</iframe></div>
+      <form id="ol-form">
+        <input id="ol-msg" maxlength="80" placeholder="한 줄 남기기 (예: 오늘도 출근했습니다!)" aria-label="한 줄 남기기" required>
+        <input id="ol-name" maxlength="20" placeholder="이름 (선택)" aria-label="이름">
+        <button class="btn" type="submit">남기기</button>
+      </form>
+      <p class="ol-note" id="ol-note" role="status"></p>
       <ul class="ol-list" id="ol-list"></ul>
     </div>
   </div>
@@ -845,7 +854,7 @@ renderS();
  }).catch(()=>{document.querySelector('.count').hidden=true});
 }
 
-/* 한 줄 남기기: 구글폼(삽입)으로 받고, 응답 시트를 읽어 보여 줌. 시트에 '숨김' 열을 만들고 O를 적은 줄은 가림 */
+/* 한 줄 남기기: 사이트 입력칸 → 뒤에서 구글폼으로 제출, 응답 시트를 읽어 보여 줌. 시트에 '숨김' 열을 만들고 O를 적은 줄은 가림 */
 {
  const SHEET='https://docs.google.com/spreadsheets/d/1RLmuF3rKL16aN-twWl0K_79Hdk2RAxY88DI24-mMD6w/gviz/tq?tqx=out:csv&gid=1067524102';
  const list=document.getElementById('ol-list');
@@ -867,7 +876,18 @@ renderS();
   list.innerHTML=ok.map(r=>li(r[iM],iN>=0?r[iN]:'',md(r[0]))).join('');
  }).catch(()=>{});
  load();
- let n=0;document.getElementById('ol-iframe').addEventListener('load',()=>{if(++n>1)setTimeout(load,2500)});
+ const FORM='https://docs.google.com/forms/d/e/1FAIpQLScX5I1nGmVZToViRBBhc1Cg4B4nRfcEtGcAtpdCdseJYU6NLg/formResponse';
+ const E_MSG='entry.1518430132',E_NAME='entry.396763364'; // 구글폼 질문 번호 ("한 줄", "이름")
+ const f=document.getElementById('ol-form'),note=document.getElementById('ol-note');
+ f.addEventListener('submit',async e=>{e.preventDefault();
+  const m=document.getElementById('ol-msg').value.trim(),nm=document.getElementById('ol-name').value.trim();
+  if(!m){note.textContent='한 줄만 적어 주세요.';return}
+  const b=f.querySelector('button');b.disabled=true;note.textContent='남기는 중…';
+  const fd=new FormData();fd.append(E_MSG,m);fd.append(E_NAME,nm);
+  try{await fetch(FORM,{method:'POST',mode:'no-cors',body:fd});f.reset();note.textContent='고맙습니다. 잘 남겨졌습니다.';
+   list.insertAdjacentHTML('afterbegin',li(m,nm,'방금'))}
+  catch(_){note.textContent='남기지 못했습니다. 잠시 뒤 다시 해 주세요.'}
+  b.disabled=false});
 }
 
 const d=new Date(Date.now()+9*3600e3),w='일월화수목금토'[d.getUTCDay()];
