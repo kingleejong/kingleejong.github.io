@@ -84,6 +84,22 @@ nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
 .btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;padding:12px 20px;font-size:16px}
 .eps{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .eps li{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:16px 2px;border-bottom:1px solid var(--line)}
+.eps li.on{cursor:pointer}.eps li.on:hover h4,.eps li.on:focus-visible h4{color:var(--seal)}
+.eps h4{margin:0;font:inherit;font-weight:700}
+.feature .btn{border:0;cursor:pointer;font-family:inherit}
+.feature h3{cursor:pointer}
+.reader{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 40px);padding:0;border:2px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:12px 12px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.reader::backdrop{background:color-mix(in srgb,#1c1a17 62%,transparent)}
+.reader .rhead{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(20px,4vw,44px);background:var(--paper);border-bottom:1px solid var(--line)}
+.reader .ep{color:var(--seal);font-weight:700;font-size:15px}
+.rclose{font:15px "Gowun Batang",serif;background:transparent;color:var(--ink);border:1px solid var(--ink);padding:6px 12px;cursor:pointer}
+.reader h3{font-family:"Song Myung",serif;font-weight:400;font-size:clamp(26px,3.4vw,36px);line-height:1.35;margin:22px clamp(20px,4vw,44px) 6px}
+.rbody{padding:0 clamp(20px,4vw,44px);font-size:17.5px;line-height:1.95}
+.rbody h5{font:700 17px "Gowun Batang",serif;color:var(--jjok);margin:30px 0 8px;padding-top:12px;border-top:1px dashed var(--line)}
+.rbody p{margin:0 0 14px}
+.rbody blockquote{margin:6px 0 16px;padding:10px 16px;border-left:3px solid var(--seal);background:color-mix(in srgb,var(--seal) 6%,transparent)}
+.rsrc{margin:26px clamp(20px,4vw,44px) 28px;padding-top:12px;border-top:2px solid var(--ink);font-size:14px;color:var(--soft)}
+body:has(.reader[open]){overflow:hidden}
 .eps b{color:var(--seal);white-space:nowrap}
 .eps span{grid-column:2;color:var(--soft);font-size:15px}
 .shelf{background:color-mix(in srgb,var(--jjok) 10%,var(--bg))}
@@ -231,22 +247,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 
 <section class="serial band" id="serial"><div class="wrap">
-  <div class="sechead"><h2>지도사례 연재</h2><p>『교사를 지키는 단단한 생활지도』의 사례를 매주 한 편씩 꺼내 읽습니다.</p></div>
-  <div class="grid">
-    <article class="feature">
-      <div class="ep">이번 주 · 제3화</div>
-      <h3>혼낼수록 엇나가는 아이, 편을 바꿔야 답이 보입니다</h3>
-      <blockquote>“선생님은 너를 도와주려고 부른 거야. 솔직하게 인정해야 선생님도 힘을 써줄 수 있어.”</blockquote>
-      <p>체육 시간에 친구를 때린 아이, 보복을 두려워하는 아이. 둘 다 지키는 첫마디는 무엇일까요.</p>
-      <a class="btn" href="#serial">연재 읽기</a>
-    </article>
-    <ul class="eps">
-      <li><b>제2화</b>담임이라는 무거운 왕관, 잠시 내려놓아도 괜찮습니다<span>병가 다음 날, 교실은 생각보다 멀쩡합니다</span></li>
-      <li><b>제1화</b>몸 장난, 무조건 금지보다 강력한 조건부 허락의 마법<span>세게 때리지 않기, 누르지 않기, 중요한 곳 만지지 않기</span></li>
-      <li><b>다음 주</b>“야, 너 이리 와!” 소리쳐도 꿈쩍도 안 하는 아이<span>12월 15일 공개</span></li>
-    </ul>
-  </div>
+  <div class="sechead"><h2>지도사례 연재</h2><p>『교사를 지키는 단단한 생활지도』의 사례를 한 편씩 꺼내 읽습니다. 제목을 누르면 전문이 열립니다.</p></div>
+  <div class="grid" id="serialGrid"></div>
 </div></section>
+<dialog class="reader" id="reader" aria-labelledby="readerTitle">
+  <div class="rhead"><span class="ep" id="readerEp"></span><button type="button" class="rclose" id="readerClose" aria-label="닫기">닫기 ✕</button></div>
+  <h3 id="readerTitle"></h3>
+  <div class="rbody" id="readerBody"></div>
+  <p class="rsrc" id="readerSrc"></p>
+</dialog>
 
 <section class="shelf band" id="shelf"><div class="wrap">
   <div class="sechead"><h2>놀이 서고</h2><p>교실에서 직접 해 본 놀이를 한 서가에 꽂아 두었습니다. 놀이 이름을 누르면 유튜브 영상이 열립니다.</p></div>
@@ -839,6 +848,30 @@ renderS();
 const d=new Date(),w='일월화수목금토'[d.getDay()];
 document.getElementById('today-date').textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${w}요일`;
 }
+
+/* 지도사례 연재: SERIAL 맨 앞이 최신 화 */
+const SERIAL=window.SERIAL_DATA||[];
+(function(){
+  const grid=document.getElementById('serialGrid'),dlg=document.getElementById('reader');
+  if(!grid||!SERIAL.length)return;
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const body=b=>b.map(x=>x.h?`<h5>${esc(x.h)}</h5>`:x.q?`<blockquote>${esc(x.q)}</blockquote>`:`<p>${esc(x)}</p>`).join('');
+  const open=i=>{const e=SERIAL[i];if(!e.body)return;
+    document.getElementById('readerEp').textContent=`제${e.no}화`;
+    document.getElementById('readerTitle').textContent=e.title;
+    document.getElementById('readerBody').innerHTML=body(e.body);
+    document.getElementById('readerSrc').textContent=e.src||'『교사를 지키는 단단한 생활지도』에서';
+    dlg.showModal();dlg.scrollTop=0;history.replaceState(null,'',`#serial-${e.no}`)};
+  const f=SERIAL[0];
+  grid.innerHTML=`<article class="feature"><div class="ep">이번 회 · 제${f.no}화</div><h3 data-i="0">${esc(f.title)}</h3>${f.quote?`<blockquote>${esc(f.quote)}</blockquote>`:''}<p>${esc(f.lead||'')}</p><button type="button" class="btn" data-i="0">전문 읽기</button></article>
+  <ul class="eps">${SERIAL.slice(1).map((e,k)=>`<li${e.body?` class="on" tabindex="0" role="button" data-i="${k+1}"`:''}><b>${e.no?`제${e.no}화`:esc(e.tag||'')}</b><h4>${esc(e.title)}</h4><span>${esc(e.lead||'')}</span></li>`).join('')}${SERIAL.length<2?'<li><b>다음 회</b><h4>다음 사례를 고르는 중입니다</h4><span>한 편씩 이어 올립니다</span></li>':''}</ul>`;
+  grid.addEventListener('click',ev=>{const t=ev.target.closest('[data-i]');if(t)open(+t.dataset.i)});
+  grid.addEventListener('keydown',ev=>{const t=ev.target.closest('li[data-i]');if(t&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();open(+t.dataset.i)}});
+  document.getElementById('readerClose').onclick=()=>dlg.close();
+  dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close()});
+  dlg.addEventListener('close',()=>{if(location.hash.startsWith('#serial-'))history.replaceState(null,'','#serial')});
+  const m=location.hash.match(/^#serial-(\d+)$/);if(m){const i=SERIAL.findIndex(e=>e.no==m[1]);if(i>=0)open(i)}
+})();
 </script>
 
 </body>
