@@ -111,6 +111,17 @@ nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
 .rbody blockquote{margin:6px 0 16px;padding:10px 16px;border-left:3px solid var(--seal);background:color-mix(in srgb,var(--seal) 6%,transparent)}
 .rsrc{margin:26px clamp(20px,4vw,44px) 28px;padding-top:12px;border-top:2px solid var(--ink);font-size:14px;color:var(--soft)}
 body:has(.reader[open]){overflow:hidden}
+.serial .feature{align-self:start}.serial .eps{max-height:600px;overflow-y:auto}
+.eps li.soon b{color:var(--jjok)}.eps li.soon h4{color:var(--soft)}
+.rc{margin:0 clamp(20px,4vw,44px) 30px;padding-top:6px}
+.rc h5{font:700 17px "Gowun Batang",serif;color:var(--jjok);margin:0 0 10px}.rc h5 span{color:var(--soft);font-weight:400;font-size:15px}
+#rcForm textarea,#rcForm input{font:16px "Gowun Batang",serif;padding:10px 12px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;width:100%;box-sizing:border-box}
+#rcForm textarea{resize:vertical;min-height:64px}
+.rc-row{display:flex;gap:8px;margin-top:8px}.rc-row input{flex:1;min-width:0}
+#rcForm .btn{border:0;cursor:pointer;font-family:inherit;background:var(--seal);color:#fff4e6;white-space:nowrap}#rcForm .btn:disabled{opacity:.5}
+.rc-note{margin:8px 0 0;font-size:15px;color:var(--soft);min-height:1em}
+.rc-list{list-style:none;margin:8px 0 0;padding:0}.rc-list li{padding:10px 2px;border-bottom:1px dashed var(--line);overflow-wrap:anywhere;white-space:pre-line}
+.rc-list small{color:var(--soft);font-size:14px;margin-left:8px;white-space:nowrap}.rc-empty{color:var(--soft)}
 .eps b{color:var(--seal);white-space:nowrap}
 .eps span{grid-column:2;color:var(--soft);font-size:15px}
 .shelf{background:color-mix(in srgb,var(--jjok) 10%,var(--bg))}
@@ -175,6 +186,13 @@ a.cover:has(img) small,a.cover:has(img) h3{display:none}
 .notice .t span{color:var(--soft);white-space:nowrap}
 .notice h3{font-size:22px;margin:8px 0 6px}
 .notice p{margin:0;font-size:15px;color:var(--soft)}
+a.notice{display:block;text-decoration:none;color:inherit;transition:background .15s}
+a.notice:hover{background:var(--paper)}
+a.notice:hover h3{text-decoration:underline;text-underline-offset:5px}
+.notice .go{display:block;font-style:normal;font-size:14px;color:var(--seal);margin-top:10px}
+.notice.closed{opacity:.5}
+.notice.closed .t span{color:var(--seal);font-weight:700}
+.notice.closed .go{display:none}
 .jip{background:var(--jjok);color:#f1ecdf}
 .jip .sechead{border-color:#f1ecdf}
 .jip .sechead p{color:#cdd5e6}
@@ -198,12 +216,18 @@ a.cover:has(img) small,a.cover:has(img) h3{display:none}
 .cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .course{display:flex;flex-direction:column;background:var(--paper);border:2px solid var(--ink);color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
 .course:hover,.course:focus-visible{transform:translateY(-4px);box-shadow:6px 6px 0 color-mix(in srgb,var(--ink) 22%,transparent)}
-.cthumb{position:relative;display:grid;place-items:center;aspect-ratio:4/3;margin:8px 8px 0;border:1px solid var(--ink);background:var(--jjok);color:#f1ecdf;overflow:hidden;padding:12px;text-align:center}
+/* 연수 썸네일: 실록 판식(사주쌍변 광곽) + 한지 결 + 세로 제첨 + 낙관 */
+.cthumb{position:relative;display:grid;place-items:center;aspect-ratio:4/3;margin:10px 10px 0;border:3px solid var(--ink);outline:1px solid var(--ink);outline-offset:-8px;background:var(--jjok);color:#f1ecdf;overflow:hidden;padding:16px;text-align:center}
 .cthumb b{font-family:"Song Myung",serif;font-weight:400;font-size:20px;line-height:1.3}
-.cthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.45) saturate(.6) contrast(1.05) brightness(.97);transition:filter .3s}
-.cthumb:has(img){background:var(--paper)}
-.course:hover .cthumb img,.course:focus-visible .cthumb img{filter:none}
-.cthumb:has(img)::after{content:"大王";position:absolute;right:8px;bottom:8px;width:26px;height:26px;display:grid;place-items:center;font-family:"Song Myung",serif;font-size:10px;color:#fff4e6;background:color-mix(in srgb,var(--seal) 90%,transparent);box-shadow:inset 0 0 0 2px #fff4e6;transform:rotate(5deg)}
+.cthumb:has(img){background:#efe4cc;padding:0}
+.cthumb img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);object-fit:cover;filter:sepia(.75) saturate(.4) contrast(1.08) brightness(.95) hue-rotate(-8deg);mix-blend-mode:multiply;transition:filter .35s}
+.cthumb:has(img)::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .26 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at center,transparent 55%,rgba(90,60,20,.28) 100%);mix-blend-mode:multiply;opacity:.9;transition:opacity .35s}
+.course:hover .cthumb img,.course:focus-visible .cthumb img{filter:sepia(.15) saturate(.9)}
+.course:hover .cthumb::before,.course:focus-visible .cthumb::before{opacity:.35}
+.slip{display:none}.cthumb:has(img) b{visibility:hidden}
+.cthumb:has(img) .slip{display:block;position:absolute;z-index:2;left:16px;top:16px;bottom:30%;width:30px;background:#f6efdd;border:1px solid var(--ink);box-shadow:2px 2px 0 rgba(28,26,23,.25);writing-mode:vertical-rl;text-orientation:upright;font-family:"Song Myung",serif;font-style:normal;font-size:14px;letter-spacing:.12em;color:var(--ink);display:flex;align-items:center;justify-content:flex-start;padding:8px 0;white-space:nowrap;overflow:hidden}
+.cthumb:has(img)::after{content:"大王";position:absolute;z-index:2;right:14px;bottom:14px;width:28px;height:28px;display:grid;place-items:center;font-family:"Song Myung",serif;font-size:11px;color:#fff4e6;background:color-mix(in srgb,var(--seal) 88%,transparent);box-shadow:inset 0 0 0 2px #fff4e6;transform:rotate(5deg);mix-blend-mode:multiply}
+@media(max-width:520px){.cthumb:has(img) .slip{width:20px;font-size:10px;letter-spacing:0;left:13px;top:13px;bottom:13px;padding:5px 0}.cthumb{margin:7px 7px 0}}
 .cbody{display:flex;flex-direction:column;gap:2px;padding:12px 14px 14px}
 .cbody small{font-size:12px;color:var(--seal)}
 .cbody b{font-family:"Song Myung",serif;font-weight:400;font-size:19px;line-height:1.3}
@@ -272,10 +296,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="jobo band" id="jobo" style="padding-top:0"><div class="wrap">
   <div class="sechead" style="border:0;margin-bottom:12px"><h2>조보</h2><p>이종실록과 집현전의 새 소식을 알립니다.</p></div>
   <div class="list">
-    <article class="notice"><div class="t"><b>집현전</b><span>12월 11일 마감</span></div><h3>겨울 온라인 노릿말싸미</h3><p>역대 처음 겨울방학에 열리는 온싸미. 단단크루 선생님 중 특별 게스트를 모집합니다.</p></article>
-    <article class="notice"><div class="t"><b>집현전</b><span>11.25 ~ 12.25</span></div><h3>2027 신규 회원 모집</h3><p>교실을 널리 이롭게 할 선생님을 찾습니다. 인스타그램 프로필 링크에서 신청하세요.</p></article>
-    <article class="notice"><div class="t"><b>연수</b><span>2027년 2월</span></div><h3>15차시 온라인 직무연수</h3><p>단단경영 전 과정을 티처빌직무연수원에서 만납니다.</p></article>
-    <article class="notice"><div class="t"><b>책</b><span>2026년 9월</span></div><h3>『교사를 지키는 단단한 생활지도』</h3><p>100가지 교실 상황과 선제적 말하기 멘트를 담았습니다.</p></article>
+    <article class="notice" data-end="2026-12-11"><div class="t"><b>집현전</b><span>12월 11일 마감</span></div><h3>겨울 온라인 노릿말싸미</h3><p>역대 처음 겨울방학에 열리는 온싸미. 단단크루 선생님 중 특별 게스트를 모집합니다.</p></article>
+    <article class="notice" data-end="2026-12-25"><div class="t"><b>집현전</b><span>11.25 ~ 12.25</span></div><h3>2027 신규 회원 모집</h3><p>교실을 널리 이롭게 할 선생님을 찾습니다. 인스타그램 프로필 링크에서 신청하세요.</p></article>
+    <a class="notice" href="#courses"><div class="t"><b>연수</b><span>2027년 2월</span></div><h3>15차시 온라인 직무연수</h3><p>단단경영 전 과정을 티처빌직무연수원에서 만납니다.</p><i class="go">자세히 보기 →</i></a>
+    <a class="notice" href="https://www.yes24.com/product/goods/195239241" target="_blank" rel="noopener"><div class="t"><b>책</b><span>2026년 9월</span></div><h3>『교사를 지키는 단단한 생활지도』</h3><p>100가지 교실 상황과 선제적 말하기 멘트를 담았습니다.</p><i class="go">책 보러 가기 →</i></a>
   </div>
 </div></section>
 
@@ -298,6 +322,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <h3 id="readerTitle"></h3>
   <div class="rbody" id="readerBody"></div>
   <p class="rsrc" id="readerSrc"></p>
+  <section class="rc" aria-label="댓글">
+    <h5>댓글 <span id="rcCount"></span></h5>
+    <form id="rcForm">
+      <textarea id="rcMsg" maxlength="300" rows="2" placeholder="읽고 난 생각, 우리 반 이야기를 남겨 주세요" aria-label="댓글" required></textarea>
+      <div class="rc-row"><input id="rcName" maxlength="20" placeholder="이름 (선택)" aria-label="이름"><button type="submit" class="btn">남기기</button></div>
+    </form>
+    <p class="rc-note" id="rcNote" role="status"></p>
+    <ul class="rc-list" id="rcList"></ul>
+  </section>
 </dialog>
 
 <section class="shelf band" id="shelf"><div class="wrap">
@@ -336,32 +369,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="sechead"><h2>연수</h2><p>교실에서 바로 쓰는 이종대왕의 원격 연수. 쌤동네에서 들을 수 있습니다.</p></div>
   <div class="cgrid">
     <a class="course" href="https://ssam.teacherville.co.kr/ssam/contents/view.edu?contentsSeq=28252" target="_blank" rel="noopener">
-      <span class="cthumb"><b>단단한 학급경영</b><img src="https://ssamcache.teacherville.co.kr/contents/28252/thumnail/65e5fb14-9027-4b96-8d05-11af9a9a2f9b.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
-      <span class="cbody"><small>2026 2학기 · 단톡방 입장</small><b>단단한 학급경영</b><em>자료 4 · 영상 1</em></span>
-    </a>
-    <a class="course" href="https://ssam.teacherville.co.kr/ssam/contents/view.edu?contentsSeq=26733" target="_blank" rel="noopener">
-      <span class="cthumb"><b>단단한 학급경영</b><img src="https://ssamcache.teacherville.co.kr/contents/26733/thumnail/ecc26fcb-7a4b-42c3-92b4-25f5fdb6304b.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
-      <span class="cbody"><small>2026 · 단톡방 입장</small><b>단단한 학급경영</b><em>자료 2 · 영상 1</em></span>
+      <span class="cthumb"><b>단단한 학급경영</b><img src="https://ssamcache.teacherville.co.kr/contents/28252/thumnail/65e5fb14-9027-4b96-8d05-11af9a9a2f9b.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i class="slip">학급경영</i></span>
+      <span class="cbody"><small>2026 · 단톡방 입장</small><b>단단한 학급경영</b><em>자료 4 · 영상 1</em></span>
     </a>
     <a class="course" href="https://ssam.teacherville.co.kr/ssam/contents/view.edu?contentsSeq=25335" target="_blank" rel="noopener">
-      <span class="cthumb"><b>단단한 멘트와 교사 마인드</b><img src="https://ssamcache.teacherville.co.kr/contents/25335/thumnail/315f2246-1355-4be4-9fa7-6528be971f85.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+      <span class="cthumb"><b>단단한 멘트와 교사 마인드</b><img src="https://ssamcache.teacherville.co.kr/contents/25335/thumnail/315f2246-1355-4be4-9fa7-6528be971f85.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i class="slip">멘트마음</i></span>
       <span class="cbody"><small>교사의 말과 마음</small><b>단단한 멘트와 교사 마인드</b><em>자료 1 · 영상 1</em></span>
     </a>
     <a class="course" href="https://ssam.teacherville.co.kr/ssam/contents/view.edu?contentsSeq=22188" target="_blank" rel="noopener">
-      <span class="cthumb"><b>교실놀이 평생 루틴 만들기</b><img src="https://ssamcache.teacherville.co.kr/contents/22188/thumnail/40b59e83-3d7d-4cf2-b982-8b8e4f463716.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+      <span class="cthumb"><b>교실놀이 평생 루틴 만들기</b><img src="https://ssamcache.teacherville.co.kr/contents/22188/thumnail/40b59e83-3d7d-4cf2-b982-8b8e4f463716.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i class="slip">놀이루틴</i></span>
       <span class="cbody"><small>교실놀이</small><b>교실놀이 평생 루틴 만들기</b><em>자료 1 · 영상 1</em></span>
     </a>
     <a class="course" href="https://ssam.teacherville.co.kr/ssam/contents/view.edu?contentsSeq=21987" target="_blank" rel="noopener">
-      <span class="cthumb"><b>진도 다 나가면 뭐하지?</b><img src="https://ssamcache.teacherville.co.kr/contents/21987/thumnail/df19841e-e5dc-4cd7-912a-b90042af52b3.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+      <span class="cthumb"><b>진도 다 나가면 뭐하지?</b><img src="https://ssamcache.teacherville.co.kr/contents/21987/thumnail/df19841e-e5dc-4cd7-912a-b90042af52b3.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i class="slip">꿀활동</i></span>
       <span class="cbody"><small>평생 써먹는 꿀활동 모음</small><b>진도 다 나가면 뭐하지?</b><em>자료 1 · 영상 1</em></span>
     </a>
     <a class="course" href="https://ssam.teacherville.co.kr/ssam/contents/view.edu?contentsSeq=20373" target="_blank" rel="noopener">
-      <span class="cthumb"><b>교과에 적용하는 수업놀이 1탄</b><img src="https://ssamcache.teacherville.co.kr/contents/20373/thumnail/b5fe8208-3d24-49e9-98c3-1afd00765acb.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+      <span class="cthumb"><b>교과에 적용하는 수업놀이 1탄</b><img src="https://ssamcache.teacherville.co.kr/contents/20373/thumnail/b5fe8208-3d24-49e9-98c3-1afd00765acb.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i class="slip">수업놀이一</i></span>
       <span class="cbody"><small>수업놀이</small><b>교과에 적용하는 수업놀이 1탄</b><em>자료 1 · 영상 4</em></span>
     </a>
     <a class="course" href="https://ssam.teacherville.co.kr/ssam/contents/view.edu?contentsSeq=21147" target="_blank" rel="noopener">
-      <span class="cthumb"><b>교과에 적용하는 수업놀이 2탄</b><img src="https://ssamcache.teacherville.co.kr/contents/21147/thumnail/6125773b-af24-4030-b3d3-3718a0775a79.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+      <span class="cthumb"><b>교과에 적용하는 수업놀이 2탄</b><img src="https://ssamcache.teacherville.co.kr/contents/21147/thumnail/6125773b-af24-4030-b3d3-3718a0775a79.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i class="slip">수업놀이二</i></span>
       <span class="cbody"><small>수업놀이</small><b>교과에 적용하는 수업놀이 2탄</b><em>자료 1 · 영상 1</em></span>
+    </a>
+    <a class="course" href="https://ssam.teacherville.co.kr/ssam/contents/21141.edu" target="_blank" rel="noopener">
+      <span class="cthumb"><b>새학기 초간단 수업놀이</b><img src="https://ssamcache.teacherville.co.kr/contents/21141/thumnail/40809e72-e0c5-494e-bbdf-37c0f0440817.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i class="slip">새학기놀이</i></span>
+      <span class="cbody"><small>새학기 · 자료 든든</small><b>새학기 초간단 수업놀이</b><em>자료 1 · 영상 1</em></span>
     </a>
     <a class="course more" href="https://ssam.teacherville.co.kr/ssam/channel/tabContents.edu?channelId=kingjong" target="_blank" rel="noopener"><span class="mseal">講</span><b>쌤동네 채널에서<br>연수 모두 보기</b><em>이종대왕 개인채널</em></a>
   </div>
@@ -382,8 +415,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a class="cover c1" href="https://www.yes24.com/product/goods/76478964" target="_blank" rel="noopener" aria-label="『쏭쌤 & 이종대왕의 학급경영 놀이백과』 예스24에서 보기"><small>2019 · 미래와경영</small><h3>쏭쌤 & 이종대왕의 학급경영 놀이백과</h3><small>송성근·이종대왕</small><img src="https://image.yes24.com/goods/76478964/XL" alt="『쏭쌤 & 이종대왕의 학급경영 놀이백과』 표지" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></a>
     </div>
     <div class="talk">
+      <small style="color:var(--seal);font-size:14px;font-weight:700">지은이</small>
       <h3 style="font-size:28px">이종대왕</h3>
-      <p>20년 차 초등교사. 단단크루 6천 명과 매일 아침 교실을 지키는 힘을 나눕니다.</p>
+      <p>20년 차 초등교사. 『단단력』, 『교사를 지키는 단단한 학급경영』, 『교사를 지키는 단단한 생활지도』를 썼습니다. 단단크루 톡방과 수업놀이 연구회 집현전을 이끕니다.</p>
       <p class="mail">이메일 6943ljh0314@gmail.com<br>인스타그램 @king.leejong</p>
       <a class="btn" href="mailto:6943ljh0314@gmail.com">협업 문의</a>
     </div>
@@ -419,7 +453,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <footer class="band"><div class="wrap"><span>이종실록 · 이종대왕</span><span class="sns"><a href="https://instagram.com/king.leejong" target="_blank" rel="noopener" aria-label="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a><a href="https://youtube.com/@kingleejong" target="_blank" rel="noopener" aria-label="유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://blog.naver.com/ljh6969" target="_blank" rel="noopener" aria-label="네이버 블로그"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 8h8M8 12h5" stroke="currentColor" stroke-width="2"/></svg></a></span><span>무단 전재와 복제를 금합니다.</span></div></footer>
 
-<script>window.SERIAL_DATA=[{"no": 1, "title": "몸 장난, 무조건 금지보다 강력한 조건부 허락", "quote": "이 세 가지만 지킨다고 약속하면, 선생님은 계속 허락해 줄게.", "lead": "쉬는 시간마다 뒤엉켜 노는 아이들. ‘금지!’를 외치기 전에 선부터 그어 주세요.", "body": [{"h": "이런 장면, 익숙하시죠"}, "저학년·중학년 교실에서는 쉬는 시간마다 강아지들처럼 뒤엉켜 뒹구는 아이들을 만납니다. 다칠까 봐 당장 “몸 장난 금지!”를 외치고 싶지만, 몸을 부딪치며 노는 건 이 시기 아이들의 자연스러운 발달 특성입니다.", "넘치는 에너지를 완벽하게 막으려 들면 교사는 1년 내내 아이들의 본능과 싸우게 됩니다. 막을 수 없는 본능이라면, 억누르기보다 ‘조건부 허락’으로 선을 분명히 그어 주는 편이 현명합니다. 절대 안 되는 것 몇 가지만 정하고, 그 안의 자잘한 장난은 한 걸음 물러서서 넘어가 주는 여유가 필요합니다.", {"h": "1단계 · 1:1로 불러 공감하고, 조건을 건넵니다"}, "몸 장난이 심해지려는 찰나, 두 아이를 조용히 불러냅니다. 먼저 싸우는 게 아니라 노는 중인지 확인하고, 공감으로 말문을 엽니다.", {"q": "“선생님도 어릴 때 친구들이랑 몸으로 부딪치며 노는 거 정말 좋아했어. 그래서 무조건 막지 않고 웬만하면 허락해 주려고 해. 대신 조건이 있어.”"}, "그리고 책임의 무게를 얹습니다. 선을 넘어 누군가 다치면 둘의 몸 장난은 그날로 끝이라는 것, 그래서 딱 세 가지만 지키자는 것입니다.", {"q": "첫째, 세게 때리지 않기. 둘째, 체중을 실어 누르지 않기. 셋째, 중요한 곳 만지지 않기."}, "하나를 더 못 박아 둡니다. 좋아서 놀다가 한쪽이 기분 상했다고 달려와 이르는 건 받아 주지 않는다는 것. 그런 일이 생기면 둘 다 몸 장난 금지입니다. 감당이 안 되면 애초에 몸으로 놀지 말라고 분명히 말해 줍니다.", {"h": "2단계 · 반 전체에 ‘몸 장난 3원칙’을 선언합니다"}, "1:1 지도가 끝나면, 혹은 종이 친 직후 반 전체를 집중시키고 같은 기준을 공개합니다.", {"q": "“우리 반은 몸 장난을 조건부로 허락합니다. 선생님이 허락하는 건 놀이이지 폭력이 아닙니다. 약속을 어겨 누군가 다치면, 그 즉시 우리 반 몸 장난은 전면 금지입니다.”"}, "세 가지 원칙(세게 때리지 않기, 누르지 않기, 중요한 곳 만지지 않기)을 칠판에 적어 두고, ‘좋아서 놀았으면 기분 상하는 일도 둘이 책임진다’는 말로 마무리합니다.", {"h": "왜 이 방법이 통할까요"}, "아이들의 몸 장난을 교사가 매의 눈으로 일일이 감시하는 건 불가능에 가깝습니다. 조건부 허락은 교사가 통제력을 잃는 게 아니라, 오히려 큰 사고를 막는 가장 확실한 안전장치입니다. ‘이 선을 넘으면 우리가 누리던 자유를 잃는다’는 걸 아는 순간, 아이들은 교사가 보지 않아도 서로 조심합니다.", "완벽한 통제라는 환상은 내려놓고, 안전의 뼈대인 3원칙만 단단히 세워 두세요. 그 안에서 벌어지는 소소한 투닥거림은 지켜봐 주셔도 괜찮습니다. 선생님의 에너지는 지키고, 아이들에게는 스스로 조절하는 힘을 길러 주는 방법입니다."], "src": "『교사를 지키는 단단한 생활지도』 Part 3 ‘쉬는 시간’ 사례를 줄여 옮겼습니다. 전문과 더 많은 멘트는 책에서 만나 보세요."}, {"no": 0, "tag": "다음 회", "title": "“야, 너 일로 와!” 소리쳐도 꿈쩍도 안 하는 아이", "lead": "한 편씩 이어서 올립니다"}];</script>
+<script>window.SERIAL_DATA=[{"no": 1, "title": "몸 장난, 무조건 금지보다 강력한 조건부 허락", "quote": "이 세 가지만 지킨다고 약속하면, 선생님은 계속 허락해 줄게.", "lead": "쉬는 시간마다 뒤엉켜 노는 아이들. ‘금지!’를 외치기 전에 선부터 그어 주세요.", "body": [{"h": "이런 장면, 익숙하시죠"}, "저학년·중학년 교실에서는 쉬는 시간마다 강아지들처럼 뒤엉켜 뒹구는 아이들을 만납니다. 다칠까 봐 당장 “몸 장난 금지!”를 외치고 싶지만, 몸을 부딪치며 노는 건 이 시기 아이들의 자연스러운 발달 특성입니다.", "넘치는 에너지를 완벽하게 막으려 들면 교사는 1년 내내 아이들의 본능과 싸우게 됩니다. 막을 수 없는 본능이라면, 억누르기보다 ‘조건부 허락’으로 선을 분명히 그어 주는 편이 현명합니다. 절대 안 되는 것 몇 가지만 정하고, 그 안의 자잘한 장난은 한 걸음 물러서서 넘어가 주는 여유가 필요합니다.", {"h": "1단계 · 1:1로 불러 공감하고, 조건을 건넵니다"}, "몸 장난이 심해지려는 찰나, 두 아이를 조용히 불러냅니다. 먼저 싸우는 게 아니라 노는 중인지 확인하고, 공감으로 말문을 엽니다.", {"q": "“선생님도 어릴 때 친구들이랑 몸으로 부딪치며 노는 거 정말 좋아했어. 그래서 무조건 막지 않고 웬만하면 허락해 주려고 해. 대신 조건이 있어.”"}, "그리고 책임의 무게를 얹습니다. 선을 넘어 누군가 다치면 둘의 몸 장난은 그날로 끝이라는 것, 그래서 딱 세 가지만 지키자는 것입니다.", {"q": "첫째, 세게 때리지 않기. 둘째, 체중을 실어 누르지 않기. 셋째, 중요한 곳 만지지 않기."}, "하나를 더 못 박아 둡니다. 좋아서 놀다가 한쪽이 기분 상했다고 달려와 이르는 건 받아 주지 않는다는 것. 그런 일이 생기면 둘 다 몸 장난 금지입니다. 감당이 안 되면 애초에 몸으로 놀지 말라고 분명히 말해 줍니다.", {"h": "2단계 · 반 전체에 ‘몸 장난 3원칙’을 선언합니다"}, "1:1 지도가 끝나면, 혹은 종이 친 직후 반 전체를 집중시키고 같은 기준을 공개합니다.", {"q": "“우리 반은 몸 장난을 조건부로 허락합니다. 선생님이 허락하는 건 놀이이지 폭력이 아닙니다. 약속을 어겨 누군가 다치면, 그 즉시 우리 반 몸 장난은 전면 금지입니다.”"}, "세 가지 원칙(세게 때리지 않기, 누르지 않기, 중요한 곳 만지지 않기)을 칠판에 적어 두고, ‘좋아서 놀았으면 기분 상하는 일도 둘이 책임진다’는 말로 마무리합니다.", {"h": "왜 이 방법이 통할까요"}, "아이들의 몸 장난을 교사가 매의 눈으로 일일이 감시하는 건 불가능에 가깝습니다. 조건부 허락은 교사가 통제력을 잃는 게 아니라, 오히려 큰 사고를 막는 가장 확실한 안전장치입니다. ‘이 선을 넘으면 우리가 누리던 자유를 잃는다’는 걸 아는 순간, 아이들은 교사가 보지 않아도 서로 조심합니다.", "완벽한 통제라는 환상은 내려놓고, 안전의 뼈대인 3원칙만 단단히 세워 두세요. 그 안에서 벌어지는 소소한 투닥거림은 지켜봐 주셔도 괜찮습니다. 선생님의 에너지는 지키고, 아이들에게는 스스로 조절하는 힘을 길러 주는 방법입니다."], "src": "『교사를 지키는 단단한 생활지도』 Part 3 ‘쉬는 시간’ 사례를 줄여 옮겼습니다. 전문과 더 많은 멘트는 책에서 만나 보세요.", "date": "2026-12-08"}, {"no": 2, "date": "2026-12-14", "title": "“야, 너 이리 와!” 소리쳐도 꿈쩍도 안 하는 아이", "quote": "선생님이 너를 멈추려 할 때, 평소보다 조금만 더 빨리 멈춰 줘. 그거면 충분해.", "lead": "잔소리에 이미 내성이 생긴 아이. 모든 걸 고치려 하지 말고 ‘그 행동 하나’에만 힘을 모으세요.", "body": [{"h": "같은 방식으로는 닿지 않습니다"}, "평생 지적과 잔소리를 들으며 자란 아이에게 다른 아이들과 똑같은 훈계를 늘어놓으면, 아이는 미동도 하지 않고 불만만 쌓입니다. 그래서 이런 아이는 ‘차등 지도’가 필요합니다.", "공이 느린 투수도 볼 배합만 잘하면 강속구처럼 느껴지게 할 수 있습니다. 사소한 문제 행동은 쿨하게 넘기고, 때로는 “선생님도 어릴 때 그랬어”라며 공감해 주세요. 그러다 수업 방해처럼 절대 넘으면 안 되는 선에서만 단호해지는 겁니다. 평소 여유롭던 선생님이 단호해질 때 비로소 아이의 세계가 흔들립니다.", {"h": "매일 아침 받은 단 하나의 약속"}, "몇 해 전 학교에 적응하기 힘들어하던 아이가 저희 반에 왔습니다. 매일 아침 교실이 떠나가라 인사하며 들어왔지만, 저는 “조용히 들어와야지”라는 말을 한 번도 하지 않았습니다. 대신 이 한 문장만 약속받았습니다.", {"q": "“너는 언제든 화가 날 수 있어. 하지만 선생님이 너를 멈추려 할 때, 평소보다 조금만 더 빨리 멈추려고 노력해 줘.”"}, "평소엔 놀이와 생색으로 밀당하고, 정말 안 될 잘못에만 단호하게 훈육한 뒤 따로 불러 다시 라포를 쌓았습니다. 그 아이는 1년 동안 큰 문제 없이 저와 잘 지냈습니다.", {"h": "‘금쪽이’를 만난 선생님께 드리는 다섯 가지"}, "하나, 지적에 내성이 생긴 아이인지 먼저 살피세요. 둘, 학부모 연락이나 징계는 히든카드로 아껴 두세요. 셋, 치료나 가정의 영역은 구분하고 교사가 고칠 수 있는 것에 집중하세요. 넷, 가장 큰 문제 하나만 고르세요. 다섯, 공개적으로 말고 단둘이 산책하며 “네 인생을 위해”라고 조언하세요.", "자잘한 지적을 덜어내야 선생님의 에너지가 살고, 그래야 진짜 위기의 순간에 강력한 한 방을 던질 수 있습니다."], "src": "『교사를 지키는 단단한 생활지도』 Part 4 ‘무응답’ 사례를 줄여 옮겼습니다. 전문과 더 많은 멘트는 책에서 만나 보세요."}, {"no": 3, "date": "2026-12-21", "title": "혼낼수록 엇나가는 아이, 편을 바꿔야 답이 보입니다", "quote": "선생님은 너를 도와주려고 부른 거야. 솔직하게 인정해야 선생님도 힘을 써 줄 수 있어.", "lead": "친구를 때린 아이, 보복이 두려운 아이. 둘 다 지키는 첫마디는 ‘나는 네 편’입니다.", "body": [{"h": "이런 질문을 받았습니다"}, "3학년 담임 선생님입니다. 전담 체육 시간에 활발하고 과격한 B가 유약한 A를 때렸다는 연락을 받았습니다. B가 발뺌하면 어쩌나, 보복을 두려워하는 A에게는 뭐라고 해야 하나 막막하다고 하셨습니다.", {"h": "하나, “나는 너를 도와주려는 사람”이라는 확신부터"}, "혼내려고 부른 게 아니라 위기에서 구해 주려고 불렀다는 입장을 취하세요. 필요하면 “선생님은 이미 다 알고 있다”며 스스로 고백할 판을 깔아 줍니다.", {"q": "“선생님은 너를 도와주려고 부른 거야. 솔직하게 인정해야 선생님도 힘을 써 줄 수 있어.”"}, {"h": "둘, 사안의 무게는 정확히, 퇴로는 열어 두기"}, "이것이 학교폭력이 될 수 있는 심각한 일이라는 점은 분명히 짚되, 선생님 말대로 하면 큰일을 막을 수 있다고 길을 보여 주세요. 진심 어린 사과와 재발 방지 약속을 받은 뒤, 평소 잘했던 점을 짚으며 “너는 약속을 지킬 아이라고 믿는다”고 격려합니다. 가해 아이를 예뻐해서가 아니라, 같은 잘못을 되풀이하지 않도록 자존감을 바른 방향으로 세워 주는 일입니다.", {"h": "셋, 피해 학부모께는 문자보다 전화로"}, "아이의 다친 마음을 먼저 달래 드리고, “엄중히 경고하고 확실히 지도했으며 전담 선생님께도 각별히 살펴 달라고 부탁드렸다”고 선생님이 상황을 장악하고 있음을 보여 주세요.", {"h": "그 뒤의 이야기"}, "이 방법을 써 본 선생님은 “너를 돕고 싶으니 솔직히 인정하라”는 말에 아이들이 잘못을 시인했고, 혼난 뒤에도 더 바르게 행동하려 애썼다고 전해 주셨습니다. 무엇보다 아이를 부르는 시간이 더는 두렵지 않게 되었다고요. 선생님이 아이의 편이 되어 줄 때, 아이도 비로소 교실의 편이 됩니다."], "src": "『교사를 지키는 단단한 생활지도』 Part 4 ‘반항’ 사례를 줄여 옮겼습니다. 전문과 더 많은 멘트는 책에서 만나 보세요."}, {"no": 4, "date": "2026-12-28", "title": "“다했는데요?” 청소 시간 한마디 퇴치법", "quote": "선생님은 교실이 얼마나 반짝이는지보다, 여러분의 태도를 보겠습니다.", "lead": "자기 자리만 치우고 앉아 버리는 아이들. 시작 전 한마디로 청소의 정의를 바꿔 주세요.", "body": [{"h": "쫓아다니며 잔소리하기 전에"}, "청소 시간이면 대충 자기 자리만 치우고 앉거나, 구석에서 장난치며 시간을 때우는 아이들이 꼭 있습니다. 그 뒤를 쫓으며 목소리를 높이는 대신, 시작 전에 인식부터 바꿔 두세요.", {"h": "하나, 청소에는 ‘다했다’가 없다"}, {"q": "“청소는 평생 해야 하는 삶의 기술입니다. 학교는 그걸 연습하는 곳이니, 청소 시간엔 ‘다했다’는 개념이 없습니다. 주어진 시간 동안 계속 연습하는 겁니다.”"}, {"h": "둘, “다했는데요?”를 미리 막아 두기"}, "자기 자리만 치우고 앉아 있는 학생에게는 더 어려운 공용 구역 청소를 맡길 수밖에 없다고 미리 말해 둡니다. 동시에 스스로 통로나 느린 친구 자리까지 도와줄 거라 믿는다고, 모두가 움직일수록 청소는 짧아지고 자유 시간은 늘어난다고 덧붙입니다.", {"h": "셋, 결과보다 태도를 본다고 선언하기"}, {"q": "“선생님은 교실이 얼마나 반짝이는지보다, 여러분이 어떤 태도로 하는지를 관찰하겠습니다. 자, 시작!”"}, "무엇을 보고 있는지 교사가 먼저 밝혀 두면, 잔소리 없이도 청소 시간의 주도권이 선생님에게 돌아옵니다."], "src": "『교사를 지키는 단단한 생활지도』 Part 3 ‘청소 시간’ 사례를 줄여 옮겼습니다. 전문과 더 많은 멘트는 책에서 만나 보세요."}, {"no": 5, "date": "2027-01-04", "title": "자리 바꿀 때 상처받는 아이 없게 하는 방법", "quote": "나는 내가 앉은 자리에 불만을 가지지 않습니다.", "lead": "한 달 중 가장 설레고 예민한 날. 자리를 바꾸기 직전, 원칙의 깃발부터 꽂아 두세요.", "body": [{"h": "자리 바꾸기가 위험한 이유"}, "아이들에겐 가장 설레는 이벤트지만, 교사에겐 누군가 소외감을 느끼고 누군가는 대놓고 무례함을 드러내는 순간이기도 합니다. 일이 벌어진 뒤 지적하면 “왜 저한테만 그러세요?”가 돌아오기 쉽습니다. 그래서 바꾸기 직전의 선제 멘트가 중요합니다.", {"h": "바꾸기 직전, 이렇게 말합니다"}, {"q": "“자리 바꾸기는 당연한 권리가 아니라, 원칙을 잘 지켜 준 것에 대한 혜택입니다. 다 같이 따라 하세요. ‘나는 내가 앉은 자리에 불만을 가지지 않습니다.’”"}, "살다 보면 원치 않는 자리를 수없이 맡게 되고, 인격이 높은 사람은 그때 죄 없는 누군가를 탓하지 않는다고 덧붙입니다. 불만이 생기면 ‘인내하는 연습’의 기회로 삼으라고요.", {"h": "특히 짚어 두는 두 가지"}, "첫째, 주변 친구를 확인하고 대놓고 인상 쓰는 행동은 용납하지 않습니다. 친구는 평가받을 대상이 아니니 누구를 만나든 반갑게 맞이하라고 말합니다. 둘째, 자리가 바뀌어도 태도는 그대로여야 합니다. 자리는 운이지만, 그 자리에서 보여 주는 모습은 실력이라고 알려 줍니다.", {"h": "왜 미리 말해야 할까요"}, "사건 뒤의 지적은 아이의 뒤를 쫓는 일이지만, 미리 하는 멘트는 특정 학생을 공격하지 않으면서 반 전체에 안전한 울타리를 쳐 줍니다. 주도권은 늘 먼저 말하는 교사에게 있습니다."], "src": "『교사를 지키는 단단한 생활지도』 Part 3 ‘자리 바꾸기’ 사례를 줄여 옮겼습니다. 전문과 더 많은 멘트는 책에서 만나 보세요."}, {"no": 6, "date": "2027-01-11", "title": "“선생님, 얘가 그랬어요!” 고자질을 줄여 주는 기준선", "quote": "고자질이라면 선생님은 ‘선!’ 한마디만 할게요.", "lead": "하루 수십 번 쏟아지는 고자질. 모두 재판하지 말고, 고자질과 신고의 기준부터 세워 주세요.", "body": [{"h": "선생님이 재판관이 될 수는 없습니다"}, "아이들이 서로 익숙해지면 크고 작은 갈등이 쏟아집니다. 사소한 다툼마다 재판관처럼 개입하다 보면 정작 보호가 필요한 아이에게 쓸 힘이 남지 않습니다.", {"h": "버스 기사님과 의사 선생님 이야기"}, "운전하는 버스 기사님에게 승객들이 “옆 사람이 시끄러워요, 해결해 주세요”라고 계속 말하면 안전하게 운전할 수 있을까요? 수술 중인 의사에게 “간호사가 딴짓해요!” 하면 환자가 위험해집니다. 이 비유로 고자질이 왜 선생님의 영역을 침범하는지 알려 줍니다.", {"h": "고자질과 정당한 신고는 다릅니다"}, "“쟤 혼내 주세요”, “○○이가 복도에서 뛰었어요”처럼 복수하거나 혼나길 바라는 마음은 고자질입니다. “둘이 싸워요!”, “친구가 넘어져서 울어요”, “따돌림당하는 것 같아요”처럼 위험한 상황은 꼭 알려야 하는 신고입니다.", {"q": "“헷갈리면 일단 말해 보세요. 고자질이라면 선생님은 ‘선!’ 한마디만 할게요. 그러면 돌아가서 넘기거나 스스로 해결해 보세요.”"}, "아이들이 매번 완벽하게 구분하기는 어렵습니다. 중요한 건 완벽한 구분이 아니라 명확한 기준입니다. 그 기준이 아이들 관계를 유연하게 하고, 선생님의 에너지를 꼭 필요한 곳에 남겨 줍니다."], "src": "『교사를 지키는 단단한 생활지도』 Part 4 ‘고자질’ 사례를 줄여 옮겼습니다. 전문과 더 많은 멘트는 책에서 만나 보세요."}, {"no": 7, "date": "2027-01-18", "title": "“혼낼 생각 없어, 해결해 주러 왔어” 싸움 중재 2분 컷", "quote": "선생님은 판사가 아니라, 문제를 풀어 주는 해결사로 온 거야.", "lead": "점심시간 끝나기 7분 전 들어온 싸움 소식. 첫마디만 바꿔도 2분이면 끝납니다.", "body": [{"h": "“아, 왜 말해!”"}, "점심시간이 끝나기 7분 전, 한 아이가 “J가 누구랑 싸웠대요!” 하고 알려 왔습니다. J는 제보한 친구에게 인상을 쓰며 쏘아붙였죠. 저는 바로 프레임을 바꿨습니다.", {"q": "“이 친구는 너 도와주려고 말해 준 거야. 선생님은 혼낼 생각 없어. 판사가 아니라 해결사로 온 거니까 편하게 말해 봐.”"}, "사정은 흔했습니다. 복도에서 실수로 부딪혔는데 상대 K가 일부러 그런 줄 알고 밀쳤고, 서로 투닥거린 것이었습니다.", {"h": "둘을 세워 놓고 던진 첫마디"}, {"q": "“혼내러 온 거 아니다. 서로 솔직하게 인정만 해 줘. 그럼 1분 만에 끝난다.”"}, "K에게 사실을 확인한 뒤, J는 까불어도 악의는 없는 아이라고 알려 주고, 기분은 나빴겠지만 폭력은 네 인생을 위해 멀리해야 한다고 말했습니다. 마지막은 “둘 다 나쁜 마음은 없었어. 자, 손 내밀고 화해!” 정확히 2분이었습니다.", {"h": "교실로 돌아와 반 전체에"}, "“힘든 일을 당하면 언제든 말해. 선생님은 이 분야 전문가니까 확실히 도와준다.” 그리고 곧바로 덧붙였습니다. “반대로 친구를 괴롭히거나 따돌리는 건 그만큼 엄하게 다룬다.”", "교사가 판사가 되면 아이들은 입을 닫고, 해결사가 되면 마음을 엽니다."], "src": "『교사를 지키는 단단한 생활지도』 Part 4 ‘두려움’ 사례를 줄여 옮겼습니다. 전문과 더 많은 멘트는 책에서 만나 보세요."}, {"no": 8, "date": "2027-01-25", "title": "“전 안 했는데요?” 끝까지 우기는 아이와 기싸움하지 마세요", "quote": "진짜 멋진 사람이라면, 아픈 친구부터 걱정해 주는 거야.", "lead": "증인도 있고 친구는 울고 있는데 “아닙니다”만 세 번. 사실 공방 대신 프레임을 바꿔 보세요.", "body": [{"h": "“아닙니다”를 세 번 반복한 아이"}, "체육 시합 뒤 한 아이가 엉엉 울고 있었습니다. 주장이 강하고 불리하면 일단 잡아떼는 성향의 아이 팔꿈치에 부딪혔다고 했습니다. 복도로 불러 물으니 표정 하나 안 바뀌고 “아닙니다”만 세 번.", "여기서 “네가 쳤잖아!”를 반복하면 방어만 더 강해집니다. 그래서 사실 공방을 멈췄습니다.", {"h": "질문을 바꿨습니다"}, {"q": "“운동하다 보면 정말 기억이 안 날 수도 있어. 그런데 친구가 저렇게 아파한다면, 무조건 안 했다고 우기는 게 맞을까? 진짜 멋진 사람은 ‘몰랐어, 많이 아파? 미안해’ 하고 친구부터 걱정해.”"}, "아이는 바로 고개를 끄덕였습니다. “선생님은 혼내려는 게 아니라, 네 편이 되어 제일 빨리 해결해 주려고 부른 거야.”", {"h": "행동으로 책임지기"}, "사과 뒤에 “다친 친구가 오늘 식판이나 들 수 있을지 모르겠네” 하고 넌지시 말하자, 아이가 먼저 “제가 급식 퍼다 주고 같이 먹을게요” 했습니다. 그리고 정말 그렇게 했습니다.", "단호함은 목소리를 높여 항복을 받아내는 게 아닙니다. 아이가 자존심을 지키면서 스스로 책임질 수 있도록 명분과 퇴로를 열어 주는 치밀함입니다."], "src": "『교사를 지키는 단단한 생활지도』 Part 4 ‘발뺌’ 사례를 줄여 옮겼습니다. 전문과 더 많은 멘트는 책에서 만나 보세요."}, {"no": 9, "date": "2027-02-01", "title": "범인 잡는 형사가 아닙니다: 물건이 없어졌을 때 2단계", "quote": "지금은 아무도 보지 않습니다. 오늘 안에 돌려놓는다면 더 묻지 않겠습니다.", "lead": "“선생님, 제 물건이 없어졌어요.” 교실은 취조실이 아니라 배움터입니다.", "body": [{"h": "범인을 찾아야 한다는 압박"}, "물건이 없어졌다는 말 한마디에 교실 공기가 얼어붙습니다. 하지만 교실에는 수사권도 CCTV도 없습니다. 이 일을 ‘정직’과 ‘책임’을 가르치는 기회로 바꾸는 두 단계를 소개합니다.", {"h": "1단계: 스스로 돌아올 기회 주기"}, {"q": "“모두 눈 감고 엎드려 봅시다. 선생님은 누가 그랬는지 밝혀 벌주는 것보다, 스스로 바르게 돌아올 용기가 더 중요합니다. 오늘 안에 조용히 찾아오거나 사물함에 넣어 둔다면, 더는 묻지 않겠습니다.”"}, {"h": "2단계: 최선을 다한 뒤의 단호한 위로"}, "그래도 돌아오지 않으면 피해 아이를 보듬고 마무리합니다. 선생님도 속상하지만 할 수 있는 최선을 다했다는 것을 알려 주고, 이제 훌훌 털자고, 대신 잃어버리면 속상한 물건은 학교에 가져오지 않기로 약속합니다.", {"h": "선생님 마음을 지키는 네 가지"}, "교사는 형사가 아닙니다. 범인을 못 잡는 건 무능이 아니라 교실이라는 공간의 한계입니다. 학부모의 무리한 수사 요구에는 할 수 있는 최선을 다했고, 그 이상은 수사 기관의 영역임을 정중히 안내하세요. 최고의 예방은 비싼 물건과 현금을 가져오지 않는 규칙입니다. 그리고 잡히지 않는 범인 때문에 스트레스받는 건, 남이 지은 잘못의 대가를 선생님이 대신 치르는 일입니다."], "src": "『교사를 지키는 단단한 생활지도』 Part 4 ‘분실 사건’ 사례를 줄여 옮겼습니다. 전문과 더 많은 멘트는 책에서 만나 보세요."}, {"no": 10, "date": "2027-02-08", "title": "“아이가 선생님이 무섭대요”라는 말을 들었을 때", "quote": "무섭다는 건, 잘하고 싶은 마음의 다른 이름입니다.", "lead": "학기 초 상담의 당혹스러운 고백. 미안해하지 말고 교사의 철학을 전할 기회로 삼으세요.", "body": [{"h": "당황하지 않아도 됩니다"}, "상담에서 “아이가 선생님을 좀 무서워해요”라는 말을 들으면 마음이 철렁합니다. 하지만 이 순간은 학부모에게 지금이 ‘건강한 적응 과정’임을 알려 드릴 좋은 기회입니다.", {"h": "1단계: 사실로 안심시키기"}, "먼저 교실에서의 실제 모습을 알려 드립니다. 원칙을 잘 지키고 있다면 그대로, 조금 지적받는 아이라면 학기 초보다 훨씬 나아졌고 칭찬을 늘려 갈 계획이라고 말씀드립니다.", {"h": "2단계: ‘무서움’을 다시 정의하기"}, {"q": "“아이가 무섭다고 느끼는 건 ‘혹시 원칙을 어겨 혼나면 어떡하지?’라는 걱정, 잘하고 싶은 마음입니다. 정말 걱정되는 건 규칙을 전혀 두려워하지 않는 아이들이지요.”"}, {"h": "3단계: 재미보다 중요한 적응"}, "학년이 올라가면 공부는 어려워지고 마냥 놀이 같은 학교생활은 아닐 수 있습니다. 엄격한 규칙에 적응하는 법을 배우는 것이 어디서든 제 몫을 하는 어른이 되는 과정이라고 설명하고, 아이의 투정보다 성장을 믿고 지켜봐 달라고 부탁드립니다."], "src": "『교사를 지키는 단단한 생활지도』 Part 5 ‘학부모 소통’ 사례를 줄여 옮겼습니다. 전문과 더 많은 멘트는 책에서 만나 보세요."}, {"no": 11, "date": "2027-02-15", "title": "선 넘는 장난, 버럭 하기 전에 딱 세 가지만 확인하세요", "quote": "네가 평소에 선생님을 잘 따랐기 때문에, 지금 웃으며 말할 수 있는 거야.", "lead": "몰래 자리를 바꿔 앉은 아이. 화내기 전에 주도권부터 점검하면 오히려 기회가 됩니다.", "body": [{"h": "5교시, 쪽지 한 장"}, "수학 시간에 한 학생이 쪽지를 건넸습니다. “○○이가 몰래 자리 바꿔서 앉아 있어요.” 예전 같으면 불같이 화냈을 상황이지만, 저는 먼저 세 가지를 확인했습니다.", {"h": "버럭 하기 전 체크 세 가지"}, "평소 아침 시간에 조용히 자기 할 일을 하는가. 무엇을 하자고 하면 불만 없이 따르는가. 지적하면 바로 수긍하고 고치는가. 모두 문제없는 아이였습니다. 반항이 아니라 철없는 해프닝이라고 판단했습니다.", {"h": "산책하며 짧게, 분명하게"}, {"q": "“선생님이 웃으며 말할 수 있는 건 네가 평소에 잘 따랐기 때문이야. 하지만 이번엔 분명히 선을 넘었어. 이번 한 번은 기회를 줄게. 다음은 없다.”"}, "교실로 돌아와서는 반 전체에, 친구가 선을 넘을 땐 웃으며 지켜보지 말고 알려 달라고, 무단으로 자리를 바꾸는 건 선생님에게 피해를 주는 행동이라고 분명히 말했습니다.", {"h": "6교시의 승부수"}, "“원래 놀이를 하려 했는데 고민했습니다. 하지만 평소 여러분이 규칙을 잘 지켜 왔으니 이번 한 번은 넘어가겠습니다.” 아이들은 어느 때보다 빠르게 정리하고, 더 규칙을 잘 지키며 놀이에 참여했습니다.", "문제 행동이 생기면 먼저 주도권을 점검하고, 소수 때문에 착한 대다수를 놓치지 말고, 줄 때는 얻을 것을 얻어 내며 밀당하세요."], "src": "『교사를 지키는 단단한 생활지도』 Part 4 ‘장난’ 사례를 줄여 옮겼습니다. 전문과 더 많은 멘트는 책에서 만나 보세요."}];</script>
 <script>
 {
 const QA=[{"t":"가져오는 물건","h":"물건이 없어졌는데 범인을 모릅니다","a":"엎드리고 전체 인정하기, 다 함께 찾기, 단호한 경고, 피해 아이 위로. 여기까지가 선생님 몫입니다.","d":"12월 1일"},
@@ -908,7 +942,7 @@ ch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 qi.addEventListener('input',()=>{shown=STEP;renderQ()});renderQ();
 
 const SHELF={
- '교실놀이':[['가라사대', '1학기 3월 1주', '탈락 없는 버전', 'https://youtu.be/JSRkPLh1hcc'],['미션 만남빙고', '1학기 3월 1주', '', ''],['사랑합니다 왜요?', '1학기 3월 1주', '', 'https://www.youtube.com/shorts/dQShxlt9z6Y'],['손님 모셔오기', '1학기 3월 1주', '', 'https://www.youtube.com/shorts/H8dyelJk-eE'],['X맨을 찾아라', '1학기 3월 2주', '', 'https://www.youtube.com/shorts/9VXS_LhIr2g'],['릴레이 그리기', '1학기 3월 2주', '', 'https://www.youtube.com/watch?v=ZQAn7LDpzhg&t=98s'],['애플바나나오렌지', '1학기 3월 3주', '', 'https://www.youtube.com/shorts/4fJ2yIkc2Fs'],['받아 그리기', '1학기 3월 3주', '', 'https://youtu.be/G1RGMuh_Gkk', 'https://www.tkbell.co.kr/tkboard/woi/0000529635/5lvKa2lRnz.do'],['한걸음 감염', '1학기 3월 3주', '', 'https://www.youtube.com/shorts/xJVedrn-rRk'],['체스 술래잡기', '1학기 3월 3주', '', 'https://www.youtube.com/shorts/0Jc008BQkKg'],['올챙이 쎄쎄쎄', '1학기 3월 4주', '', 'https://www.youtube.com/shorts/tDSrJhjoR6Q'],['폴짝 스피드 피구', '1학기 3월 4주', '', 'https://www.youtube.com/shorts/Tp77fWDnAow'],['스타와 팬클럽', '1학기 4월 1주', '', 'https://www.youtube.com/watch?v=d4Vu7K6Pw-A'],['섬바다', '1학기 4월 1주', '저학년', 'https://www.youtube.com/shorts/ke4lh6MoWNw'],['김밥말아', '1학기 4월 1주', '중·고학년', 'https://www.youtube.com/shorts/fWDrr_RKBto'],['유령열차', '1학기 4월 1주', '공포놀이', 'https://www.youtube.com/shorts/PzyUrkeM1ik'],['흡혈귀를 찾아라', '1학기 4월 1주', '공포놀이', 'https://www.youtube.com/watch?v=7vv27u1lwyc'],['초성 그림 텔레파시', '1학기 4월 2주', '', 'https://www.youtube.com/watch?v=ww7OWtqYnq8'],['경찰과 악당', '1학기 4월 2주', '운동장', 'https://www.youtube.com/watch?v=mIyBPKcC3ns'],['교실 동글피구', '1학기 4월 3주', '', 'https://www.youtube.com/watch?v=XDwBGt2mZ00'],['찍텐', '1학기 4월 3주', '', 'https://www.youtube.com/watch?v=Xjm0ysoQBZY'],['안대기차', '1학기 4월 4주', '장애인의 날', 'https://www.youtube.com/shorts/NlJfTMOn3fg'],['도미노 박수', '1학기 4월 4주', '', 'https://www.youtube.com/watch?v=T_oOkyF5nh8'],['MIX 가위바위보', '1학기 4월 4주', '', 'https://www.youtube.com/watch?v=NLWjXEym7Bg'],['MIX 마피아', '1학기 4월 4주', '', 'https://www.youtube.com/watch?v=uZO6nbyUxps&t=240s'],['릴레이 초상화', '1학기 4월 5주', '', 'https://www.youtube.com/watch?v=U7LvUb6ZkHY'],['반전 올림픽', '1학기 4월 5주', '어린이날', 'https://www.youtube.com/watch?v=KYVm2gGH0gc'],['미션 마피아', '1학기 5월 1주', '', 'https://www.youtube.com/watch?v=Cte7nByLg38'],['훈민정음 자리바꾸기', '1학기 5월 2주', '스승의 날', 'https://www.youtube.com/watch?v=HgSzGrFZn_g'],['이름오락관', '1학기 5월 3주', '', 'https://www.youtube.com/watch?v=atk4iWZkihk'],['교실대첩', '1학기 5월 3주', '', 'https://www.youtube.com/watch?v=_VplJeSSvk0'],['다이소 게임', '1학기 5월 4주', '', ''],['가가볼', '1학기 5월 4주', '', 'https://www.youtube.com/watch?v=St5Zmrt74vk&t=6s'],['낙서를 기억해', '1학기 6월 1주', '', 'https://www.youtube.com/watch?v=f9ZdM8SI8KE'],['물고기 사냥', '1학기 6월 1주', '', 'https://www.youtube.com/watch?v=avj7JC2oP94'],['카운트100', '1학기 6월 2주', '', 'https://www.youtube.com/watch?v=-zXrxYIlugI'],['이 안에 살인마가 있다', '1학기 6월 2주', '', 'https://www.youtube.com/watch?v=rhi61nGPP8c'],['달팽이 놀이', '1학기 6월 3주', '', 'https://www.youtube.com/watch?v=lspbLHo-CU8'],['안대 술래잡기', '1학기 6월 3주', '', 'https://www.youtube.com/shorts/x97IH1USOc8'],['천사와 악마 술래잡기', '1학기 6월 4주', '', 'https://www.youtube.com/shorts/ylZM_jEn7G0'],['교실피구', '1학기 6월 4주', '', 'https://www.youtube.com/shorts/FOTFZh9ocC0'],['볼링피구', '1학기 6월 5주', '', 'https://www.youtube.com/watch?v=QNRQvVn1jhY'],['단단마피아', '1학기 6월 5주', '', ''],['교실 술래잡기 피구', '1학기 7월 1주', '', 'https://www.youtube.com/watch?v=Uy_G3BW11js'],['에포이타이타이', '1학기 7월 1주', '', 'https://www.youtube.com/watch?v=f6nlO4nu0HI'],['초능력 피구', '1학기 7월 2주', '', 'https://www.youtube.com/watch?v=_qb5BO79qbg'],['미션! 그리스 신화', '2학기 8월 3주', '2학기 첫날', ''],['38선 놀이', '2학기 10월 1주', '운동장', ''],['대장을 찾아라', '2학기 10월 2주', '', 'https://www.youtube.com/shorts/Rq3_74NcRZE'],['단어마피아', '2학기 10월 3주', '', '']],
+ '교실놀이':[['가라사대', '1학기 3월 1주', '탈락 없는 버전', 'https://youtu.be/JSRkPLh1hcc'],['사랑합니다 왜요?', '1학기 3월 1주', '', 'https://www.youtube.com/shorts/dQShxlt9z6Y'],['손님 모셔오기', '1학기 3월 1주', '', 'https://www.youtube.com/shorts/H8dyelJk-eE'],['X맨을 찾아라', '1학기 3월 2주', '', 'https://www.youtube.com/shorts/9VXS_LhIr2g'],['릴레이 그리기', '1학기 3월 2주', '', 'https://www.youtube.com/watch?v=ZQAn7LDpzhg&t=98s'],['애플바나나오렌지', '1학기 3월 3주', '', 'https://www.youtube.com/shorts/4fJ2yIkc2Fs'],['받아 그리기', '1학기 3월 3주', '', 'https://youtu.be/G1RGMuh_Gkk', 'https://www.tkbell.co.kr/tkboard/woi/0000529635/5lvKa2lRnz.do'],['한걸음 감염', '1학기 3월 3주', '', 'https://www.youtube.com/shorts/xJVedrn-rRk'],['체스 술래잡기', '1학기 3월 3주', '', 'https://www.youtube.com/shorts/0Jc008BQkKg'],['올챙이 쎄쎄쎄', '1학기 3월 4주', '', 'https://www.youtube.com/shorts/tDSrJhjoR6Q'],['폴짝 스피드 피구', '1학기 3월 4주', '', 'https://www.youtube.com/shorts/Tp77fWDnAow'],['스타와 팬클럽', '1학기 4월 1주', '', 'https://www.youtube.com/watch?v=d4Vu7K6Pw-A'],['섬바다', '1학기 4월 1주', '저학년', 'https://www.youtube.com/shorts/ke4lh6MoWNw'],['김밥말아', '1학기 4월 1주', '중·고학년', 'https://www.youtube.com/shorts/fWDrr_RKBto'],['유령열차', '1학기 4월 1주', '공포놀이', 'https://www.youtube.com/shorts/PzyUrkeM1ik'],['흡혈귀를 찾아라', '1학기 4월 1주', '공포놀이', 'https://www.youtube.com/watch?v=7vv27u1lwyc'],['초성 그림 텔레파시', '1학기 4월 2주', '', 'https://www.youtube.com/watch?v=ww7OWtqYnq8'],['경찰과 악당', '1학기 4월 2주', '운동장', 'https://www.youtube.com/watch?v=mIyBPKcC3ns'],['교실 동글피구', '1학기 4월 3주', '', 'https://www.youtube.com/watch?v=XDwBGt2mZ00'],['찍텐', '1학기 4월 3주', '', 'https://www.youtube.com/watch?v=Xjm0ysoQBZY'],['안대기차', '1학기 4월 4주', '장애인의 날', 'https://www.youtube.com/shorts/NlJfTMOn3fg'],['도미노 박수', '1학기 4월 4주', '', 'https://www.youtube.com/watch?v=T_oOkyF5nh8'],['MIX 가위바위보', '1학기 4월 4주', '', 'https://www.youtube.com/watch?v=NLWjXEym7Bg'],['MIX 마피아', '1학기 4월 4주', '', 'https://www.youtube.com/watch?v=uZO6nbyUxps&t=240s'],['릴레이 초상화', '1학기 4월 5주', '', 'https://www.youtube.com/watch?v=U7LvUb6ZkHY'],['반전 올림픽', '1학기 4월 5주', '어린이날', 'https://www.youtube.com/watch?v=KYVm2gGH0gc'],['미션 마피아', '1학기 5월 1주', '', 'https://www.youtube.com/watch?v=Cte7nByLg38'],['훈민정음 자리바꾸기', '1학기 5월 2주', '스승의 날', 'https://www.youtube.com/watch?v=HgSzGrFZn_g'],['이름오락관', '1학기 5월 3주', '', 'https://www.youtube.com/watch?v=atk4iWZkihk'],['교실대첩', '1학기 5월 3주', '', 'https://www.youtube.com/watch?v=_VplJeSSvk0'],['가가볼', '1학기 5월 4주', '', 'https://www.youtube.com/watch?v=St5Zmrt74vk&t=6s'],['낙서를 기억해', '1학기 6월 1주', '', 'https://www.youtube.com/watch?v=f9ZdM8SI8KE'],['물고기 사냥', '1학기 6월 1주', '', 'https://www.youtube.com/watch?v=avj7JC2oP94'],['카운트100', '1학기 6월 2주', '', 'https://www.youtube.com/watch?v=-zXrxYIlugI'],['이 안에 살인마가 있다', '1학기 6월 2주', '', 'https://www.youtube.com/watch?v=rhi61nGPP8c'],['달팽이 놀이', '1학기 6월 3주', '', 'https://www.youtube.com/watch?v=lspbLHo-CU8'],['안대 술래잡기', '1학기 6월 3주', '', 'https://www.youtube.com/shorts/x97IH1USOc8'],['천사와 악마 술래잡기', '1학기 6월 4주', '', 'https://www.youtube.com/shorts/ylZM_jEn7G0'],['교실피구', '1학기 6월 4주', '', 'https://www.youtube.com/shorts/FOTFZh9ocC0'],['볼링피구', '1학기 6월 5주', '', 'https://www.youtube.com/watch?v=QNRQvVn1jhY'],['교실 술래잡기 피구', '1학기 7월 1주', '', 'https://www.youtube.com/watch?v=Uy_G3BW11js'],['에포이타이타이', '1학기 7월 1주', '', 'https://www.youtube.com/watch?v=f6nlO4nu0HI'],['초능력 피구', '1학기 7월 2주', '', 'https://www.youtube.com/watch?v=_qb5BO79qbg'],['대장을 찾아라', '2학기 10월 2주', '', 'https://www.youtube.com/shorts/Rq3_74NcRZE']],
  '수업놀이':[['탑텐', '짝을 찾는 유형', '전과목', 'https://youtu.be/RdX3nvaA1Ts'],['딩고', '짝을 찾는 유형', '전과목', 'https://youtu.be/xP1wDE6s7Po'],['릴레이 짝찾기', '짝을 찾는 유형', '전과목', 'https://youtu.be/I14PmcEKsXA'],['매칭톡톡', '짝을 찾는 유형', '', 'https://youtu.be/0fuj-9mLkQQ'],['모두의 딩고', '짝을 찾는 유형', '', 'https://youtu.be/gZ6nfMYyG_4'],['할리갈리 딩고', '짝을 찾는 유형', '4분 7초부터', 'https://youtu.be/_I4ybHtex1k?t=247'],['쌍쌍파티', '짝을 찾는 유형', '', 'https://youtu.be/v0G62cberf8'],['스피드핸드', '짝을 찾는 유형', '', 'https://youtu.be/B8wLEMBiRIc'],['칠판 릴레이', '과정에 초점을 두는 유형', '연산', 'https://youtu.be/w7yisSe-_g8'],['도둑잡기', '과정에 초점을 두는 유형', '전과목', 'https://youtu.be/iERbDN_Qgj8'],['야구 골든벨', '과정에 초점을 두는 유형', '전과목', 'https://youtu.be/zjuUfls0lgo'],['개인 골든벨', '직접 문제 내고 맞히는 유형', '전과목', 'https://youtu.be/WgOWE9wvhS4'],['문제사냥 놀이', '직접 문제 내고 맞히는 유형', '4분 16초부터', 'https://youtu.be/bVGY26XlC8M?t=256'],['컷팅 스피드퀴즈', '메타인지 유형', '국·사·과', 'https://youtu.be/T4i6y_gzHeo'],['셀프 스피드퀴즈', '메타인지 유형', '국·사·과', 'https://youtu.be/xTQzHd8S7BA'],['고고전진 학습', '암기 끝판왕', '전과목', 'https://youtu.be/2iYN4XT43yE'],['피라미드 학습', '암기학습', '', 'https://youtu.be/vhdmUi0cGXo'],['점프회전 학습', '암기학습', '', 'https://youtu.be/I6NRha4Ff5s'],['수학 이어달리기', '단원정리', '수학', 'https://youtu.be/EplJ6MvYIf0'],['히든밤', '정답과 오답', '', 'https://youtu.be/LBD1a_c2SIY'],['플라이하이', '오름차순', '', 'https://youtu.be/oMFMCw5gL_Y'],['집어', '신체를 활용한 놀이', '', 'https://youtu.be/Zp4pL_3CE7I'],['변신 가위바위보', '신체를 활용한 놀이', '', 'https://youtu.be/Mw0_dKn9oLk'],['한마음퀴즈', '브레인스토밍', '', 'https://youtu.be/dYBFe9DoTLo'],['두더지 발표', '브레인스토밍', '', 'https://youtu.be/cYB3jo7W3Xw'],['너도나도', '브레인스토밍', '', 'https://youtu.be/Q0LMrWWz_3c'],['찢기빙고', '브레인스토밍', '', 'https://youtu.be/bnwkOe22kbk'],['단어대장', '브레인스토밍', '', 'https://youtu.be/r_qlaQcwBEo'],['스탑엔고', '브레인스토밍', '', 'https://youtu.be/-9pEEhGjNsI'],['집단 스피드퀴즈', '', '', 'https://youtu.be/EtSojTeVs7E'],['제자리 몸으로', '', '', 'https://youtu.be/8jqnO31TkCg'],['미션! 무궁화꽃', '', '', 'https://youtu.be/3NZHSqQrNyQ'],['대장을 찾아라', '', '', 'https://youtu.be/R1EDfovcKyk'],['미션! 수학암호', '', '', 'https://youtu.be/3fveH6bRXeA'],['뻥튀기', '', '', 'https://youtu.be/qU4xIpemshM'],['따라쟁이', '', '', 'https://youtu.be/Y0Kio3UfOQQ'],['탈락 없는 가라사대', '', '', 'https://youtu.be/JSRkPLh1hcc'],['내 얼굴을 바라봐', '', '', 'https://www.youtube.com/shorts/0jZgUwQ_SVY'],['받아그리기', '', '', 'https://youtu.be/G1RGMuh_Gkk', 'https://www.tkbell.co.kr/tkboard/woi/0000529635/5lvKa2lRnz.do'],['이름 그림퀴즈', '', '', 'https://youtu.be/HVYaAT1EyC8']]
 };
 const tb=document.getElementById('tabs'),sp=document.getElementById('spines');let tab='교실놀이';
@@ -950,7 +984,7 @@ renderS();
   const [h,...rows]=parseCsv(t);if(!h)return;
   const iM=h.findIndex(x=>x.includes('한 줄')),iN=h.findIndex(x=>x.includes('이름')),iH=h.findIndex(x=>x.includes('숨김'));
   if(iM<0)return;
-  const ok=rows.filter(r=>(r[iM]||'').trim()&&!(iH>=0&&(r[iH]||'').trim())).reverse().slice(0,100);
+  const ok=rows.filter(r=>(r[iM]||'').trim()&&!/^\[연재\d+\]/.test(r[iM])&&!(iH>=0&&(r[iH]||'').trim())).reverse().slice(0,100);
   list.innerHTML=ok.map(r=>li(r[iM],iN>=0?r[iN]:'',md(r[0]))).join('');
  }).catch(()=>{});
  load();
@@ -971,8 +1005,12 @@ renderS();
 const d=new Date(Date.now()+9*3600e3),w='일월화수목금토'[d.getUTCDay()];
 document.getElementById('today-date').textContent=`${d.getUTCFullYear()}년 ${d.getUTCMonth()+1}월 ${d.getUTCDate()}일 ${w}요일`;
 
-/* 단단력 오늘의 한 문장: 한국 시간 기준, 그날(주말·휴일엔 직전 수업일) 문장 */
-const DAN=["303|첫날엔 설렘 대신/포커페이스로./교실 한가운데에/원칙의 깃발을.",
+/* 오늘의 실록 한 문장 (한국 시간 기준, 하루도 빠짐없이)
+   1) BOOK[연도]: 그해 『단단력』 원고를 다듬은 문장 ("월일|줄/줄/줄"). 2027년판 원고가 오면 BOOK[2027]만 채우면 됨.
+   2) EXTRA: 원고가 없는 날(주말·방학·휴일)용 문장, 날짜별 ("연월일": "줄/줄~출처").
+   3) 그해 원고가 아직 없으면 작년 원고의 같은 주·같은 요일 문장을 임시로 씀.
+   4) 그래도 없으면 GEN에서 날마다 돌려 씀. */
+const DAN26=["303|첫날엔 설렘 대신/포커페이스로./교실 한가운데에/원칙의 깃발을.",
 "304|오늘은 하나만/지키세요./아침 시간엔 조용히,/자기 할 일.",
 "305|아침 고요 하나만/붙잡아도/학급은 제 궤도에/오릅니다.",
 "306|첫 주를 버틴 선생님,/고생하셨습니다./마지막 시간은/함께 노는 시간으로.",
@@ -1162,45 +1200,305 @@ const DAN=["303|첫날엔 설렘 대신/포커페이스로./교실 한가운데�
 "1229|새 선생님의 원칙을/존중하는 모습이/가르친 이의 품격을/완성합니다.",
 "1230|배운 원칙대로/잘 살아가는 것이/제자의/참된 도리입니다.",
 "1231|무사히 여기까지/와 주셔서/진심으로/고맙습니다."];
+const BOOK={2026:DAN26};
+const EXTRA={"261212":"주말입니다./교실 생각은/교실에/두고 오세요.",
+"261213":"쉬는 날의 선생님이/월요일의/교실을/지켜 줍니다.",
+"261219":"푹 쉬는 것도/선생님의/중요한/업무입니다.",
+"261220":"일요일 저녁의 걱정은/월요일 아침에/해도/늦지 않습니다.",
+"261225":"메리 크리스마스./한 해 교실을 지킨/선생님에게/가장 큰 선물을.",
+"261226":"오늘은/아무것도 하지 않아도/괜찮은/날입니다.",
+"261227":"결승선이 코앞입니다./남은 며칠은/웃으며/걸어가세요.",
+"270101":"새해 첫날./올해도/고치려 말고/주도권만.",
+"270102":"천 리 길도/한 걸음부터./새해도/첫걸음부터.~노자",
+"270103":"방학입니다./오늘은/알람 없이/일어나 보세요.",
+"270104":"지난해의 아쉬움은/지난해에게./올해의 나는/가볍게 출발합니다.",
+"270105":"잘 쉰 교사가/잘 가르칩니다./쉼도/실력입니다.",
+"270106":"우리를 괴롭히는 건/일 자체가 아니라/일에 대한/생각입니다.~에픽테토스",
+"270107":"교실 밖의 나에게도/이름이 있습니다./오늘은/그 이름으로 사세요.",
+"270108":"읽고 싶던 책 한 권,/보고 싶던 사람/한 명이면/충분한 하루.",
+"270109":"지나침은/모자람과/같습니다./쉼도 일도 알맞게.~공자",
+"270110":"작년 교실에서/잘한 일 세 가지를/적어 보세요./생각보다 많습니다.",
+"270111":"아이들은/선생님 말보다/선생님 표정을/먼저 배웁니다.",
+"270112":"방학에 쌓은 여유가/학기 중의 나를/구해 줍니다.",
+"270113":"원칙은 적을수록/힘이 셉니다./네 가지면/충분합니다.",
+"270114":"같은 강물에/두 번 들어갈 수/없습니다./새 학년은 새 강물.~헤라클레이토스",
+"270115":"푹 자고/잘 먹고/많이 웃는 것,/방학 숙제 끝.",
+"270116":"선생님이/행복해야/아이들도/행복합니다.",
+"270117":"작은 습관 하나가/1년의 교실을/바꿉니다./아침 고요처럼.",
+"270118":"통제할 수 있는 것과/없는 것을/구분하세요./평온은 거기서 옵니다.~에픽테토스",
+"270119":"교사는 단거리가 아니라/마라톤입니다./방학은/급수대입니다.",
+"270120":"잘못하면/고치기를/꺼리지/말라.~공자",
+"270121":"인정하는 용기는/아이에게도/어른에게도/똑같이 어렵습니다.",
+"270122":"오늘은 교과서 대신/좋아하는 것/하나에/마음을 쓰세요.",
+"270123":"급할수록/돌아가라./느린 길이/오래 갑니다.~옛말",
+"270124":"세 사람이 길을 가면/그중에/반드시/나의 스승이 있습니다.~공자",
+"270125":"동료와 마시는/차 한잔이/어떤 연수보다/힘이 될 때가 있지요.",
+"270126":"아는 것은 안다 하고/모르는 것은/모른다 하는 것,/그것이 아는 것입니다.~공자",
+"270127":"작년의 금쪽이도/올해는/한 뼘/자라 있을 겁니다.",
+"270128":"교실 정리는/마음 정리의/시작입니다.",
+"270129":"낙숫물이/댓돌을 뚫습니다./작은 반복이/원칙을 만듭니다.~옛말",
+"270130":"1월의 마지막 주말./방학은/아직/한창입니다.",
+"270131":"배우고 때때로 익히면/또한/기쁘지/아니한가.~공자",
+"270201":"2월입니다./새 교실을 그리되/아직은/그리기만 하세요.",
+"270202":"학급 규칙은/많을수록/지키기/어려워집니다.",
+"270203":"새 학년 계획표의/빈칸은/여유로/남겨 두세요.",
+"270204":"가는 말이/고와야/오는 말이/곱습니다.~옛말",
+"270205":"설 연휴가/다가옵니다./교실 걱정은/잠시 내려 두세요.",
+"270206":"설 연휴입니다./가족 곁에서/교사의 이름표는/잠시 내려 두세요.",
+"270207":"새해 복/많이 받으세요./올해 교실에도/복이 들기를.",
+"270208":"떡국 한 그릇만큼/나이를 먹고/그만큼/더 너그러워지기를.",
+"270209":"명절 뒤의 피로는/당연합니다./천천히/돌아오세요.",
+"270210":"새 학년 첫 주에/할 말은/짧을수록/좋습니다.",
+"270211":"아이들을 처음 만날 때/웃음은 아끼고/원칙은/먼저 보여 주세요.",
+"270212":"첫날의 포커페이스,/거울 앞에서/한 번/연습해 보세요.",
+"270213":"새 출석부에 적힌/이름들이/1년 뒤엔/추억이 될 거예요.",
+"270214":"푸른색은 쪽에서/나왔지만/쪽보다/더 푸릅니다.~순자",
+"270215":"교실 문을 열기 전,/깊게 한 번/숨을/쉬어 보세요.",
+"270216":"원칙 네 개를/종이에 적어/교탁 위에/올려 두세요.",
+"270217":"지금 만든 자료 하나가/봄의 나를/구해 줄/거예요.",
+"270218":"화는 예상 못 한/일에서 옵니다./새 학년의 사고도/미리 예약해 두세요.",
+"270219":"새 학년 준비는/완벽보다/완수./절반이면 충분합니다.",
+"270220":"2월의 주말./설렘 반 걱정 반,/그게/정상입니다.",
+"270221":"아침에 스스로 말하라./오늘 나는/무례한 이를/만날 것이라고.~마르쿠스 아우렐리우스",
+"270222":"2월의 마지막 주./두려움보다/기대를/조금 더 담아 보세요.",
+"270223":"새 학년 첫날이/곧입니다./준비는 충분합니다./선생님이니까요.",
+"270224":"모든 걸 내 탓으로/여기지 마세요./우리는 세상의/중심이 아닙니다.",
+"270225":"가르치는 동안/우리는/배웁니다.~세네카",
+"270226":"이번 주가 지나면/새 교실입니다./오늘은/마음껏 쉬세요.",
+"270227":"방학의 마지막 주말./잠을/충분히/저금해 두세요.",
+"270228":"내일모레부터/시작입니다./오늘 밤은/일찍 주무세요.",
+"270301":"삼일절입니다./내일부터 새 학년,/오늘은/걱정 없이 쉬세요.",
+"270306":"첫 주를 지나온/선생님,/주말엔 교실을/잊어도 됩니다.",
+"270307":"한 주 동안/깃발을 꽂았다면/오늘은/쉬는 날입니다.",
+"270313":"3월의 주말은/잠이 보약입니다./푹/주무세요.",
+"270314":"2주를 버텼습니다./이미/절반은/성공입니다.",
+"270320":"쉬는 날까지/아이 생각을 하는 건/착한 게 아니라/지치는 길입니다.",
+"270321":"3월의 피로는/진짜입니다./오늘은/몸을 먼저 챙기세요.",
+"270327":"3월을 버틴 선생님께/박수를./다음 달은/조금 더 쉬워집니다.",
+"270328":"3월의 마지막 주말./한 달 동안/참/고생 많으셨습니다.",
+"270403":"봄볕이 좋습니다./오늘은 교실 대신/햇볕 아래/걸어 보세요.",
+"270404":"꽃이 피는 데에도/시간이 걸립니다./아이들도/그렇습니다.",
+"270410":"4월의 주말,/채점 대신/꽃구경을/권합니다.",
+"270411":"죽음의 4월에도/주말은 옵니다./오늘은/천사처럼 쉬세요.",
+"270417":"학습지 대신/좋아하는 음악/한 곡으로/주말을 여세요.",
+"270418":"주말엔 실록도/쉬어 갑니다./선생님도/쉬어 가세요.",
+"270424":"아이의 문제는/아이의 몫,/선생님의 휴일은/선생님의 몫.",
+"270425":"4월의 마지막 주말./죽음의 4월을/버틴 나에게/칭찬 한마디.",
+"270501":"5월의 첫 주말./교실 생각은/한 줄도/하지 마세요.",
+"270502":"가정의 달입니다./오늘은 나의 가족에게/선생님 말고/한 사람으로.",
+"270503":"연휴 한가운데./잘 쉬는 것이/연휴 뒤 교실을/지킵니다.",
+"270504":"어린이날을 앞두고./선생님도/한때는/어린이였습니다.",
+"270508":"어버이날입니다./오늘은 아이보다/나의 부모님께/전화 한 통을.",
+"270509":"연휴는 짧고/교실은 깁니다./오늘을/아끼세요.",
+"270515":"스승의 날입니다./고맙다는 한마디를/오래/간직하세요.",
+"270516":"선생님이/지치지 않는 것이/아이들에게 주는/가장 큰 선물입니다.",
+"270522":"원칙은 엄격하게,/주말은/느슨하게.",
+"270523":"기록은 월요일에,/주말엔/기억을/쉬게 하세요.",
+"270524":"대체 휴일입니다./하루 더 쉬는/기쁨을/온전히 누리세요.",
+"270529":"5월의 마지막 주말./한 학기의/절반을/넘었습니다.",
+"270530":"수첩은 덮고/휴대폰도 덮고/오늘은/나만 펼치세요.",
+"270602":"쉬는 수요일./한 주의 한가운데서/숨을/돌리세요.",
+"270605":"교사의 평온이/교실의 날씨를/정합니다./맑게 쉬세요.",
+"270606":"현충일입니다./지켜 준 사람들 덕에/오늘의 교실이/있습니다.",
+"270612":"6월의 주말./기록의 달일수록/쉼은 더/필요합니다.",
+"270613":"6월의 절반./지금까지/충분히/잘해 왔습니다.",
+"270619":"더위가 시작됩니다./물 한 잔과/그늘 한 자락의/여유를.",
+"270620":"화를 참는 것보다/화날 일을/예약해 두는 것이/더 쉽습니다.",
+"270626":"상반기의 마지막 주말./잘 버틴/나에게/박수를.",
+"270627":"잔소리를 줄이면/목소리가/살아납니다./주말엔 목도 쉬게.",
+"270703":"7월은 바쁩니다./그래서/주말은/더 소중합니다.",
+"270704":"생기부 마감 전 주말./오늘은 한 줄도/쓰지 않을/권리가 있습니다.",
+"270710":"방학이 보입니다./빨리 달릴 필요 없이/천천히/걸어가세요.",
+"270711":"행정 서류는/완벽보다/완수./주말엔 그마저도 잊고.",
+"270716":"쉬는 금요일./긴 주말의/시작을/즐기세요.",
+"270717":"제헌절입니다./법보다 앞서는 건/서로를 지키는/약속입니다.",
+"270718":"남은 일주일./결승선 앞에서/넘어지지 않게/천천히.",
+"270724":"1학기 끝./선생님,/정말/수고하셨습니다.",
+"270725":"방학 첫 주말./아무 계획 없는/하루를/허락하세요.",
+"270727":"여름방학입니다./오늘은/늦잠을/권합니다.",
+"270728":"교실은 잠시 잠들고/선생님은/잠시/깨어나는 시간.",
+"270729":"방학의 하루는/학기의 일주일을/버티게 하는/저금입니다.",
+"270730":"한 학기 동안/쌓인 피로를/오늘은/털어 내세요.",
+"270731":"7월의 마지막 날./방학 숙제는/하나,/잘 쉬기.",
+"270801":"8월입니다./교실 문은/닫혀 있어도/괜찮습니다.",
+"270802":"쉬어야 할 때/쉬는 것도/원칙입니다.",
+"270803":"여행지에서도/교실 사진을 찍는다면/그건/직업병입니다.",
+"270804":"더운 날엔/무리하지 말기./교사도/사람입니다.",
+"270805":"2학기 수업 자료/하나만 준비해 두면/가을의 내가/고마워합니다.",
+"270806":"방학의 한가운데./지금 이 여유를/충분히/누리세요.",
+"270807":"여름의 주말./잘 먹고/잘 쉬는 것이/전부입니다.",
+"270808":"교실에서 배운 것보다/교실 밖에서 배운 것이/수업을/살릴 때가 있습니다.",
+"270809":"좋은 수업은/좋은 휴식에서/나옵니다.",
+"270810":"1학기의 금쪽이를/떠올리며/웃을 수 있다면/잘 쉬고 있는 겁니다.",
+"270811":"읽기만 하고/덮어 둔 책,/이번 방학에/끝까지 읽어 보세요.",
+"270812":"죽고자 하면 살고/살고자 하면/죽는다./그 각오는 개학 날에.~이순신",
+"270813":"방학의 끝이/보입니다./아쉬움은/여유로 바꾸세요.",
+"270814":"2학기는/리셋입니다./원칙 네 개만/챙겨 가세요.",
+"270815":"광복절입니다./자유는/지켜 낼 때/더 빛납니다.",
+"270816":"대체 휴일입니다./방학의 덤 같은/하루를/누리세요.",
+"270817":"개학 첫날의 말은/한 문장이면/충분합니다./“원칙은 그대로.”",
+"270818":"2학기 첫 계획은/욕심의/반만/세우세요.",
+"270819":"새 학기를 앞둔/설렘도 걱정도/모두/정상입니다.",
+"270821":"2학기 첫 주를/지났습니다./주말엔/푹 쉬세요.",
+"270822":"리셋 버튼은/눌렀습니다./이제/천천히 가면 됩니다.",
+"270828":"가을이 옵니다./교실 창밖의 하늘도/한 번씩/올려다보세요.",
+"270829":"8월의 마지막 주말./2학기를 버틸/힘을/모으는 날입니다.",
+"270904":"9월의 주말./무엇을 더 할지보다/무엇을 뺄지/생각해 보세요.",
+"270905":"학교는 선생님 없이도/돌아가지만/선생님의 주말은/선생님 것입니다.",
+"270911":"아이들은 주말에/다 잊고 옵니다./선생님도/다 잊으세요.",
+"270912":"추석 연휴가/다가옵니다./마음은/벌써 고향에.",
+"270918":"명절 뒤의 주말./따라가느라/애쓰셨습니다.",
+"270919":"명절의 피로는/주말에/천천히/풀어 주세요.",
+"270923":"쉬는 목요일./한 주의 덤 같은/하루를/누리세요.",
+"270924":"추석 연휴입니다./오늘만큼은/교실 대신/가족 곁에.",
+"270925":"한가위입니다./오늘만큼은/교실 걱정 없이/풍성하게.",
+"270926":"긴 주말의 끝./내일은/되찾는/날입니다.",
+"271002":"10월의 첫 주말./단풍 하나에/한 주의/피로를 걸어 두세요.",
+"271003":"개천절입니다./하늘이 열린 날,/마음도/열어 보세요.",
+"271004":"대체 휴일입니다./덤으로 받은/하루를/아낌없이 쓰세요.",
+"271008":"쉬는 금요일./오늘은/아무 생각 없이/쉬세요.",
+"271009":"한글날입니다./아이들의 서툰 글씨/하나도/소중한 기록입니다.",
+"271010":"수업 일수의/절반을 넘었습니다./이미 충분히/잘하고 있습니다.",
+"271016":"가을의 주말./교실 생각 대신/하늘을/올려다보세요.",
+"271017":"결승선이/보이기 시작합니다./천천히/걸어도 됩니다.",
+"271023":"선생님의 수첩도/주말엔/쉬어야/합니다.",
+"271024":"콩 심은 데/콩 나고/팥 심은 데/팥 납니다.~옛말",
+"271030":"10월의 마지막 주말./남은 두 달은/덜 애써도/괜찮습니다.",
+"271031":"10월의 마지막 날./한 해의/끝이/보이기 시작합니다.",
+"271106":"11월의 첫 주말./진도 걱정은/월요일의/나에게.",
+"271107":"화는 예상 못 한/일에서 옵니다./다음 주 사고도/미리 예약해 두세요.",
+"271113":"11월의 한가운데./지금이/가장 힘든/구간입니다.",
+"271114":"힘든 구간에서는/속도를 늦추는 것이/지혜입니다.",
+"271120":"1년 동안 뿌린/씨앗이/조용히/자라고 있습니다.",
+"271121":"모든 걸 내 탓으로/여기지 마세요./툭툭 털고/돌아오세요.",
+"271127":"11월의 마지막 주말./12월은/매일 힘 빼는/달입니다.",
+"271128":"한 해를 돌아보면/생각보다/많은 일을/해냈습니다.",
+"271204":"12월입니다./이제는/출근만 해도/충분합니다.",
+"271205":"남은 날을 세기보다/오늘 하루를/가볍게/보내세요.",
+"271211":"결승선이/2주 앞입니다./건강한 완주가/금메달입니다.",
+"271212":"겨울 주말./따뜻한 차 한잔과/아무 생각 없는/시간을.",
+"271218":"마지막 주말 전 주말./올해의 나에게/고맙다고/말해 주세요.",
+"271219":"연말의 주말./한 해를/조용히/정리해 보세요.",
+"271224":"크리스마스이브입니다./오늘은 교실도/선생님도/쉬어 갑니다.",
+"271225":"메리 크리스마스./선생님이/아이들의 가장 큰/선물이었습니다.",
+"271226":"크리스마스 다음 날./남은 며칠은/웃으며/걸어가세요.",
+"271231":"올해의 마지막 날./무사히 와 준/나에게/박수를."};
+const GEN=["주말입니다./교실의 일은/교실에/두고 오세요.",
+"쉬는 날의 선생님이/다음 주 교실을/지켜 줍니다.",
+"선생님이/행복해야/아이들도/행복합니다.",
+"원칙은 엄격하게,/쉬는 날은/느슨하게.",
+"고치려 하지 말고/주도권만./오늘은/그것마저 쉬세요.",
+"잘 쉰 교사가/잘 가르칩니다./쉼도/실력입니다.",
+"천 리 길도/한 걸음부터./쉬어 가는 걸음도/걸음입니다.~노자",
+"지나침은/모자람과/같습니다./쉼도 일도 알맞게.~공자",
+"우리를 괴롭히는 건/일 자체가 아니라/일에 대한/생각입니다.~에픽테토스",
+"급할수록/돌아가라./느린 길이/오래 갑니다.~옛말",
+"낙숫물이/댓돌을 뚫습니다./작은 반복이/원칙을 만듭니다.~옛말",
+"교사는 단거리가 아니라/마라톤입니다./오늘은/급수대에서 쉬세요.",
+"아이의 문제는/아이의 몫,/선생님의 휴일은/선생님의 몫.",
+"모든 걸 내 탓으로/여기지 마세요./툭툭 털고/돌아오세요.",
+"교사의 평온이/교실의 날씨를/정합니다./맑게 쉬세요.",
+"가르치는 동안/우리는/배웁니다.~세네카",
+"세 사람이 길을 가면/그중에/반드시/나의 스승이 있습니다.~공자",
+"기록은 내일,/오늘은/기억을/쉬게 하세요.",
+"잔소리를 줄이면/목소리가/살아납니다./오늘은 목도 쉬게.",
+"푹 자고/잘 먹고/많이 웃는 것,/오늘의 숙제 끝.",
+"작은 습관 하나가/1년의 교실을/바꿉니다./아침 고요처럼.",
+"통제할 수 있는 것과/없는 것을/구분하세요./평온은 거기서 옵니다.~에픽테토스"];
 {
- const k=new Date(Date.now()+9*3600e3),y=k.getUTCFullYear(),md=(k.getUTCMonth()+1)*100+k.getUTCDate();
- let i=0;
- if(y>2026)i=DAN.length-1;
- else if(y==2026)DAN.forEach((r,j)=>{if(+r.split('|')[0]<=md)i=j});
- const [ds,txt]=DAN[i].split('|'),m=Math.floor(ds/100),dd=ds%100,wd=new Date(2026,m-1,dd).getDay();
- const T=[,'월밀','화분','수생','목힘','금당'][wd],N=[,'미는 날','분리하는 날','생색내는 날','힘 빼는 날','당기는 날'][wd];
- const ls=txt.split('/'),h=Math.max(1,ls.length-2);
+ const k=new Date(Date.now()+9*3600e3),y=k.getUTCFullYear(),mo=k.getUTCMonth()+1,da=k.getUTCDate(),md=mo*100+da,wd=k.getUTCDay();
+ const pad=n=>String(n).padStart(2,'0'),T=['','월밀','화분','수생','목힘','금당'],N=['','미는 날','분리하는 날','생색내는 날','힘 빼는 날','당기는 날'];
+ const find=(yr,mmdd)=>(BOOK[yr]||[]).findIndex(r=>+r.split('|')[0]==mmdd);
+ let txt,src='',book=-1,num=0;
+ let i=find(y,md);
+ if(i>=0){book=1;num=i+1;txt=BOOK[y][i].split('|')[1]}
+ else if(EXTRA[pad(y%100)+pad(mo)+pad(da)])txt=EXTRA[pad(y%100)+pad(mo)+pad(da)];
+ else if(!BOOK[y]&&BOOK[y-1]){const p=new Date(Date.UTC(y,mo-1,da)-364*864e5),j=find(y-1,(p.getUTCMonth()+1)*100+p.getUTCDate());if(j>=0){book=1;num=j+1;txt=BOOK[y-1][j].split('|')[1]}}
+ if(!txt&&y==2026&&md<1208){DAN26.forEach((r,j)=>{if(+r.split('|')[0]<=md){num=j+1;txt=r.split('|')[1]}});book=num?1:-1}
+ if(!txt)txt=GEN[Math.floor(Date.UTC(y,mo-1,da)/864e5)%GEN.length];
+ [txt,src]=txt.split('~');
+ const ls=txt.split('/'),h=Math.max(1,ls.length-2),bw=book>0?(wd>=1&&wd<=5?wd:5):0;
  document.getElementById('dan-text').innerHTML=ls.map((x,j)=>j<h?x:`<em>${x}</em>`).join('<br>');
- document.getElementById('dan-label').innerHTML=`단단력 <em>오늘의 한 문장</em><br>${T} · ${N}`;
- const tg=document.getElementById('dan-tag');tg.textContent=T;tg.hidden=!(y==2026&&+ds==md);
- document.getElementById('dan-foot').textContent=`『단단력』 ${m}월 ${dd}일 · ${i+1}일차`;
+ const tg=document.getElementById('dan-tag');
+ if(book>0){
+  document.getElementById('dan-label').innerHTML=`단단력 <em>오늘의 한 문장</em><br>${T[bw]} · ${N[bw]}`;
+  tg.textContent=T[bw];tg.hidden=!(wd>=1&&wd<=5);
+  document.getElementById('dan-foot').textContent=`『단단력』 ${mo}월 ${da}일 · ${num}일차`;
+ }else{
+  const wk=wd==0||wd==6;
+  document.getElementById('dan-label').innerHTML=`대왕실록 <em>오늘의 한 줄</em><br>${wk?'주말':'쉬는 날'} · 쉬어 가는 날`;
+  tg.textContent='쉼';tg.hidden=false;
+  document.getElementById('dan-foot').textContent=`대왕실록 ${mo}월 ${da}일 · `+(src?`${src}의 말`:'쉬어 가는 한 줄');
+ }
 }
 }
 
-/* 지도사례 연재: SERIAL 맨 앞이 최신 화 */
-const SERIAL=window.SERIAL_DATA||[];
+/* 지도사례 연재: 화마다 date(한국 날짜)가 되면 자동 공개, 매주 월요일. 댓글은 '다녀갑니다' 구글폼에 "[연재N] " 머리말을 붙여 보내고 같은 시트에서 읽음 */
 (function(){
-  const grid=document.getElementById('serialGrid'),dlg=document.getElementById('reader');
-  if(!grid||!SERIAL.length)return;
+  const ALL=window.SERIAL_DATA||[],grid=document.getElementById('serialGrid'),dlg=document.getElementById('reader');
+  if(!grid||!ALL.length)return;
+  const kst=new Date(Date.now()+9*3600e3),today=kst.toISOString().slice(0,10);
+  const live=ALL.filter(e=>!e.date||e.date<=today).sort((x,y)=>y.no-x.no);
+  const next=ALL.filter(e=>e.date&&e.date>today).sort((x,y)=>x.no-y.no)[0];
+  if(!live.length)return;
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const md=d=>{const [,m,dd]=d.split('-');return `${+m}월 ${+dd}일`};
   const body=b=>b.map(x=>x.h?`<h5>${esc(x.h)}</h5>`:x.q?`<blockquote>${esc(x.q)}</blockquote>`:`<p>${esc(x)}</p>`).join('');
-  const open=i=>{const e=SERIAL[i];if(!e.body)return;
-    document.getElementById('readerEp').textContent=`제${e.no}화`;
+  /* 댓글 */
+  const SHEET='https://docs.google.com/spreadsheets/d/1RLmuF3rKL16aN-twWl0K_79Hdk2RAxY88DI24-mMD6w/gviz/tq?tqx=out:csv&gid=1067524102';
+  const FORM='https://docs.google.com/forms/d/e/1FAIpQLScX5I1nGmVZToViRBBhc1Cg4B4nRfcEtGcAtpdCdseJYU6NLg/formResponse';
+  const E_MSG='entry.1518430132',E_NAME='entry.396763364';
+  let cm=null,cur=null;
+  const csv=t=>{const rows=[];let r=[],v='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){v+='"';i++}else q=false}else v+=c}
+    else if(c==='"')q=true;else if(c===','){r.push(v);v=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(v);rows.push(r);r=[];v=''}else v+=c}
+    if(v||r.length){r.push(v);rows.push(r)}return rows};
+  const cday=s=>{const n=String(s).match(/\d+/g);if(!n||n.length<3)return'';return n[0].length===4?`${+n[1]}월 ${+n[2]}일`:`${+n[0]}월 ${+n[1]}일`};
+  const loadC=()=>fetch(SHEET+'&t='+Date.now()).then(r=>r.ok?r.text():'').then(t=>{cm={};
+    if(!t||t.trim().startsWith('<'))return;const [h,...rows]=csv(t);if(!h)return;
+    const iM=h.findIndex(x=>x.includes('한 줄')),iN=h.findIndex(x=>x.includes('이름')),iH=h.findIndex(x=>x.includes('숨김'));if(iM<0)return;
+    rows.forEach(r=>{const m=(r[iM]||'').match(/^\[연재(\d+)\]\s*([\s\S]*)$/);if(!m||!m[2].trim()||(iH>=0&&(r[iH]||'').trim()))return;
+      (cm[m[1]]=cm[m[1]]||[]).push({m:m[2].trim(),n:iN>=0?r[iN]:'',d:cday(r[0])})})}).catch(()=>{cm={}});
+  const cli=c=>`<li>${esc(c.m)}<small>${esc(c.n||'익명')}${c.d?' · '+esc(c.d):''}</small></li>`;
+  const showC=()=>{const l=document.getElementById('rcList'),k=document.getElementById('rcCount');if(!cur)return;
+    if(!cm){l.innerHTML='<li class="rc-empty">불러오는 중…</li>';return}
+    const a=(cm[cur.no]||[]).slice().reverse();k.textContent=a.length?`${a.length}개`:'';
+    l.innerHTML=a.length?a.map(cli).join(''):'<li class="rc-empty">첫 댓글을 남겨 주세요.</li>'};
+  const open=i=>{const e=live[i];if(!e||!e.body)return;cur=e;
+    document.getElementById('readerEp').textContent=`제${e.no}화${e.date?' · '+md(e.date):''}`;
     document.getElementById('readerTitle').textContent=e.title;
     document.getElementById('readerBody').innerHTML=body(e.body);
     document.getElementById('readerSrc').textContent=e.src||'『교사를 지키는 단단한 생활지도』에서';
+    document.getElementById('rcNote').textContent='';
+    showC();if(!cm)loadC().then(showC);
     dlg.showModal();dlg.scrollTop=0;history.replaceState(null,'',`#serial-${e.no}`)};
-  const f=SERIAL[0];
+  const f=live[0],rest=live.slice(1);
   grid.innerHTML=`<article class="feature"><div class="ep">이번 회 · 제${f.no}화</div><h3 data-i="0">${esc(f.title)}</h3>${f.quote?`<blockquote>${esc(f.quote)}</blockquote>`:''}<p>${esc(f.lead||'')}</p><button type="button" class="btn" data-i="0">전문 읽기</button></article>
-  <ul class="eps">${SERIAL.slice(1).map((e,k)=>`<li${e.body?` class="on" tabindex="0" role="button" data-i="${k+1}"`:''}><b>${e.no?`제${e.no}화`:esc(e.tag||'')}</b><h4>${esc(e.title)}</h4><span>${esc(e.lead||'')}</span></li>`).join('')}${SERIAL.length<2?'<li><b>다음 회</b><h4>다음 사례를 고르는 중입니다</h4><span>한 편씩 이어 올립니다</span></li>':''}</ul>`;
+  <ul class="eps">${next?`<li class="soon"><b>다음 회</b><h4>${esc(next.title)}</h4><span>${md(next.date)} 월요일 공개</span></li>`:''}${rest.map((e,k)=>`<li class="on" tabindex="0" role="button" data-i="${k+1}"><b>제${e.no}화</b><h4>${esc(e.title)}</h4><span>${esc(e.lead||'')}</span></li>`).join('')}</ul>`;
   grid.addEventListener('click',ev=>{const t=ev.target.closest('[data-i]');if(t)open(+t.dataset.i)});
   grid.addEventListener('keydown',ev=>{const t=ev.target.closest('li[data-i]');if(t&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();open(+t.dataset.i)}});
   document.getElementById('readerClose').onclick=()=>dlg.close();
   dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close()});
   dlg.addEventListener('close',()=>{if(location.hash.startsWith('#serial-'))history.replaceState(null,'','#serial')});
-  const m=location.hash.match(/^#serial-(\d+)$/);if(m){const i=SERIAL.findIndex(e=>e.no==m[1]);if(i>=0)open(i)}
+  const rf=document.getElementById('rcForm'),note=document.getElementById('rcNote');
+  rf.addEventListener('submit',async ev=>{ev.preventDefault();if(!cur)return;
+    const m=document.getElementById('rcMsg').value.trim(),nm=document.getElementById('rcName').value.trim();
+    if(!m){note.textContent='댓글을 적어 주세요.';return}
+    const b=rf.querySelector('button');b.disabled=true;note.textContent='남기는 중…';
+    const fd=new FormData();fd.append(E_MSG,`[연재${cur.no}] ${m}`);fd.append(E_NAME,nm);
+    try{await fetch(FORM,{method:'POST',mode:'no-cors',body:fd});rf.reset();note.textContent='고맙습니다. 댓글이 남겨졌습니다.';
+      cm=cm||{};(cm[cur.no]=cm[cur.no]||[]).push({m,n:nm,d:'방금'});showC()}
+    catch(_){note.textContent='남기지 못했습니다. 잠시 뒤 다시 해 주세요.'}
+    b.disabled=false});
+  const h=location.hash.match(/^#serial-(\d+)$/);if(h){const i=live.findIndex(e=>e.no==h[1]);if(i>=0)open(i)}
 })();
 </script>
 
+<script>
+/* 조보: data-end 날짜(한국 시간)가 지나면 '마감' 표시 후 맨 뒤로 */
+(function(){const k=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);const L=document.querySelector('.jobo .list');if(!L)return;
+L.querySelectorAll('.notice[data-end]').forEach(n=>{if(k>n.dataset.end){n.classList.add('closed');const s=n.querySelector('.t span');if(s)s.textContent='마감';L.appendChild(n)}})})();
+</script>
 </body>
 </html>
