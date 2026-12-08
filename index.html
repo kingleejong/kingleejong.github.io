@@ -2183,7 +2183,7 @@ function fold(sel,nPhone,nWide,label){const el=document.querySelector(sel);if(!e
   b.hidden=extra<=0;b.textContent=open?'접기':`${label} ${extra}개 더 보기`}
  b.addEventListener('click',()=>{open=!open;apply();if(!open)el.scrollIntoView({block:'start'})});
  new MutationObserver(()=>{open=false;apply()}).observe(el,{childList:true});ph.addEventListener('change',apply);apply()}
-fold('#spines',6,15,'놀이');fold('.cgrid',3,99,'연수');fold('.covers',3,99,'책');})();
+fold('#spines',6,15,'놀이');})();
 /* 책장 괘선을 세로 글줄 사이에 맞춤 (문장 길이가 바뀌어도) */
 (function(){function align(){document.querySelectorAll('.page .half').forEach(h=>{const v=h.querySelector('.v');if(!v)return;
  const p=parseFloat(getComputedStyle(v).lineHeight);if(!p)return;const hr=h.getBoundingClientRect(),vr=v.getBoundingClientRect();
