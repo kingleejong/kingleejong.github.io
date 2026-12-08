@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#1c1a17">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Batang:wght@400;700&family=Nanum+Brush+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion, a teacher-author's home that should feel like an old royal record
    IDEA 조선왕조실록 서책: 한지, 먹 계선, 인주 도장, 판심이 있는 펼친 책장
@@ -295,6 +295,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .fold-hide{display:none!important}
 .foldbtn{display:block;margin:16px auto 0;font:16px "Gowun Batang",serif;padding:10px 26px;background:transparent;color:inherit;border:1px solid currentColor;cursor:pointer}
 .foldbtn:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+
+/* 방(榜): 메인 홍보 한 장. 내용은 맨 아래 script의 BANG만 바꾸면 됨 */
+.bang{padding-top:0}
+.bang .sheet{position:relative;max-width:880px;margin:0 auto;background:#fbf6ea;color:#1c1a17;border:1px solid #cbbd9f;box-shadow:0 1px 0 #cbbd9f,8px 10px 0 rgba(28,26,23,.12);padding:34px clamp(22px,4vw,48px) 28px;transform:rotate(-.6deg);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:center}
+.bang .sheet::before{content:"";position:absolute;inset:8px;border:1px solid #1c1a17;outline:3px solid #1c1a17;outline-offset:3px;pointer-events:none;opacity:.85}
+.bang .paste{position:absolute;top:-10px;width:70px;height:22px;background:rgba(203,189,159,.65);transform:rotate(-4deg)}
+.bang .paste.l{left:30px}.bang .paste.r{right:30px;transform:rotate(5deg)}
+.bang .k{font-size:14px;color:#b5301c;font-weight:700;letter-spacing:.08em}
+.bang h2{font-family:"Nanum Brush Script","Song Myung",serif;font-size:clamp(46px,7vw,72px);line-height:1;margin:6px 0 10px;letter-spacing:0}
+.bang p{margin:0 0 16px;color:#3d372d;font-size:16px;max-width:46ch}
+.bang .row{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap}
+.bang .dday{font-family:"Song Myung",serif;font-size:20px}.bang .dday b{color:#b5301c;font-weight:400;font-size:28px}
+.bang .dday small{display:block;font-family:"Gowun Batang",serif;font-size:13px;color:#5b5345}
+.bang .go{display:inline-block;background:#b5301c;color:#fff4e6;text-decoration:none;font-size:17px;padding:12px 26px;border-radius:2px;box-shadow:inset 0 0 0 2px #fff4e6,inset 0 0 0 3px #b5301c}
+.bang .go:hover{filter:brightness(1.08)}
+.bang .stamp2{width:96px;height:96px;background:rgba(181,48,28,.9);color:#fff4e6;display:grid;place-items:center;font-family:"Song Myung",serif;font-size:26px;line-height:1.1;text-align:center;transform:rotate(6deg);box-shadow:inset 0 0 0 4px #fff4e6;mix-blend-mode:multiply}
+@media(max-width:560px){.bang .sheet{grid-template-columns:minmax(0,1fr);padding-top:30px}.bang .stamp2{position:absolute;right:20px;top:22px;width:64px;height:64px;font-size:17px}.bang h2{padding-right:70px}}
 </style>
 
 
@@ -336,6 +353,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </figure>
 </div>
 </section>
+
+<section class="bang band" id="bang" hidden aria-label="방"><div class="wrap"><div class="sheet" id="bangSheet"></div></div></section>
 
 <section class="jobo band" id="jobo" style="padding-top:0"><div class="wrap">
   <div class="sechead" style="border:0;margin-bottom:12px"><h2>조보</h2><p>이종실록과 집현전의 새 소식을 알립니다.</p></div>
@@ -2998,6 +3017,25 @@ fold('#spines',6,15,'놀이');})();
  h.style.background=`repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px ${p}px)`;h.style.backgroundSize=`${p}px 100%`;h.style.backgroundPosition=`${off-0.5}px 0`})}
  align();if(document.fonts)document.fonts.ready.then(align);addEventListener('resize',align);addEventListener('load',align);
  document.querySelectorAll('.page .v').forEach(v=>new MutationObserver(align).observe(v,{childList:true,characterData:true,subtree:true}))})();
+</script>
+<script>
+/* 방(榜): 가장 알리고 싶은 소식 한 장. 바꿀 땐 이 BANG만 고치면 됨. end(마감일, 한국 날짜)가 지나면 저절로 내려감 */
+const BANG={
+ label:'집현전 · 2027 신규 회원',
+ title:'집현전 동지를 구합니다',
+ body:'교실에서 해 본 수업놀이를 함께 만들고 나누는 연구회입니다. 전국 50명의 선생님이 매주 자료를 블로그에 올립니다. 2027년을 함께할 선생님을 기다립니다.',
+ end:'2026-12-25',
+ btn:'지원하기',
+ href:'https://forms.gle/oBZFdXcwfSGjAXpW6',
+ seal:'集賢殿'
+};
+(function(){const B=BANG,sec=document.getElementById('bang');if(!B||!B.title)return;
+ const kst=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);if(B.end&&kst>B.end)return;
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let dd='';if(B.end){const n=Math.round((Date.parse(B.end)-Date.parse(kst))/864e5);const [,m,d]=B.end.split('-').map(Number);
+  dd=`<div class="dday">${n?`마감까지 <b>${n}</b>일`:'<b>오늘</b> 마감'}<small>${m}월 ${d}일까지</small></div>`}
+ document.getElementById('bangSheet').innerHTML=`<i class="paste l"></i><i class="paste r"></i><div><div class="k">${esc(B.label)}</div><h2>${esc(B.title)}</h2><p>${esc(B.body)}</p><div class="row">${dd}${B.href?`<a class="go" href="${esc(B.href)}" target="_blank" rel="noopener">${esc(B.btn||'자세히 보기')}</a>`:''}</div></div>${B.seal?`<div class="stamp2" aria-hidden="true"><span>${[...B.seal].map(esc).join('<br>')}</span></div>`:''}`;
+ sec.hidden=false})();
 </script>
 </body>
 </html>
