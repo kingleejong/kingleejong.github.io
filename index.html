@@ -1639,6 +1639,13 @@ renderS();
  }).catch(()=>{document.querySelector('.count').hidden=true});
 }
 
+/* 방금 남긴 글: 구글 시트 반영이 1~5분 늦으므로, 내 브라우저에 하루 동안 기억했다가 시트에 뜰 때까지 함께 보여 줌 */
+window.DWPend={
+ get(){try{const a=JSON.parse(localStorage.getItem('dw-pending')||'[]');return a.filter(x=>Date.now()-x.t<864e5)}catch(_){return[]}},
+ add(m,n){const a=this.get();a.push({m,n,t:Date.now()});try{localStorage.setItem('dw-pending',JSON.stringify(a))}catch(_){}},
+ sync(sheetMsgs){const set=new Set(sheetMsgs.map(x=>x.trim()));const a=this.get().filter(x=>!set.has(x.m.trim()));try{localStorage.setItem('dw-pending',JSON.stringify(a))}catch(_){}return a}
+};
+
 /* 한 줄 남기기: 사이트 입력칸 → 뒤에서 구글폼으로 제출, 응답 시트를 읽어 보여 줌. 시트에 '숨김' 열을 만들고 O를 적은 줄은 가림 */
 {
  const SHEET='https://docs.google.com/spreadsheets/d/1RLmuF3rKL16aN-twWl0K_79Hdk2RAxY88DI24-mMD6w/gviz/tq?tqx=out:csv&gid=1067524102';
@@ -1658,9 +1665,12 @@ renderS();
   const iM=h.findIndex(x=>x.includes('한 줄')),iN=h.findIndex(x=>x.includes('이름')),iH=h.findIndex(x=>x.includes('숨김'));
   if(iM<0)return;
   const ok=rows.filter(r=>(r[iM]||'').trim()&&!/^\[연재\d+\]/.test(r[iM])&&!(iH>=0&&(r[iH]||'').trim())).reverse().slice(0,100);
-  list.innerHTML=ok.map(r=>li(r[iM],iN>=0?r[iN]:'',md(r[0]))).join('');
+  const pend=DWPend.sync(rows.map(r=>r[iM]||'')).filter(x=>!/^\[연재\d+\]/.test(x.m)).reverse();
+  list.innerHTML=pend.map(x=>li(x.m,x.n,'방금')).join('')+ok.map(r=>li(r[iM],iN>=0?r[iN]:'',md(r[0]))).join('');
  }).catch(()=>{});
- load();
+ const shownPend=()=>{if(!list.children.length)list.innerHTML=DWPend.get().filter(x=>!/^\[연재\d+\]/.test(x.m)).reverse().map(x=>li(x.m,x.n,'방금')).join('')};
+ shownPend();load();
+ setInterval(()=>{if(!document.hidden)load()},60000);
  const FORM='https://docs.google.com/forms/d/e/1FAIpQLScX5I1nGmVZToViRBBhc1Cg4B4nRfcEtGcAtpdCdseJYU6NLg/formResponse';
  const E_MSG='entry.1518430132',E_NAME='entry.396763364'; // 구글폼 질문 번호 ("한 줄", "이름")
  const f=document.getElementById('ol-form'),note=document.getElementById('ol-note');
@@ -1670,7 +1680,7 @@ renderS();
   const b=f.querySelector('button');b.disabled=true;note.textContent='남기는 중…';
   const fd=new FormData();fd.append(E_MSG,m);fd.append(E_NAME,nm);
   try{await fetch(FORM,{method:'POST',mode:'no-cors',body:fd});f.reset();note.textContent='고맙습니다. 잘 남겨졌습니다.';
-   list.insertAdjacentHTML('afterbegin',li(m,nm,'방금'))}
+   DWPend.add(m,nm);list.insertAdjacentHTML('afterbegin',li(m,nm,'방금'));setTimeout(load,15000)}
   catch(_){note.textContent='남기지 못했습니다. 잠시 뒤 다시 해 주세요.'}
   b.disabled=false});
 }
@@ -2131,12 +2141,14 @@ const GEN=["주말입니다./교실의 일은/교실에/두고 오세요.",
   const loadC=()=>fetch(SHEET+'&t='+Date.now()).then(r=>r.ok?r.text():'').then(t=>{cm={};
     if(!t||t.trim().startsWith('<'))return;const [h,...rows]=csv(t);if(!h)return;
     const iM=h.findIndex(x=>x.includes('한 줄')),iN=h.findIndex(x=>x.includes('이름')),iH=h.findIndex(x=>x.includes('숨김'));if(iM<0)return;
+    const pend=window.DWPend?DWPend.sync(rows.map(r=>r[iM]||'')):[];
+    pend.forEach(x=>{const m=x.m.match(/^\[연재(\d+)\]\s*([\s\S]*)$/);if(m)(cm[m[1]]=cm[m[1]]||[]).push({m:m[2].trim(),n:x.n,d:'방금',p:1})});
     rows.forEach(r=>{const m=(r[iM]||'').match(/^\[연재(\d+)\]\s*([\s\S]*)$/);if(!m||!m[2].trim()||(iH>=0&&(r[iH]||'').trim()))return;
       (cm[m[1]]=cm[m[1]]||[]).push({m:m[2].trim(),n:iN>=0?r[iN]:'',d:cday(r[0])})})}).catch(()=>{cm={}});
   const cli=c=>`<li>${esc(c.m)}<small>${esc(c.n||'익명')}${c.d?' · '+esc(c.d):''}</small></li>`;
   const showC=()=>{const l=document.getElementById('rcList'),k=document.getElementById('rcCount');if(!cur)return;
     if(!cm){l.innerHTML='<li class="rc-empty">불러오는 중…</li>';return}
-    const a=(cm[cur.no]||[]).slice().reverse();k.textContent=a.length?`${a.length}개`:'';
+    const a0=cm[cur.no]||[],a=a0.filter(c=>!c.p).reverse();a.unshift(...a0.filter(c=>c.p).reverse());k.textContent=a.length?`${a.length}개`:'';
     l.innerHTML=a.length?a.map(cli).join(''):'<li class="rc-empty">첫 댓글을 남겨 주세요.</li>'};
   const open=i=>{const e=live[i];if(!e||!e.body)return;cur=e;
     document.getElementById('readerEp').textContent=`제${e.no}화${e.date?' · '+md(e.date):''}`;
@@ -2161,7 +2173,8 @@ const GEN=["주말입니다./교실의 일은/교실에/두고 오세요.",
     const b=rf.querySelector('button');b.disabled=true;note.textContent='남기는 중…';
     const fd=new FormData();fd.append(E_MSG,`[연재${cur.no}] ${m}`);fd.append(E_NAME,nm);
     try{await fetch(FORM,{method:'POST',mode:'no-cors',body:fd});rf.reset();note.textContent='고맙습니다. 댓글이 남겨졌습니다.';
-      cm=cm||{};(cm[cur.no]=cm[cur.no]||[]).push({m,n:nm,d:'방금'});showC()}
+      if(window.DWPend)DWPend.add(`[연재${cur.no}] ${m}`,nm);cm=cm||{};(cm[cur.no]=cm[cur.no]||[]).push({m,n:nm,d:'방금',p:1});showC();
+      setTimeout(()=>loadC().then(showC),15000)}
     catch(_){note.textContent='남기지 못했습니다. 잠시 뒤 다시 해 주세요.'}
     b.disabled=false});
   const h=location.hash.match(/^#serial-(\d+)$/);if(h){const i=live.findIndex(e=>e.no==h[1]);if(i>=0)open(i)}
