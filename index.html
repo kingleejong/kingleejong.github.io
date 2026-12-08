@@ -133,13 +133,13 @@ body:has(.reader[open]){overflow:hidden}
 /* 서책 두 권: 선장본 표지(꿰맨 실, 사주쌍변 광곽, 제첨, 낙관) */
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,22px);max-width:620px;margin-bottom:28px}
 /* 한지 서책 표지: 사주쌍변 광곽, 먹색 제목, 인주 한자, 고른 책에 낙관 */
-.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 14px 18px;border:3px solid var(--ink);outline:1px solid var(--ink);outline-offset:-9px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .26 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font-family:"Song Myung",serif;cursor:pointer;text-align:center;opacity:.8;transition:opacity .15s,box-shadow .15s}
+.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 14px 18px;border:3px solid var(--ink);outline:1px solid var(--ink);outline-offset:-9px;background:light-dark(#e8d8b4,#2e2819) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .26 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font-family:"Song Myung",serif;cursor:pointer;text-align:center;opacity:.8;transition:opacity .15s,box-shadow .15s}
 .tabs button .tt{font-size:clamp(26px,3.2vw,34px);line-height:1.2;letter-spacing:.04em}
 .tabs button .hz{font-size:13px;letter-spacing:.35em;color:var(--seal)}
 .tabs button .n{font-family:"Gowun Batang",serif;font-size:14px;color:var(--soft)}
 .tabs button .n b{font-size:20px;font-weight:700;margin-right:2px}
 .tabs button .stamp2{position:absolute;right:14px;bottom:14px;width:30px;height:30px;display:none;place-items:center;font-size:11px;line-height:1.05;color:#fff4e6;background:var(--seal);box-shadow:inset 0 0 0 2px #fff4e6;transform:rotate(6deg)}
-.tabs button[aria-selected=true]{opacity:1;background-color:light-dark(#f6efdd,#2a261d);box-shadow:6px 6px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.tabs button[aria-selected=true]{opacity:1;background-color:light-dark(#ecdcb6,#332c1b);box-shadow:6px 6px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
 .tabs button[aria-selected=true] .stamp2{display:grid}
 .tabs button[aria-selected=false]:hover{opacity:.92}
 .tabs button:focus-visible{outline:3px solid var(--seal);outline-offset:3px}
