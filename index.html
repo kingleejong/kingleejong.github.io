@@ -417,14 +417,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <ul>
         <li>이름도, 프로필도 묻지 않습니다.</li>
         <li>보내 주신 고민은 <b>대왕만 읽습니다.</b> 이 사이트 어디에도 올라가지 않습니다.</li>
-        <li>답을 받고 싶으시면 이메일을 적어 주세요. 비워 두셔도 됩니다.</li>
+        <li>답장은 적어 주신 이메일로 서찰처럼 띄웁니다. 이름이 드러나지 않는 주소여도 괜찮습니다.</li>
       </ul>
     </div>
     <form id="cs-form" class="counsel-form">
       <label for="cs-msg">고민</label>
       <textarea id="cs-msg" rows="7" maxlength="3000" placeholder="학년, 상황, 지금 가장 힘든 점을 편하게 적어 주세요." required></textarea>
-      <label for="cs-mail">답 받을 이메일 <span>(선택)</span></label>
-      <input id="cs-mail" type="email" maxlength="100" placeholder="you@example.com" autocomplete="email">
+      <label for="cs-mail">답장 받을 이메일</label>
+      <input id="cs-mail" type="email" maxlength="100" placeholder="답장 받을 주소 (실명 주소가 아니어도 됩니다)" autocomplete="email" required>
       <button class="btn" type="submit">서찰 보내기</button>
       <p class="cs-note" id="cs-note" role="status"></p>
     </form>
@@ -932,17 +932,18 @@ renderS();
 
 /* 비밀 서찰: 사이트 입력칸 → 뒤에서 구글폼 제출 (사이트에 공개하지 않음) */
 {
- const CS={form:'',msg:'',mail:''}; // 구글폼 formResponse 주소, "고민"·"이메일" 질문 번호
+ const CS={form:'https://docs.google.com/forms/d/e/1FAIpQLSdamssa_WHcXtJMUvZoycQeV0C9wvpYFq_n9n6_sTmZ7hC2lA/formResponse',msg:'entry.890905885',mail:'entry.78023770'}; // 구글폼 formResponse 주소, "고민"·"이메일" 질문 번호
  const f=document.getElementById('cs-form'),note=document.getElementById('cs-note'),b=f.querySelector('button');
  if(!CS.form){b.disabled=true;note.textContent='서찰함을 준비하고 있습니다. 곧 열립니다.'}
  f.addEventListener('submit',async e=>{e.preventDefault();if(!CS.form)return;
   const m=document.getElementById('cs-msg').value.trim(),em=document.getElementById('cs-mail').value.trim();
   if(!m){note.textContent='고민을 적어 주세요.';return}
-  if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){note.textContent='이메일 주소를 다시 확인해 주세요.';return}
+  if(!em){note.textContent='답장 받을 이메일을 적어 주세요.';return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){note.textContent='이메일 주소를 다시 확인해 주세요.';return}
   b.disabled=true;note.textContent='보내는 중…';
   const fd=new FormData();fd.append(CS.msg,m);fd.append(CS.mail,em);
   try{await fetch(CS.form,{method:'POST',mode:'no-cors',body:fd});f.reset();
-   note.textContent=em?'잘 받았습니다. 읽고 적어 주신 이메일로 답을 드리겠습니다.':'잘 받았습니다. 대왕이 꼭 읽겠습니다.'}
+   note.textContent='서찰이 잘 전해졌습니다. 읽고 적어 주신 이메일로 답장을 띄우겠습니다.'}
   catch(_){note.textContent='보내지 못했습니다. 잠시 뒤 다시 해 주세요.'}
   b.disabled=false});
 }
