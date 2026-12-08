@@ -250,7 +250,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <header class="top band"><div class="wrap">
   <a class="logo" href="#top"><span class="seal">이종<br>실록</span>이종실록</a>
   <nav>
-    <a href="#today">오늘의 실록</a><a href="#jobo">조보</a><a href="#qa">질의 실록</a><a href="#serial">지도사례 연재</a><a href="#shelf">놀이 서고</a><a href="#jiphyeonjeon">집현전</a><a href="#courses">연수</a><a href="#books">발자취</a><a href="#counsel">상담 청하기</a><a href="#visit">다녀갑니다</a>
+    <a href="#today">오늘의 실록</a><a href="#jobo">조보</a><a href="#qa">질의 실록</a><a href="#serial">지도사례 연재</a><a href="#shelf">놀이 서고</a><a href="#jiphyeonjeon">집현전</a><a href="#courses">연수</a><a href="#books">발자취</a><a href="#counsel">비밀 서찰</a><a href="#visit">다녀갑니다</a>
   </nav>
 </div></header>
 
@@ -410,7 +410,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 
 <section class="counsel band" id="counsel"><div class="wrap">
-  <div class="sechead"><h2>상담 청하기</h2><p style="word-break:keep-all">교실에서 혼자 끙끙 앓는 일, 이름 없이 털어놓으세요.</p></div>
+  <div class="sechead"><h2>비밀 서찰</h2><p style="word-break:keep-all">교실에서 혼자 끙끙 앓는 일, 이름 없이 털어놓으세요.</p></div>
   <div class="counsel-grid">
     <div class="counsel-promise">
       <h3>이렇게 받습니다</h3>
@@ -425,7 +425,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <textarea id="cs-msg" rows="7" maxlength="3000" placeholder="학년, 상황, 지금 가장 힘든 점을 편하게 적어 주세요." required></textarea>
       <label for="cs-mail">답 받을 이메일 <span>(선택)</span></label>
       <input id="cs-mail" type="email" maxlength="100" placeholder="you@example.com" autocomplete="email">
-      <button class="btn" type="submit">상담 청하기</button>
+      <button class="btn" type="submit">서찰 보내기</button>
       <p class="cs-note" id="cs-note" role="status"></p>
     </form>
   </div>
@@ -930,11 +930,11 @@ function renderS(){sp.innerHTML=SHELF[tab].map(([n,s,g,u,bd])=>{const t=u?`<a cl
 tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.k;tb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));renderS()});
 renderS();
 
-/* 상담 청하기: 사이트 입력칸 → 뒤에서 구글폼 제출 (사이트에 공개하지 않음) */
+/* 비밀 서찰: 사이트 입력칸 → 뒤에서 구글폼 제출 (사이트에 공개하지 않음) */
 {
  const CS={form:'',msg:'',mail:''}; // 구글폼 formResponse 주소, "고민"·"이메일" 질문 번호
  const f=document.getElementById('cs-form'),note=document.getElementById('cs-note'),b=f.querySelector('button');
- if(!CS.form){b.disabled=true;note.textContent='상담 창구를 준비하고 있습니다. 곧 열립니다.'}
+ if(!CS.form){b.disabled=true;note.textContent='서찰함을 준비하고 있습니다. 곧 열립니다.'}
  f.addEventListener('submit',async e=>{e.preventDefault();if(!CS.form)return;
   const m=document.getElementById('cs-msg').value.trim(),em=document.getElementById('cs-mail').value.trim();
   if(!m){note.textContent='고민을 적어 주세요.';return}
