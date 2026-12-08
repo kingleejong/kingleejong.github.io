@@ -129,23 +129,37 @@ body:has(.reader[open]){overflow:hidden}
 .eps b{color:var(--seal);white-space:nowrap}
 .eps span{grid-column:2;color:var(--soft);font-size:15px}
 .shelf{background:color-mix(in srgb,var(--jjok) 10%,var(--bg))}
-.tabs{display:flex;gap:0;border:1px solid var(--jjok);width:max-content;max-width:100%;overflow-x:auto;margin-bottom:22px}
-.tabs button{font:16px "Gowun Batang",serif;padding:10px 18px;border:0;background:transparent;color:var(--jjok);cursor:pointer;white-space:nowrap}
-.tabs button[aria-selected=true]{background:var(--jjok);color:var(--bg)}
+.shelfhint{margin:0 0 12px;font-size:15px;color:var(--soft)}
+/* 서책 두 권: 선장본 표지(꿰맨 실, 사주쌍변 광곽, 제첨, 낙관) */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,22px);max-width:620px;margin-bottom:28px}
+.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 12px 16px 30px;border:2px solid var(--ink);outline:1px solid color-mix(in srgb,#f1ecdf 70%,transparent);outline-offset:-8px;background:color-mix(in srgb,var(--jjok) 72%,var(--bg));color:#f1ecdf;font-family:"Song Myung",serif;cursor:pointer;text-align:center;transition:transform .15s,box-shadow .15s,background .15s;box-shadow:3px 3px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.tabs button::before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(#f1ecdf 0 7px,transparent 7px 18px);opacity:.75}
+.tabs button .tt{display:block;background:#f6efdd;color:#1c1a17;border:1px solid #1c1a17;padding:4px 14px 2px;font-size:clamp(20px,2.6vw,26px);line-height:1.2;letter-spacing:.04em}
+.tabs button .hz{font-size:13px;letter-spacing:.35em;opacity:.85}
+.tabs button .n{font-family:"Gowun Batang",serif;font-size:14px}
+.tabs button .n b{font-size:20px;font-weight:700;margin-right:2px}
+.tabs button .stamp2{position:absolute;right:12px;bottom:12px;width:30px;height:30px;display:none;place-items:center;font-size:11px;line-height:1.05;color:#fff4e6;background:var(--seal);box-shadow:inset 0 0 0 2px #fff4e6;transform:rotate(6deg)}
+.tabs button[aria-selected=true]{background:var(--jjok);transform:translateY(-3px);box-shadow:6px 6px 0 color-mix(in srgb,var(--ink) 28%,transparent)}
+.tabs button[aria-selected=true] .stamp2{display:grid}
+.tabs button[aria-selected=false]:hover{background:color-mix(in srgb,var(--jjok) 80%,var(--bg))}
+.tabs button:focus-visible{outline:3px solid var(--seal);outline-offset:3px}
+@media(max-width:520px){.tabs button{padding:14px 6px 12px 22px}.tabs button::before{left:7px}.tabs button .hz{letter-spacing:.2em;font-size:12px}.tabs button .stamp2{width:24px;height:24px;font-size:9px;right:9px;bottom:9px}}
 .spines{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px}
-.sp{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--jjok);padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;min-height:132px}
+/* 놀이 카드: 실록 판식 한 장(이중 테두리, 한지 결, 판심 어미) */
+.sp{position:relative;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .26 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:-6px;padding:26px 18px 16px;display:flex;flex-direction:column;gap:6px;min-height:140px}
+.sp::before{content:"";position:absolute;left:50%;top:-2px;width:14px;height:8px;transform:translateX(-50%);background:var(--ink);clip-path:polygon(0 0,100% 0,100% 30%,50% 100%,0 30%);opacity:.8}
 .sp h3{font-size:22px}
 .sp span{font-size:14px;color:var(--soft)}
-.sp em{font-style:normal;margin-top:auto;font-size:14px;color:var(--jjok);display:flex;justify-content:space-between;gap:8px}
+.sp em{font-style:normal;margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:14px;color:var(--jjok);display:flex;justify-content:space-between;gap:8px}
 .sp b{font-weight:400;font-size:13px;color:var(--soft)}
-.sp{position:relative}
-.sp.on{transition:border-color .15s,transform .15s}
+.sp.on{transition:transform .15s,box-shadow .15s}
 .sp.on b{color:var(--seal)}
 .sp .go{color:inherit;text-decoration:none}
 .sp .go::after{content:"";position:absolute;inset:0}
 .sp .go:focus-visible{outline:none}
-.sp.on:hover,.sp.on:focus-within{border-top-color:var(--seal);transform:translateY(-2px)}
+.sp.on:hover,.sp.on:focus-within{transform:translateY(-3px);box-shadow:5px 5px 0 color-mix(in srgb,var(--ink) 20%,transparent)}
 .sp.on:hover h3,.sp.on:focus-within h3{color:var(--seal)}
+.sp.on:focus-within{outline-color:var(--seal)}
 .sp .bd{position:relative;z-index:1;align-self:flex-start;font-size:13px;color:var(--jjok);text-decoration:underline;text-underline-offset:3px}
 .sp.off{opacity:.72}
 .books .wrap>.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
@@ -268,7 +282,7 @@ footer .sns{display:flex;gap:14px;align-items:center}footer .sns a{color:#b9ad95
 footer{background:var(--band);color:#b9ad95;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:860px){.hero .wrap,.serial .wrap>.grid,.books .wrap>.grid{grid-template-columns:minmax(0,1fr)}.page{min-height:380px}nav{margin-left:0}}
-@media(max-width:520px){.page{grid-template-columns:minmax(0,.6fr) 28px minmax(0,1.4fr)}.half{padding:16px 6px}.v{font-size:18px;line-height:1.8;max-height:330px}.v.small{font-size:14px}.bigseal{width:58px;height:58px;font-size:18px;left:8px}.covers{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cover{padding:10px 8px}.cover h3{font-size:15px}.top{padding-block:8px}.top .wrap{gap:4px}nav{font-size:14px;gap:0 14px;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;flex:none}html{scroll-padding-top:96px}.spine{font-size:11px;letter-spacing:.15em;padding:10px 0}.spine i{border-left-width:5px;border-right-width:5px;border-top-width:7px}.spines{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sp{padding:12px 12px 10px;min-height:104px;gap:4px;border-top-width:4px}.sp h3{font-size:17px;line-height:1.3;word-break:keep-all}.sp span{font-size:13px}.sp em{font-size:13px;flex-wrap:wrap;gap:2px 8px}.sp b{font-size:12px}}
+@media(max-width:520px){.page{grid-template-columns:minmax(0,.6fr) 28px minmax(0,1.4fr)}.half{padding:16px 6px}.v{font-size:18px;line-height:1.8;max-height:330px}.v.small{font-size:14px}.bigseal{width:58px;height:58px;font-size:18px;left:8px}.covers{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cover{padding:10px 8px}.cover h3{font-size:15px}.top{padding-block:8px}.top .wrap{gap:4px}nav{font-size:14px;gap:0 14px;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;flex:none}html{scroll-padding-top:96px}.spine{font-size:11px;letter-spacing:.15em;padding:10px 0}.spine i{border-left-width:5px;border-right-width:5px;border-top-width:7px}.spines{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sp{padding:20px 12px 10px;min-height:104px;gap:4px;outline-offset:-5px}.sp h3{font-size:17px;line-height:1.3;word-break:keep-all}.sp span{font-size:13px}.sp em{font-size:13px;flex-wrap:wrap;gap:2px 8px}.sp b{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){.hanjul .stamp{animation:press .6s ease-out .3s both}@keyframes press{from{transform:rotate(-6deg) scale(1.6);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}}
 
 .bloglink{display:block;margin:18px 0 6px;padding:14px 18px;border:1px solid currentColor;border-left:6px solid var(--seal);text-decoration:none;color:inherit;max-width:420px}
@@ -365,7 +379,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="shelf band" id="shelf"><div class="wrap">
   <div class="sechead"><h2>놀이 서고</h2><p>교실에서 직접 해 본 놀이를 한 서가에 꽂아 두었습니다. 놀이 이름을 누르면 유튜브 영상이 열립니다.</p></div>
-  <div class="tabs" role="tablist" id="tabs"></div>
+  <p class="shelfhint">두 권의 서책이 있습니다. 표지를 눌러 교실놀이와 수업놀이를 바꿔 펼쳐 보세요.</p>
+  <div class="tabs" role="tablist" id="tabs" aria-label="놀이 서책 고르기"></div>
   <div class="spines" id="spines"></div>
 </div></section>
 
@@ -2379,7 +2394,8 @@ const SHELF={
  '수업놀이':[['탑텐', '짝을 찾는 유형', '전과목', 'https://youtu.be/RdX3nvaA1Ts'],['딩고', '짝을 찾는 유형', '전과목', 'https://youtu.be/xP1wDE6s7Po'],['릴레이 짝찾기', '짝을 찾는 유형', '전과목', 'https://youtu.be/I14PmcEKsXA'],['매칭톡톡', '짝을 찾는 유형', '', 'https://youtu.be/0fuj-9mLkQQ'],['모두의 딩고', '짝을 찾는 유형', '', 'https://youtu.be/gZ6nfMYyG_4'],['할리갈리 딩고', '짝을 찾는 유형', '4분 7초부터', 'https://youtu.be/_I4ybHtex1k?t=247'],['쌍쌍파티', '짝을 찾는 유형', '', 'https://youtu.be/v0G62cberf8'],['스피드핸드', '짝을 찾는 유형', '', 'https://youtu.be/B8wLEMBiRIc'],['칠판 릴레이', '과정에 초점을 두는 유형', '연산', 'https://youtu.be/w7yisSe-_g8'],['도둑잡기', '과정에 초점을 두는 유형', '전과목', 'https://youtu.be/iERbDN_Qgj8'],['야구 골든벨', '과정에 초점을 두는 유형', '전과목', 'https://youtu.be/zjuUfls0lgo'],['개인 골든벨', '직접 문제 내고 맞히는 유형', '전과목', 'https://youtu.be/WgOWE9wvhS4'],['문제사냥 놀이', '직접 문제 내고 맞히는 유형', '4분 16초부터', 'https://youtu.be/bVGY26XlC8M?t=256'],['컷팅 스피드퀴즈', '메타인지 유형', '국·사·과', 'https://youtu.be/T4i6y_gzHeo'],['셀프 스피드퀴즈', '메타인지 유형', '국·사·과', 'https://youtu.be/xTQzHd8S7BA'],['고고전진 학습', '암기 끝판왕', '전과목', 'https://youtu.be/2iYN4XT43yE'],['피라미드 학습', '암기학습', '', 'https://youtu.be/vhdmUi0cGXo'],['점프회전 학습', '암기학습', '', 'https://youtu.be/I6NRha4Ff5s'],['수학 이어달리기', '단원정리', '수학', 'https://youtu.be/EplJ6MvYIf0'],['히든밤', '정답과 오답', '', 'https://youtu.be/LBD1a_c2SIY'],['플라이하이', '오름차순', '', 'https://youtu.be/oMFMCw5gL_Y'],['집어', '신체를 활용한 놀이', '', 'https://youtu.be/Zp4pL_3CE7I'],['변신 가위바위보', '신체를 활용한 놀이', '', 'https://youtu.be/Mw0_dKn9oLk'],['한마음퀴즈', '브레인스토밍', '', 'https://youtu.be/dYBFe9DoTLo'],['두더지 발표', '브레인스토밍', '', 'https://youtu.be/cYB3jo7W3Xw'],['너도나도', '브레인스토밍', '', 'https://youtu.be/Q0LMrWWz_3c'],['찢기빙고', '브레인스토밍', '', 'https://youtu.be/bnwkOe22kbk'],['단어대장', '브레인스토밍', '', 'https://youtu.be/r_qlaQcwBEo'],['스탑엔고', '브레인스토밍', '', 'https://youtu.be/-9pEEhGjNsI'],['집단 스피드퀴즈', '', '', 'https://youtu.be/EtSojTeVs7E'],['제자리 몸으로', '', '', 'https://youtu.be/8jqnO31TkCg'],['미션! 무궁화꽃', '', '', 'https://youtu.be/3NZHSqQrNyQ'],['대장을 찾아라', '', '', 'https://youtu.be/R1EDfovcKyk'],['미션! 수학암호', '', '', 'https://youtu.be/3fveH6bRXeA'],['뻥튀기', '', '', 'https://youtu.be/qU4xIpemshM'],['따라쟁이', '', '', 'https://youtu.be/Y0Kio3UfOQQ'],['탈락 없는 가라사대', '', '', 'https://youtu.be/JSRkPLh1hcc'],['내 얼굴을 바라봐', '', '', 'https://www.youtube.com/shorts/0jZgUwQ_SVY'],['받아그리기', '', '', 'https://youtu.be/G1RGMuh_Gkk', 'https://www.tkbell.co.kr/tkboard/woi/0000529635/5lvKa2lRnz.do'],['이름 그림퀴즈', '', '', 'https://youtu.be/HVYaAT1EyC8']]
 };
 const tb=document.getElementById('tabs'),sp=document.getElementById('spines');let tab='교실놀이';
-tb.innerHTML=Object.keys(SHELF).map(k=>`<button role="tab" aria-selected="${k===tab}" data-k="${k}">${k}</button>`).join('');
+const HZ={'교실놀이':'敎室遊戲','수업놀이':'授業遊戲'};
+tb.innerHTML=Object.keys(SHELF).map(k=>`<button type="button" role="tab" aria-selected="${k===tab}" data-k="${k}" aria-label="${k} ${SHELF[k].length}편"><span class="stamp2" aria-hidden="true">펼침</span><span class="tt">${k}</span><span class="hz" aria-hidden="true">${HZ[k]||''}</span><span class="n" aria-hidden="true"><b>${SHELF[k].length}</b>편</span></button>`).join('');
 function renderS(){sp.innerHTML=SHELF[tab].map(([n,s,g,u,bd])=>{const t=u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(n)} 유튜브 영상 보기 (새 창)">${esc(n)}</a>`:esc(n);return `<div class="sp ${u?'on':'off'}"><h3>${t}</h3><span>${esc(s)}</span>${bd?`<a class="bd" href="${esc(bd)}" target="_blank" rel="noopener">보드 링크</a>`:''}<em>${esc(g)}<b>${u?'▶ 영상 보기':'영상 준비 중'}</b></em></div>`}).join('')}
 tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.k;tb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));renderS()});
 renderS();
