@@ -253,14 +253,14 @@ a.notice:hover h3{text-decoration:underline;text-underline-offset:5px}
 .cthumb{position:relative;display:grid;place-items:center;aspect-ratio:4/3;margin:10px 10px 0;border:3px solid var(--ink);outline:1px solid var(--ink);outline-offset:-8px;background:var(--jjok);color:#f1ecdf;overflow:hidden;padding:16px;text-align:center}
 .cthumb b{font-family:"Song Myung",serif;font-weight:400;font-size:20px;line-height:1.3}
 .cthumb:has(img){background:#efe4cc;padding:0}
-.cthumb img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);object-fit:cover;filter:sepia(.75) saturate(.4) contrast(1.08) brightness(.95) hue-rotate(-8deg);mix-blend-mode:multiply;transition:filter .35s}
+.cthumb img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);object-fit:contain;object-position:center;filter:sepia(.75) saturate(.4) contrast(1.08) brightness(.95) hue-rotate(-8deg);mix-blend-mode:multiply;transition:filter .35s}
 .cthumb:has(img)::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .26 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at center,transparent 55%,rgba(90,60,20,.28) 100%);mix-blend-mode:multiply;opacity:.9;transition:opacity .35s}
 .course:hover .cthumb img,.course:focus-visible .cthumb img{filter:sepia(.15) saturate(.9)}
 .course:hover .cthumb::before,.course:focus-visible .cthumb::before{opacity:.35}
-.slip{display:none}.cthumb:has(img) b{visibility:hidden}
-.cthumb:has(img) .slip{display:block;position:absolute;z-index:2;left:16px;top:16px;bottom:30%;width:30px;background:#f6efdd;border:1px solid var(--ink);box-shadow:2px 2px 0 rgba(28,26,23,.25);writing-mode:vertical-rl;text-orientation:upright;font-family:"Song Myung",serif;font-style:normal;font-size:14px;letter-spacing:.12em;color:var(--ink);display:flex;align-items:center;justify-content:flex-start;padding:8px 0;white-space:nowrap;overflow:hidden}
-.cthumb:has(img)::after{content:"大王";position:absolute;z-index:2;right:14px;bottom:14px;width:28px;height:28px;display:grid;place-items:center;font-family:"Song Myung",serif;font-size:11px;color:#fff4e6;background:color-mix(in srgb,var(--seal) 88%,transparent);box-shadow:inset 0 0 0 2px #fff4e6;transform:rotate(5deg);mix-blend-mode:multiply}
-@media(max-width:520px){.cthumb:has(img) .slip{width:20px;font-size:10px;letter-spacing:0;left:13px;top:13px;bottom:13px;padding:5px 0}.cthumb{margin:7px 7px 0}}
+.cthumb:has(img) b{visibility:hidden}
+
+.cthumb:has(img)::after{content:"大王";position:absolute;z-index:2;right:3px;bottom:3px;width:24px;height:24px;display:grid;place-items:center;font-family:"Song Myung",serif;font-size:11px;color:#fff4e6;background:color-mix(in srgb,var(--seal) 88%,transparent);box-shadow:inset 0 0 0 2px #fff4e6;transform:rotate(5deg);mix-blend-mode:multiply}
+@media(max-width:520px){.cthumb{margin:7px 7px 0}}
 .cbody{display:flex;flex-direction:column;gap:2px;padding:12px 14px 14px}
 .cbody small{font-size:12px;color:var(--seal)}
 .cbody b{font-family:"Song Myung",serif;font-weight:400;font-size:19px;line-height:1.3}
@@ -415,31 +415,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="sechead"><h2>경연 <small class="hanja">經筵</small></h2><p>함께 배우는 자리. 교실에서 바로 쓰는 이종대왕의 원격 연수를 쌤동네에서 만납니다.</p></div>
   <div class="cgrid">
     <a class="course" href="https://ssam.teacherville.co.kr/ssam/contents/view.edu?contentsSeq=28252" target="_blank" rel="noopener">
-      <span class="cthumb"><b>단단한 학급경영</b><img src="https://ssamcache.teacherville.co.kr/contents/28252/thumnail/65e5fb14-9027-4b96-8d05-11af9a9a2f9b.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i class="slip">학급경영</i></span>
+      <span class="cthumb"><b>단단한 학급경영</b><img src="https://ssamcache.teacherville.co.kr/contents/28252/thumnail/65e5fb14-9027-4b96-8d05-11af9a9a2f9b.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
       <span class="cbody"><small>2026 · 단톡방 입장</small><b>단단한 학급경영</b><em>자료 4 · 영상 1</em></span>
     </a>
     <a class="course" href="https://ssam.teacherville.co.kr/ssam/contents/view.edu?contentsSeq=25335" target="_blank" rel="noopener">
-      <span class="cthumb"><b>단단한 멘트와 교사 마인드</b><img src="https://ssamcache.teacherville.co.kr/contents/25335/thumnail/315f2246-1355-4be4-9fa7-6528be971f85.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i class="slip">멘트마음</i></span>
+      <span class="cthumb"><b>단단한 멘트와 교사 마인드</b><img src="https://ssamcache.teacherville.co.kr/contents/25335/thumnail/315f2246-1355-4be4-9fa7-6528be971f85.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
       <span class="cbody"><small>교사의 말과 마음</small><b>단단한 멘트와 교사 마인드</b><em>자료 1 · 영상 1</em></span>
     </a>
     <a class="course" href="https://ssam.teacherville.co.kr/ssam/contents/view.edu?contentsSeq=22188" target="_blank" rel="noopener">
-      <span class="cthumb"><b>교실놀이 평생 루틴 만들기</b><img src="https://ssamcache.teacherville.co.kr/contents/22188/thumnail/40b59e83-3d7d-4cf2-b982-8b8e4f463716.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i class="slip">놀이루틴</i></span>
+      <span class="cthumb"><b>교실놀이 평생 루틴 만들기</b><img src="https://ssamcache.teacherville.co.kr/contents/22188/thumnail/40b59e83-3d7d-4cf2-b982-8b8e4f463716.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
       <span class="cbody"><small>교실놀이</small><b>교실놀이 평생 루틴 만들기</b><em>자료 1 · 영상 1</em></span>
     </a>
     <a class="course" href="https://ssam.teacherville.co.kr/ssam/contents/view.edu?contentsSeq=21987" target="_blank" rel="noopener">
-      <span class="cthumb"><b>진도 다 나가면 뭐하지?</b><img src="https://ssamcache.teacherville.co.kr/contents/21987/thumnail/df19841e-e5dc-4cd7-912a-b90042af52b3.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i class="slip">꿀활동</i></span>
+      <span class="cthumb"><b>진도 다 나가면 뭐하지?</b><img src="https://ssamcache.teacherville.co.kr/contents/21987/thumnail/df19841e-e5dc-4cd7-912a-b90042af52b3.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
       <span class="cbody"><small>평생 써먹는 꿀활동 모음</small><b>진도 다 나가면 뭐하지?</b><em>자료 1 · 영상 1</em></span>
     </a>
     <a class="course" href="https://ssam.teacherville.co.kr/ssam/contents/view.edu?contentsSeq=20373" target="_blank" rel="noopener">
-      <span class="cthumb"><b>교과에 적용하는 수업놀이 1탄</b><img src="https://ssamcache.teacherville.co.kr/contents/20373/thumnail/b5fe8208-3d24-49e9-98c3-1afd00765acb.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i class="slip">수업놀이一</i></span>
+      <span class="cthumb"><b>교과에 적용하는 수업놀이 1탄</b><img src="https://ssamcache.teacherville.co.kr/contents/20373/thumnail/b5fe8208-3d24-49e9-98c3-1afd00765acb.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
       <span class="cbody"><small>수업놀이</small><b>교과에 적용하는 수업놀이 1탄</b><em>자료 1 · 영상 4</em></span>
     </a>
     <a class="course" href="https://ssam.teacherville.co.kr/ssam/contents/view.edu?contentsSeq=21147" target="_blank" rel="noopener">
-      <span class="cthumb"><b>교과에 적용하는 수업놀이 2탄</b><img src="https://ssamcache.teacherville.co.kr/contents/21147/thumnail/6125773b-af24-4030-b3d3-3718a0775a79.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i class="slip">수업놀이二</i></span>
+      <span class="cthumb"><b>교과에 적용하는 수업놀이 2탄</b><img src="https://ssamcache.teacherville.co.kr/contents/21147/thumnail/6125773b-af24-4030-b3d3-3718a0775a79.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
       <span class="cbody"><small>수업놀이</small><b>교과에 적용하는 수업놀이 2탄</b><em>자료 1 · 영상 1</em></span>
     </a>
     <a class="course" href="https://ssam.teacherville.co.kr/ssam/contents/21141.edu" target="_blank" rel="noopener">
-      <span class="cthumb"><b>새학기 초간단 수업놀이</b><img src="https://ssamcache.teacherville.co.kr/contents/21141/thumnail/40809e72-e0c5-494e-bbdf-37c0f0440817.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i class="slip">새학기놀이</i></span>
+      <span class="cthumb"><b>새학기 초간단 수업놀이</b><img src="https://ssamcache.teacherville.co.kr/contents/21141/thumnail/40809e72-e0c5-494e-bbdf-37c0f0440817.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
       <span class="cbody"><small>새학기 · 자료 든든</small><b>새학기 초간단 수업놀이</b><em>자료 1 · 영상 1</em></span>
     </a>
     <a class="course more" href="https://ssam.teacherville.co.kr/ssam/channel/tabContents.edu?channelId=kingjong" target="_blank" rel="noopener"><span class="mseal">講</span><b>쌤동네 채널에서<br>연수 모두 보기</b><em>이종대왕 개인채널</em></a>
