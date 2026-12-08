@@ -186,6 +186,13 @@ a.cover:has(img) small,a.cover:has(img) h3{display:none}
 .notice .t span{color:var(--soft);white-space:nowrap}
 .notice h3{font-size:22px;margin:8px 0 6px}
 .notice p{margin:0;font-size:15px;color:var(--soft)}
+a.notice{display:block;text-decoration:none;color:inherit;transition:background .15s}
+a.notice:hover{background:var(--paper)}
+a.notice:hover h3{text-decoration:underline;text-underline-offset:5px}
+.notice .go{display:block;font-style:normal;font-size:14px;color:var(--seal);margin-top:10px}
+.notice.closed{opacity:.5}
+.notice.closed .t span{color:var(--seal);font-weight:700}
+.notice.closed .go{display:none}
 .jip{background:var(--jjok);color:#f1ecdf}
 .jip .sechead{border-color:#f1ecdf}
 .jip .sechead p{color:#cdd5e6}
@@ -289,10 +296,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="jobo band" id="jobo" style="padding-top:0"><div class="wrap">
   <div class="sechead" style="border:0;margin-bottom:12px"><h2>조보</h2><p>이종실록과 집현전의 새 소식을 알립니다.</p></div>
   <div class="list">
-    <article class="notice"><div class="t"><b>집현전</b><span>12월 11일 마감</span></div><h3>겨울 온라인 노릿말싸미</h3><p>역대 처음 겨울방학에 열리는 온싸미. 단단크루 선생님 중 특별 게스트를 모집합니다.</p></article>
-    <article class="notice"><div class="t"><b>집현전</b><span>11.25 ~ 12.25</span></div><h3>2027 신규 회원 모집</h3><p>교실을 널리 이롭게 할 선생님을 찾습니다. 인스타그램 프로필 링크에서 신청하세요.</p></article>
-    <article class="notice"><div class="t"><b>연수</b><span>2027년 2월</span></div><h3>15차시 온라인 직무연수</h3><p>단단경영 전 과정을 티처빌직무연수원에서 만납니다.</p></article>
-    <article class="notice"><div class="t"><b>책</b><span>2026년 9월</span></div><h3>『교사를 지키는 단단한 생활지도』</h3><p>100가지 교실 상황과 선제적 말하기 멘트를 담았습니다.</p></article>
+    <article class="notice" data-end="2026-12-11"><div class="t"><b>집현전</b><span>12월 11일 마감</span></div><h3>겨울 온라인 노릿말싸미</h3><p>역대 처음 겨울방학에 열리는 온싸미. 단단크루 선생님 중 특별 게스트를 모집합니다.</p></article>
+    <article class="notice" data-end="2026-12-25"><div class="t"><b>집현전</b><span>11.25 ~ 12.25</span></div><h3>2027 신규 회원 모집</h3><p>교실을 널리 이롭게 할 선생님을 찾습니다. 인스타그램 프로필 링크에서 신청하세요.</p></article>
+    <a class="notice" href="#courses"><div class="t"><b>연수</b><span>2027년 2월</span></div><h3>15차시 온라인 직무연수</h3><p>단단경영 전 과정을 티처빌직무연수원에서 만납니다.</p><i class="go">자세히 보기 →</i></a>
+    <a class="notice" href="https://www.yes24.com/product/goods/195239241" target="_blank" rel="noopener"><div class="t"><b>책</b><span>2026년 9월</span></div><h3>『교사를 지키는 단단한 생활지도』</h3><p>100가지 교실 상황과 선제적 말하기 멘트를 담았습니다.</p><i class="go">책 보러 가기 →</i></a>
   </div>
 </div></section>
 
@@ -408,8 +415,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a class="cover c1" href="https://www.yes24.com/product/goods/76478964" target="_blank" rel="noopener" aria-label="『쏭쌤 & 이종대왕의 학급경영 놀이백과』 예스24에서 보기"><small>2019 · 미래와경영</small><h3>쏭쌤 & 이종대왕의 학급경영 놀이백과</h3><small>송성근·이종대왕</small><img src="https://image.yes24.com/goods/76478964/XL" alt="『쏭쌤 & 이종대왕의 학급경영 놀이백과』 표지" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></a>
     </div>
     <div class="talk">
+      <small style="color:var(--seal);font-size:14px;font-weight:700">지은이</small>
       <h3 style="font-size:28px">이종대왕</h3>
-      <p>20년 차 초등교사. 단단크루 6천 명과 매일 아침 교실을 지키는 힘을 나눕니다.</p>
+      <p>20년 차 초등교사. 『단단력』, 『교사를 지키는 단단한 학급경영』, 『교사를 지키는 단단한 생활지도』를 썼습니다. 단단크루 톡방과 수업놀이 연구회 집현전을 이끕니다.</p>
       <p class="mail">이메일 6943ljh0314@gmail.com<br>인스타그램 @king.leejong</p>
       <a class="btn" href="mailto:6943ljh0314@gmail.com">협업 문의</a>
     </div>
@@ -1464,5 +1472,10 @@ const GEN=["주말입니다./교실의 일은/교실에/두고 오세요.",
 })();
 </script>
 
+<script>
+/* 조보: data-end 날짜(한국 시간)가 지나면 '마감' 표시 후 맨 뒤로 */
+(function(){const k=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);const L=document.querySelector('.jobo .list');if(!L)return;
+L.querySelectorAll('.notice[data-end]').forEach(n=>{if(k>n.dataset.end){n.classList.add('closed');const s=n.querySelector('.t span');if(s)s.textContent='마감';L.appendChild(n)}})})();
+</script>
 </body>
 </html>
