@@ -4,9 +4,9 @@
 <title>이종실록</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="이종실록 — 이종대왕이 날마다 적고, 선생님들이 날마다 꺼내 읽는 교실의 기록. 질의 실록, 지도사례 연재, 놀이 서고, 집현전.">
+<meta name="description" content="이종실록 — 이종대왕이 날마다 적고, 선생님들이 날마다 꺼내 읽는 교실의 기록. 질의 실록, 지도 실록, 놀이 서고, 집현전.">
 <meta property="og:title" content="이종실록">
-<meta property="og:description" content="교실을 지키는 하루치 기록. 이종대왕의 질의 실록, 지도사례 연재, 놀이 서고, 집현전 소식.">
+<meta property="og:description" content="교실을 지키는 하루치 기록. 이종대왕의 질의 실록, 지도 실록, 놀이 서고, 집현전 소식.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="이종실록">
 <meta property="og:locale" content="ko_KR">
@@ -261,7 +261,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <header class="top band"><div class="wrap">
   <a class="logo" href="#top"><span class="seal">이종<br>실록</span>이종실록</a>
   <nav>
-    <a href="#today">오늘의 실록</a><a href="#jobo">조보</a><a href="#qa">질의 실록</a><a href="#serial">지도사례 연재</a><a href="#shelf">놀이 서고</a><a href="#jiphyeonjeon">집현전</a><a href="#courses">경연</a><a href="#books">발자취</a><a href="#visit">다녀갑니다</a>
+    <a href="#today">오늘의 실록</a><a href="#jobo">조보</a><a href="#qa">질의 실록</a><a href="#serial">지도 실록</a><a href="#shelf">놀이 서고</a><a href="#jiphyeonjeon">집현전</a><a href="#courses">경연</a><a href="#books">발자취</a><a href="#visit">다녀갑니다</a>
   </nav>
 </div></header>
 
@@ -315,7 +315,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 
 <section class="serial band" id="serial"><div class="wrap">
-  <div class="sechead"><h2>지도사례 연재</h2><p>『교사를 지키는 단단한 생활지도』의 사례를 한 편씩 꺼내 읽습니다. 제목을 누르면 전문이 열립니다.</p></div>
+  <div class="sechead"><h2>지도 실록</h2><p>『교사를 지키는 단단한 생활지도』의 사례를 한 편씩 꺼내 읽습니다. 제목을 누르면 전문이 열립니다.</p></div>
   <div class="grid" id="serialGrid"></div>
 </div></section>
 <dialog class="reader" id="reader" aria-labelledby="readerTitle">
@@ -1434,7 +1434,7 @@ const GEN=["주말입니다./교실의 일은/교실에/두고 오세요.",
 }
 }
 
-/* 지도사례 연재: 화마다 date(한국 날짜)가 되면 자동 공개, 매주 월요일. 댓글은 '다녀갑니다' 구글폼에 "[연재N] " 머리말을 붙여 보내고 같은 시트에서 읽음 */
+/* 지도 실록: 화마다 date(한국 날짜)가 되면 자동 공개, 매주 월요일. 댓글은 '다녀갑니다' 구글폼에 "[연재N] " 머리말을 붙여 보내고 같은 시트에서 읽음 */
 (function(){
   const ALL=window.SERIAL_DATA||[],grid=document.getElementById('serialGrid'),dlg=document.getElementById('reader');
   if(!grid||!ALL.length)return;
