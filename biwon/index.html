@@ -2,10 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>비원 · 이종실록</title>
+<title>귀빈각 · 이종실록</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:title" content="비원(秘苑) · 이종실록">
+<meta property="og:title" content="귀빈각(貴賓閣) · 이종실록">
 <meta property="og:description" content="라방에 함께한 선생님만 드는 숨은 뜰. 암호를 넣고 품계를 받으세요.">
 <meta property="og:image" content="https://kingleejong.github.io/og.png">
 <meta name="theme-color" content="#1c1a17">
@@ -148,7 +148,7 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
 
 <div id="door">
  <div class="box">
-  <div class="gate">秘苑<small>비 원</small></div>
+  <div class="gate">貴賓閣<small>귀 빈 각</small></div>
   <p>라방에 함께한 선생님만 드는 숨은 뜰입니다.<br>라방에서 받은 암호를 넣어 주세요.</p>
   <form id="door-form" autocomplete="off">
    <input id="door-code" placeholder="암호" aria-label="암호" autocapitalize="off">
@@ -160,13 +160,13 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
 </div>
 
 <div id="room">
-<header class="top"><div class="wrap"><a href="/"><span class="seal">이종<br>실록</span>이종실록</a><small>비원(秘苑)</small></div></header>
+<header class="top"><div class="wrap"><a href="/"><span class="seal">이종<br>실록</span>이종실록</a><small>귀빈각(貴賓閣)</small></div></header>
 
 <main class="wrap">
 <section>
  <div class="greet">
   <div class="king" id="king"><img src="king.png" alt="이종대왕" onerror="this.parentNode.innerHTML='&lt;div class=ph&gt;大王&lt;small&gt;이종대왕&lt;/small&gt;&lt;/div&gt;'"></div>
-  <div class="bubble" id="hello"><b>어서 오시오.</b> 여기는 라방에 함께한 선생님들만 드는 비원이오. 라방에 올 때마다 품계가 한 단계씩 오르니, 정1품까지 함께 가 봅시다.</div>
+  <div class="bubble" id="hello"><b>어서 오시오.</b> 여기는 라방에 함께한 선생님들만 드는 귀빈각이오. 라방에 올 때마다 품계가 한 단계씩 오르니, 정1품까지 함께 가 봅시다.</div>
  </div>
  <nav class="rnav"><a href="#rise">품계 받기</a><a href="#pod">라방 다시 듣기</a><a href="#ladder-sec">품계 사다리</a><a href="#roll-sec">개국공신록</a></nav>
 </section>
@@ -222,13 +222,13 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
 <section id="roll-sec">
  <div class="kicker">開 國 功 臣 錄</div>
  <h2>개국공신록</h2>
- <p class="lede">비원에 이름을 올린 선생님들과 지금 품계입니다. 높은 품계, 먼저 오른 순서로 적습니다.</p>
+ <p class="lede">귀빈각에 이름을 올린 선생님들과 지금 품계입니다. 높은 품계, 먼저 오른 순서로 적습니다.</p>
  <ul class="roll" id="roll"><li class="empty">불러오는 중…</li></ul>
 </section>
 
 <section>
  <div class="kicker">規 式</div>
- <h2>비원의 법도</h2>
+ <h2>귀빈각의 법도</h2>
  <ul class="rules">
   <li>암호는 라방이 있는 그 주(월~일)에만 통합니다. 지난 암호로는 문만 열립니다.</li>
   <li>한 회 암호로는 한 번만 오릅니다. 호(닉네임)는 늘 같은 이름으로 적어 주세요.</li>
@@ -237,7 +237,7 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
  </ul>
 </section>
 </main>
-<footer>이종실록 · 비원(秘苑)</footer>
+<footer>이종실록 · 귀빈각(貴賓閣)</footer>
 </div>
 
 <dialog id="dlg"><div class="gyoji">
@@ -352,7 +352,7 @@ $('me-gyoji').addEventListener('click',()=>{const p=roster.get(keyNick(LS.get('b
 
 /* ---------- 라방 다시 듣기: chat = [[녹음 시작부터 초, 사람 번호, '채팅'],...] 이름은 넣지 않음. 회차를 위에 추가. yt = 유튜브 주소(일부 공개), chapters = [['0:00','제목'],...], quotes = 명언, fun = 웃긴 순간 ---------- */
 const EPISODES=[
- {date:'2026-12-10',title:'첫 라방, 비원의 문을 열다',yt:'',chapters:[],quotes:[],fun:[],chat:[]}
+ {date:'2026-12-10',title:'첫 라방, 귀빈각의 문을 열다',yt:'',chapters:[],quotes:[],fun:[],chat:[]}
 ];
 const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:''};
 const toSec=t=>String(t).split(':').reduce((a,b)=>a*60+(+b||0),0);
@@ -394,7 +394,7 @@ function vlen(s,size,gap=1.08){return [...s].length*size*gap}
 async function drawGyoji(name,n){
  const W=900,H=1240,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
  const SM='"Song Myung","Nanum Myeongjo",serif',GB='"Gowun Batang",serif';
- try{await Promise.all([document.fonts.load(`80px "Song Myung"`,'敎旨'+name+'선생을제수하노라'),document.fonts.load(`40px "Gowun Batang"`,'비원')])}catch(_){}
+ try{await Promise.all([document.fonts.load(`80px "Song Myung"`,'敎旨'+name+'선생을제수하노라'),document.fonts.load(`40px "Gowun Batang"`,'귀빈각')])}catch(_){}
  // 한지
  c.fillStyle='#f3e7cc';c.fillRect(0,0,W,H);
  let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
@@ -422,7 +422,7 @@ async function drawGyoji(name,n){
  c.fillStyle='rgba(243,231,204,.55)';for(let i=0;i<120;i++){c.fillRect(-sz/2+rnd()*sz,-sz/2+rnd()*sz,rnd()*4,rnd()*4)}
  c.restore();
  // 아래 작은 글
- c.globalAlpha=1;c.font=`24px ${GB}`;c.fillStyle='#6b5a43';c.textAlign='center';c.fillText('이종실록 · 비원(秘苑)',W/2,H-82);
+ c.globalAlpha=1;c.font=`24px ${GB}`;c.fillStyle='#6b5a43';c.textAlign='center';c.fillText('이종실록 · 귀빈각(貴賓閣)',W/2,H-82);
  return cv.toDataURL('image/png')}
 async function showGyoji(name,n,isNew){
  $('dlg-t').textContent=isNew?`축하합니다. ${R[n-1][0]} ${R[n-1][1]}!`:`${R[n-1][0]} ${R[n-1][1]} 교지`;
@@ -435,7 +435,7 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 let booted=false;
 function boot(){if(booted)return;booted=true;
  showEp(0);
- const nk=LS.get('biwon-nick','');if(nk){$('nick').value=nk;$('hello').innerHTML=`<b>어서 오시오, ${esc(nk)} 선생.</b> 다시 비원을 찾아 주셨구려. 라방에서 받은 이번 주 암호를 넣으면 한 단계 더 오릅니다.`}
+ const nk=LS.get('biwon-nick','');if(nk){$('nick').value=nk;$('hello').innerHTML=`<b>어서 오시오, ${esc(nk)} 선생.</b> 다시 귀빈각을 찾아 주셨구려. 라방에서 받은 이번 주 암호를 넣으면 한 단계 더 오릅니다.`}
  rebuild();load();setInterval(()=>{if(!document.hidden)load()},60000)}
 if(document.body.classList.contains('in'))boot();
 </script>
