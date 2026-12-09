@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>비원 · 이종실록</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="비원(秘苑) · 이종실록">
+<meta property="og:description" content="라방에 함께한 선생님만 드는 숨은 뜰. 암호를 넣고 품계를 받으세요.">
+<meta property="og:image" content="https://kingleejong.github.io/og.png">
+<meta name="theme-color" content="#1c1a17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Batang:wght@400;700&family=Nanum+Brush+Script&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1e8d4;--paper:#f8f2e4;--ink:#1c1a17;--soft:#5b5345;--line:#cbbd9f;--seal:#b5301c;--jjok:#2b3d61;--band:#1c1a17;--bandink:#efe5cf;--gold:#a8812f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Gowun Batang",serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:"Song Myung",serif;font-weight:400;margin:0;line-height:1.2}
+a{color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(5vw,16px)}
+.top{background:var(--band);color:var(--bandink);padding:12px 0}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top a{text-decoration:none;font-family:"Song Myung",serif;font-size:19px;display:flex;align-items:center;gap:10px}
+.seal{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--seal);color:#fff4e6;font-family:"Song Myung",serif;font-size:12px;line-height:1.05;text-align:center;border-radius:3px;box-shadow:inset 0 0 0 2px #fff4e6,inset 0 0 0 3px var(--seal)}
+.top small{opacity:.75;font-size:14px}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.kicker{font-family:"Song Myung",serif;color:var(--seal);letter-spacing:.2em;font-size:14px}
+h2{font-size:clamp(26px,5vw,36px);margin:4px 0 14px}
+.lede{color:var(--soft);margin:0 0 18px}
+input,button{font:inherit}
+input{width:100%;padding:12px 14px;border:1px solid var(--line);background:#fffaf0;border-radius:6px;color:var(--ink);font-size:18px}
+input:focus{outline:2px solid var(--jjok);outline-offset:1px}
+.btn{display:inline-block;background:var(--seal);color:#fff4e6;border:0;border-radius:6px;padding:12px 22px;font-family:"Song Myung",serif;font-size:19px;cursor:pointer}
+.btn:disabled{opacity:.6}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.note{min-height:1.7em;margin:10px 0 0;color:var(--seal)}
+.note.ok{color:var(--jjok)}
+/* 문 */
+#door{min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#2a2620,#14120e);color:var(--bandink);padding:24px}
+#door .box{max-width:420px;width:100%;text-align:center}
+#door .gate{font-family:"Song Myung",serif;font-size:clamp(56px,16vw,96px);letter-spacing:.1em;color:#efe5cf;line-height:1}
+#door .gate small{display:block;font-size:16px;letter-spacing:.4em;color:#c9b88f;margin-top:10px}
+#door p{color:#c9b88f;margin:22px 0}
+#door input{background:#f8f2e4;text-align:center}
+#door .btn{width:100%;margin-top:10px}
+#door .back{display:inline-block;margin-top:26px;color:#8e826a;font-size:14px}
+body.in #door{display:none}body:not(.in) #room{display:none}
+/* 인사 */
+.greet{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center}
+.king{width:150px;height:150px;border-radius:50%;background:var(--paper);border:3px double var(--seal);overflow:hidden;display:grid;place-items:center}
+.king img{width:100%;height:100%;object-fit:cover}
+.king .ph{font-family:"Song Myung",serif;color:var(--seal);text-align:center;font-size:30px;line-height:1.1}
+.king .ph small{display:block;font-size:12px;color:var(--soft);margin-top:6px;font-family:"Gowun Batang",serif}
+.bubble{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:18px}
+.bubble::before{content:"";position:absolute;left:-9px;top:50%;width:16px;height:16px;background:var(--paper);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateY(-50%) rotate(45deg)}
+.bubble b{font-family:"Song Myung",serif;font-weight:400;color:var(--seal)}
+@media(max-width:560px){.greet{grid-template-columns:1fr;justify-items:center;text-align:center}.bubble::before{left:50%;top:-9px;transform:translateX(-50%) rotate(135deg)}}
+/* 진급 */
+.form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.form label{font-size:14px;color:var(--soft)}
+@media(max-width:640px){.form{grid-template-columns:1fr}.form .btn{width:100%}}
+.me{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--seal);padding:14px 18px;border-radius:6px;display:none}
+.me.on{display:block}
+.me .r{font-family:"Song Myung",serif;font-size:26px;color:var(--seal)}
+.me .btn{font-size:16px;padding:8px 16px;margin-top:8px}
+/* 품계 사다리 */
+.ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px}
+.ladder li{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-size:15px}
+.ladder li .g{font-family:"Song Myung",serif;font-size:18px}
+.ladder li .t{color:var(--soft)}
+.ladder li .gift{font-size:13px;color:var(--gold);text-align:right}
+.ladder li.done{background:#efe0c4;border-color:#d8c296}
+.ladder li.done .g{color:var(--seal)}
+.ladder li.now{outline:2px solid var(--seal);outline-offset:1px}
+.ladder li.top{grid-column:1/-1;background:var(--band);color:var(--bandink);border-color:var(--band)}
+.ladder li.top .t{color:#d9c99f}.ladder li.top .gift{color:#f0c76a;font-size:15px}
+.ladder .tier{grid-column:1/-1;font-family:"Song Myung",serif;color:var(--jjok);margin-top:8px;font-size:15px;border:0;background:none;padding:0 2px;display:block}
+@media(max-width:640px){.ladder{grid-template-columns:repeat(3,1fr);gap:6px}.ladder li{grid-template-columns:1fr;gap:0;text-align:center;padding:6px 4px;line-height:1.35}.ladder li .g{font-size:16px}.ladder li .t{font-size:13px}.ladder li .gift{text-align:center;font-size:11px}.ladder li.top{grid-template-columns:auto 1fr;text-align:left;gap:4px 12px}.ladder li.top .gift{grid-column:1/-1;text-align:left;font-size:13px}}
+.feast{margin-top:20px;padding:18px 20px;border:2px solid var(--seal);border-radius:8px;background:#fbf4e4;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.feast .big{font-family:"Song Myung",serif;font-size:40px;color:var(--seal);line-height:1}
+.feast h3{font-size:22px;margin-bottom:4px}
+.feast p{margin:0}
+.seats{display:flex;gap:6px;margin-top:8px}
+.seats i{width:22px;height:22px;border-radius:50%;border:2px solid var(--seal);display:inline-block}
+.seats i.full{background:var(--seal)}
+/* 공신록 */
+.roll{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.roll li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px dashed var(--line)}
+.roll li .n{font-weight:700}
+.roll li .rk{font-family:"Song Myung",serif;color:var(--seal);white-space:nowrap}
+.roll li.mine{background:#efe0c4}
+.roll .empty{color:var(--soft);columns:1}
+@media(max-width:560px){.roll{columns:1}}
+.rules{font-size:15px;color:var(--soft);padding-left:20px;margin:0}
+footer{padding:30px 0 50px;text-align:center;color:var(--soft);font-size:14px}
+/* 교지 창 */
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,520px);width:100%}
+dialog::backdrop{background:rgba(20,18,14,.78)}
+.gyoji{background:var(--paper);border-radius:10px;padding:16px;text-align:center}
+.gyoji img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.gyoji .cong{font-family:"Song Myung",serif;font-size:22px;color:var(--seal);margin:0 0 10px}
+.gyoji .row{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.gyoji small{display:block;color:var(--soft);margin-top:8px;font-size:13px}
+</style>
+</head>
+<body>
+
+<div id="door">
+ <div class="box">
+  <div class="gate">秘苑<small>비 원</small></div>
+  <p>라방에 함께한 선생님만 드는 숨은 뜰입니다.<br>라방에서 받은 암호를 넣어 주세요.</p>
+  <form id="door-form" autocomplete="off">
+   <input id="door-code" placeholder="암호" aria-label="암호" autocapitalize="off">
+   <button class="btn" type="submit">문 열기</button>
+  </form>
+  <p class="note" id="door-note" style="color:#f0a48f"></p>
+  <a class="back" href="/">← 이종실록으로</a>
+ </div>
+</div>
+
+<div id="room">
+<header class="top"><div class="wrap"><a href="/"><span class="seal">이종<br>실록</span>이종실록</a><small>비원(秘苑)</small></div></header>
+
+<main class="wrap">
+<section>
+ <div class="greet">
+  <div class="king" id="king"><img src="king.png" alt="이종대왕" onerror="this.parentNode.innerHTML='&lt;div class=ph&gt;大王&lt;small&gt;이종대왕&lt;/small&gt;&lt;/div&gt;'"></div>
+  <div class="bubble" id="hello"><b>어서 오시오.</b> 여기는 라방에 함께한 선생님들만 드는 비원이오. 라방에 올 때마다 품계가 한 단계씩 오르니, 정1품까지 함께 가 봅시다.</div>
+ </div>
+</section>
+
+<section id="rise">
+ <div class="kicker">出 仕</div>
+ <h2>오늘의 품계 받기</h2>
+ <p class="lede">라방에서 받은 <b>이번 주 암호</b>와 내 호(닉네임)를 넣으면 한 단계 오르고 교지를 받습니다. 같은 암호는 한 번만 셉니다.</p>
+ <form class="form" id="rise-form" autocomplete="off">
+  <div><label for="nick">호 (닉네임, 늘 같은 이름으로)</label><input id="nick" maxlength="16" placeholder="예: 단단쌤"></div>
+  <div><label for="code">이번 주 암호</label><input id="code" placeholder="라방에서 받은 암호" autocapitalize="off"></div>
+  <button class="btn" type="submit">품계 받기</button>
+ </form>
+ <p class="note" id="rise-note"></p>
+ <div class="me" id="me">
+  <div><span id="me-name"></span> 선생의 지금 품계</div>
+  <div class="r" id="me-rank"></div>
+  <div id="me-next" style="color:var(--soft);font-size:15px"></div>
+  <button class="btn ghost" type="button" id="me-gyoji">내 교지 다시 보기</button>
+ </div>
+</section>
+
+<section id="ladder-sec">
+ <div class="kicker">品 階</div>
+ <h2>품계 사다리</h2>
+ <p class="lede">종9품에서 시작해 라방 한 번에 한 단계씩, 열여덟 번이면 정1품 영의정에 오릅니다. 중간중간 하사품이 있습니다.</p>
+ <ul class="ladder" id="ladder"></ul>
+ <div class="feast">
+  <div class="big">御膳</div>
+  <div>
+   <h3>어전 수라상</h3>
+   <p><b>가장 먼저 정1품에 오른 다섯 분</b>은 이종대왕과 한 상에 앉아 식사를 함께합니다.</p>
+   <div class="seats" id="seats" aria-label="남은 자리"></div>
+   <small id="seats-t" style="color:var(--soft)"></small>
+  </div>
+ </div>
+</section>
+
+<section id="roll-sec">
+ <div class="kicker">開 國 功 臣 錄</div>
+ <h2>개국공신록</h2>
+ <p class="lede">비원에 이름을 올린 선생님들과 지금 품계입니다. 높은 품계, 먼저 오른 순서로 적습니다.</p>
+ <ul class="roll" id="roll"><li class="empty">불러오는 중…</li></ul>
+</section>
+
+<section>
+ <div class="kicker">規 式</div>
+ <h2>비원의 법도</h2>
+ <ul class="rules">
+  <li>암호는 라방이 있는 그 주(월~일)에만 통합니다. 지난 암호로는 문만 열립니다.</li>
+  <li>한 회 암호로는 한 번만 오릅니다. 호(닉네임)는 늘 같은 이름으로 적어 주세요.</li>
+  <li>방금 받은 품계가 공신록에 뜨기까지 몇 분 걸릴 수 있습니다.</li>
+  <li>교지는 그림으로 저장해 두세요. 휴대폰은 그림을 길게 눌러 저장합니다.</li>
+ </ul>
+</section>
+</main>
+<footer>이종실록 · 비원(秘苑)</footer>
+</div>
+
+<dialog id="dlg"><div class="gyoji">
+ <p class="cong" id="dlg-t"></p>
+ <img id="dlg-img" alt="교지">
+ <div class="row"><a class="btn" id="dlg-save" download="교지.png">교지 저장</a><button class="btn ghost" type="button" id="dlg-close">닫기</button></div>
+ <small>휴대폰에서 저장이 안 되면 그림을 길게 눌러 저장하세요.</small>
+</div></dialog>
+
+<script>
+/* 라방 회차: [라방 날짜(목, 한국), 암호 확인값]. 암호 원문은 사이트에 없음(사용자 암호표에만). 확인값 = sha256("biwon|"+암호) 앞 24자 */
+const WEEKS=[["2026-12-10","60f0f9a85d91fa457f5601db"],["2026-12-17","0d986c95339ad2b78e1fbd7a"],["2026-12-24","df6582a78d8a59e3e88fda94"],["2026-12-31","2f1a8ed025e9d838fbcc985b"],["2027-01-07","e9906b269c2424ac2b111de7"],["2027-01-14","b914d71740b0e744fdae885f"],["2027-01-21","a5c663f11a0b0b759c5f6df1"],["2027-01-28","a1a6eb0108bc081e47a9b238"],["2027-02-04","0f3656355569e0f47162101d"],["2027-02-11","9ba658694ab3c268eae52620"],["2027-02-18","59d5d78b4199887086ae3418"],["2027-02-25","a3657dd1d787ca91144d9161"],["2027-03-04","b9a0755058cef5a8fd1ab833"],["2027-03-11","01cadc061fa954d435b192bd"],["2027-03-18","15f0818d1aaab82d820baf33"],["2027-03-25","12cbb0391d429adfc6d3868a"],["2027-04-01","d758ab4c26c46b8dff4fcf1d"],["2027-04-08","f70569ef8199d923da149730"],["2027-04-15","a01be284374ce060459209d2"],["2027-04-22","d6fafa643324f84ef5af4169"],["2027-04-29","68d9f691c3cb57510b277900"],["2027-05-06","58b05b6dff20c5b95cb42c13"],["2027-05-13","55ca0ef3a6d9de1f04229aba"],["2027-05-20","1d1dafc8c9c6ecdf49142f7f"],["2027-05-27","17c57b99647bb5ca4a9f4d80"],["2027-06-03","6e0be1ff71327a6cabdd2b62"],["2027-06-10","4b7842adfda6ed6bd221d457"],["2027-06-17","e606829a6045205ad8ee7ef2"],["2027-06-24","65b8a7c8f9c6d0229d28b21c"],["2027-07-01","36091f1afcb2b87d59866816"],["2027-07-08","bfaa9cc882a9ebe1877abbb9"],["2027-07-15","f1c8bcc4ec76d0e9ca0313be"],["2027-07-22","102a648db5cbd3db7c739cec"],["2027-07-29","e7a293ede397948cd3df92f5"],["2027-08-05","4d981a61767ddc026ad2fae7"],["2027-08-12","564ce54aa23fb4c8c74bf1c3"],["2027-08-19","a72101d095b458f1a99cf6eb"],["2027-08-26","2fe5be32206f33808fa25081"],["2027-09-02","25e94710a3bc34cab7628a9f"],["2027-09-09","eddec19f32a929701dd33024"]];
+/* 품계: [품, 관직, 교지에 쓸 읽기] */
+const R=[['종9품','참봉','종구품'],['정9품','정자','정구품'],['종8품','봉사','종팔품'],['정8품','저작','정팔품'],['종7품','직장','종칠품'],['정7품','박사','정칠품'],['종6품','주부','종육품'],['정6품','좌랑','정육품'],['종5품','판관','종오품'],['정5품','정랑','정오품'],['종4품','첨정','종사품'],['정4품','장령','정사품'],['종3품','집의','종삼품'],['정3품','승지','정삼품'],['종2품','참판','종이품'],['정2품','판서','정이품'],['종1품','찬성','종일품'],['정1품','영의정','정일품']];
+/* 하사품: 품계 번호(1~18) → 상품 이름. 비워 두면 '하사품 준비 중'으로 보임 */
+const GIFTS={6:'',10:'',14:'',16:''};
+const FEAST_SEATS=5;
+/* 기록: '다녀갑니다' 구글폼·시트를 같이 씀. "한 줄"에 "[비원] N회 · 품계" , "이름"에 호 */
+const SHEET='https://docs.google.com/spreadsheets/d/1RLmuF3rKL16aN-twWl0K_79Hdk2RAxY88DI24-mMD6w/gviz/tq?tqx=out:csv&gid=1067524102';
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScX5I1nGmVZToViRBBhc1Cg4B4nRfcEtGcAtpdCdseJYU6NLg/formResponse';
+const E_MSG='entry.1518430132',E_NAME='entry.396763364';
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normCode=s=>s.replace(/\s+/g,'').toLowerCase();
+const normNick=s=>s.trim().replace(/\s+/g,' ');
+const keyNick=s=>normNick(s).toLowerCase();
+const DAY=864e5;
+const kst=()=>new Date(Date.now()+9*3600e3);
+const dayNum=iso=>Date.UTC(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10))/DAY;
+const todayNum=()=>{const d=kst();return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())/DAY};
+const started=i=>todayNum()>=dayNum(WEEKS[i][0])-3;           // 그 주 월요일부터
+const open=i=>Math.abs(todayNum()-dayNum(WEEKS[i][0]))<=3;     // 월~일
+async function hash(code){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('biwon|'+normCode(code)));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
+async function findWeek(code){const h=await hash(code);return WEEKS.findIndex(w=>w[1]===h)}
+
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+/* 이 기기에서 받은 기록(시트 반영 전에도 보이게) */
+const mine=()=>LS.get('biwon-mine',[]); // [{n,w,t}]
+
+/* ---------- 문 ---------- */
+if(LS.get('biwon-in',0))document.body.classList.add('in');
+$('door-form').addEventListener('submit',async e=>{e.preventDefault();
+ const c=$('door-code').value;if(!c.trim())return;
+ const i=await findWeek(c);
+ if(i>=0&&started(i)){LS.set('biwon-in',1);document.body.classList.add('in');if(open(i))$('code').value=c.trim();window.scrollTo(0,0);boot()}
+ else $('door-note').textContent='암호가 맞지 않습니다.'});
+
+/* ---------- 공신록 ---------- */
+let roster=new Map(); // key → {name, weeks:Set, order:[rowIndex...]} 
+function csv(t){const rows=[];let r=[],v='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c==='"'){if(t[i+1]==='"'){v+='"';i++}else q=false}else v+=c}
+ else if(c==='"')q=true;else if(c===','){r.push(v);v=''}
+ else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(v);rows.push(r);r=[];v=''}else v+=c}
+ if(v||r.length){r.push(v);rows.push(r)}return rows}
+function addRec(map,name,w,pos){if(!(w>=0&&w<WEEKS.length&&started(w)))return;const k=keyNick(name);if(!k)return;
+ let p=map.get(k);if(!p){p={name:normNick(name),weeks:new Set(),reach:[]};map.set(k,p)}
+ if(p.weeks.has(w))return;p.weeks.add(w);p.reach.push(pos)}
+function build(rows,iM,iN,iH){const map=new Map();
+ rows.forEach((r,ix)=>{if(iH>=0&&(r[iH]||'').trim())return;const m=(r[iM]||'').match(/^\[비원\]\s*(\d+)회/);if(m)addRec(map,r[iN]||'',+m[1]-1,ix)});
+ const base=1e9;mine().forEach((x,j)=>addRec(map,x.n,x.w,base+x.t));   // 내 기기 기록은 시트에 없을 때만 더해짐
+ return map}
+let sheetRows=null,cols=null;
+function rebuild(){roster=sheetRows?build(sheetRows,...cols):build([],0,1,-1);render()}
+function load(){return fetch(SHEET+'&t='+Date.now()).then(r=>r.ok?r.text():'').then(t=>{
+ if(!t||t.trim().startsWith('<'))throw 0;const [h,...rows]=csv(t);
+ const iM=h.findIndex(x=>x.includes('한 줄')),iN=h.findIndex(x=>x.includes('이름')),iH=h.findIndex(x=>x.includes('숨김'));if(iM<0||iN<0)throw 0;
+ sheetRows=rows;cols=[iM,iN,iH];rebuild()}).catch(()=>{rebuild()})}
+const rankOf=p=>Math.min(p.weeks.size,R.length);
+const rName=n=>n?`${R[n-1][0]} ${R[n-1][1]}`:'아직 품계 없음';
+function sorted(){return [...roster.values()].filter(p=>p.weeks.size).sort((a,b)=>rankOf(b)-rankOf(a)||a.reach[rankOf(a)-1]-b.reach[rankOf(b)-1])}
+
+function render(){
+ const me=keyNick(LS.get('biwon-nick','')),list=sorted();
+ $('roll').innerHTML=list.length?list.map(p=>`<li class="${keyNick(p.name)===me?'mine':''}"><span class="n">${esc(p.name)}</span><span class="rk">${rName(rankOf(p))}</span></li>`).join(''):'<li class="empty">아직 이름을 올린 분이 없습니다. 첫 공신이 되어 주세요.</li>';
+ const top=list.filter(p=>rankOf(p)>=R.length).length,left=Math.max(0,FEAST_SEATS-top);
+ $('seats').innerHTML=Array.from({length:FEAST_SEATS},(_,i)=>`<i class="${i<top?'full':''}"></i>`).join('');
+ $('seats-t').textContent=left?`남은 자리 ${left}석`:'다섯 자리가 모두 찼습니다.';
+ const p=roster.get(me),n=p?rankOf(p):0;
+ $('ladder').innerHTML=R.map((r,i)=>{const s=i+1,g=s in GIFTS?`<span class="gift">${GIFTS[s]?esc(GIFTS[s]):'하사품 준비 중'}</span>`:'';
+  const tier=i===0?'<li class="tier">참하관 (參下官)</li>':i===6?'<li class="tier">참상관 (參上官)</li>':i===13?'<li class="tier">당상관 (堂上官)</li>':'';
+  if(s===R.length)return tier+`<li class="top ${n>=s?'done':''} ${n===s?'now':''}"><span class="g">${r[0]}</span><span class="t">${r[1]} · 최고 품계</span><span class="gift">어전 수라상 (선착 5분)</span></li>`;
+  return tier+`<li class="${n>=s?'done':''} ${n===s?'now':''}"><span class="g">${r[0]}</span><span class="t">${r[1]}</span>${g}</li>`}).join('');
+ if(me&&p){$('me').classList.add('on');$('me-name').textContent=p.name;$('me-rank').textContent=rName(n);
+  $('me-next').textContent=n>=R.length?'최고 품계에 올랐습니다.':`다음: ${R[n][0]} ${R[n][1]} · 정1품까지 ${R.length-n}번 남음`}
+}
+
+/* ---------- 품계 받기 ---------- */
+const note=(t,ok)=>{$('rise-note').textContent=t;$('rise-note').className='note'+(ok?' ok':'')};
+let warned='';
+$('rise-form').addEventListener('submit',async e=>{e.preventDefault();
+ const name=normNick($('nick').value),c=$('code').value;
+ if(!name){note('호(닉네임)를 적어 주세요.');return}
+ if(!c.trim()){note('라방에서 받은 암호를 적어 주세요.');return}
+ const w=await findWeek(c);
+ if(w<0||!started(w)){note('암호가 맞지 않습니다. 띄어쓰기 없이 다시 넣어 보세요.');return}
+ if(!open(w)){note('지난 회 암호입니다. 암호는 라방이 있는 그 주에만 통합니다.');return}
+ const k=keyNick(name),p=roster.get(k);
+ if(p&&p.weeks.has(w)){note(`${p.name} 선생은 이번 회 품계를 이미 받으셨습니다.`);LS.set('biwon-nick',name);render();return}
+ const used=LS.get('biwon-used',{});
+ if(used[w]&&used[w]!==k){note('이 기기에서는 이번 회 암호를 이미 다른 호로 쓰셨습니다.');return}
+ if(p&&keyNick(LS.get('biwon-nick',''))!==k&&warned!==k){warned=k;note(`'${p.name}'은(는) 이미 공신록에 있는 호입니다. 본인이 맞으면 한 번 더 눌러 주세요. 아니라면 다른 호를 써 주세요.`);return}
+ const btn=e.submitter||$('rise-form').querySelector('button');btn.disabled=true;note('교지를 쓰는 중…',1);
+ const n=Math.min((p?p.weeks.size:0)+1,R.length);
+ const fd=new FormData();fd.append(E_MSG,`[비원] ${w+1}회 · ${R[n-1][0]} ${R[n-1][1]}`);fd.append(E_NAME,name);
+ try{await fetch(FORM,{method:'POST',mode:'no-cors',body:fd})}catch(_){btn.disabled=false;note('보내지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요.');return}
+ const m=mine();m.push({n:name,w,t:Date.now()});LS.set('biwon-mine',m);used[w]=k;LS.set('biwon-used',used);LS.set('biwon-nick',name);
+ rebuild();btn.disabled=false;$('code').value='';note(`${R[n-1][0]} ${R[n-1][1]}에 오르셨습니다.`,1);
+ showGyoji(name,n,true);setTimeout(load,20000)});
+$('me-gyoji').addEventListener('click',()=>{const p=roster.get(keyNick(LS.get('biwon-nick','')));if(p)showGyoji(p.name,rankOf(p),false)});
+
+/* ---------- 교지 그림 ---------- */
+const HN='〇一二三四五六七八九';
+const hNum=n=>n<=10?(n===10?'十':HN[n]):n<20?'十'+HN[n-10]:HN[Math.floor(n/10)]+'十'+(n%10?HN[n%10]:'');
+function ganji(y){return '甲乙丙丁戊己庚辛壬癸'[(y-4)%10]+'子丑寅卯辰巳午未申酉戌亥'[(y-4)%12]}
+function vtext(ctx,s,x,y,size,font,color,gap=1.08){ctx.font=`${size}px ${font}`;ctx.fillStyle=color;ctx.textAlign='center';ctx.textBaseline='middle';
+ [...s].forEach((ch,i)=>{if(ch===' ')return;ctx.fillText(ch,x,y+i*size*gap)})}
+function vlen(s,size,gap=1.08){return [...s].length*size*gap}
+async function drawGyoji(name,n){
+ const W=900,H=1240,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const SM='"Song Myung","Nanum Myeongjo",serif',GB='"Gowun Batang",serif';
+ try{await Promise.all([document.fonts.load(`80px "Song Myung"`,'敎旨'+name+'선생을제수하노라'),document.fonts.load(`40px "Gowun Batang"`,'비원')])}catch(_){}
+ // 한지
+ c.fillStyle='#f3e7cc';c.fillRect(0,0,W,H);
+ let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<2600;i++){c.fillStyle=`rgba(${120+rnd()*60|0},${95+rnd()*40|0},${50+rnd()*30|0},${rnd()*.07})`;c.fillRect(rnd()*W,rnd()*H,1+rnd()*22,1+rnd()*1.6)}
+ const g=c.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(110,70,20,.18)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ // 쌍변 광곽
+ c.strokeStyle='#5a2a1c';c.lineWidth=7;c.strokeRect(44,44,W-88,H-88);c.lineWidth=2;c.strokeRect(60,60,W-120,H-120);
+ // 세로 줄 (오른쪽에서 왼쪽)
+ const top=130,ink='#1c1a17';
+ vtext(c,'敎旨',W-150,top+40,104,SM,ink,1.25);
+ const nm=name+' 선생을';let ns=78;while(vlen(nm,ns)>H-330&&ns>34)ns-=4;
+ vtext(c,nm,W-310,top+30,ns,SM,ink);
+ const rk=`${R[n-1][2]} ${R[n-1][1]}에`;vtext(c,rk,W-440,top+30,78,SM,ink);
+ vtext(c,"제수하노라",W-570,top+30,78,SM,ink);
+ const KN=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열','열한','열두','열세','열네','열다섯','열여섯','열일곱','열여덟'];
+ vtext(c,`라방 ${KN[n]||n}번 출사의 공을 기리어`,232,top+30,34,GB,'#4a3d2c',1.15);
+ const d=kst(),date=`${ganji(d.getUTCFullYear())}年 ${hNum(d.getUTCMonth()+1)}月 ${hNum(d.getUTCDate())}日`;
+ vtext(c,date,140,top+30,44,SM,ink,1.12);
+ // 낙관 大王之寶 (날짜 아래)
+ const sz=140,cy=Math.min(top+30+vlen(date,44,1.12)+sz/2+10,H-130-sz/2);
+ c.save();c.translate(140,cy);c.rotate(-.04);c.globalAlpha=.9;c.fillStyle='#b5301c';c.fillRect(-sz/2,-sz/2,sz,sz);
+ c.strokeStyle='#f6e9d3';c.lineWidth=5;c.strokeRect(-sz/2+9,-sz/2+9,sz-18,sz-18);
+ c.fillStyle='#f6e9d3';c.font=`52px ${SM}`;c.textAlign='center';c.textBaseline='middle';
+ c.fillText('之',-28,-28);c.fillText('大',28,-28);c.fillText('寶',-28,30);c.fillText('王',28,30);
+ c.fillStyle='rgba(243,231,204,.55)';for(let i=0;i<120;i++){c.fillRect(-sz/2+rnd()*sz,-sz/2+rnd()*sz,rnd()*4,rnd()*4)}
+ c.restore();
+ // 아래 작은 글
+ c.globalAlpha=1;c.font=`24px ${GB}`;c.fillStyle='#6b5a43';c.textAlign='center';c.fillText('이종실록 · 비원(秘苑)',W/2,H-82);
+ return cv.toDataURL('image/png')}
+async function showGyoji(name,n,isNew){
+ $('dlg-t').textContent=isNew?`축하합니다. ${R[n-1][0]} ${R[n-1][1]}!`:`${R[n-1][0]} ${R[n-1][1]} 교지`;
+ $('dlg-img').src='';const url=await drawGyoji(name,n);$('dlg-img').src=url;$('dlg-save').href=url;$('dlg-save').download=`교지_${name}_${R[n-1][0]}.png`;
+ if(!$('dlg').open)$('dlg').showModal()}
+$('dlg-close').addEventListener('click',()=>$('dlg').close());
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+
+/* ---------- 시작 ---------- */
+let booted=false;
+function boot(){if(booted)return;booted=true;
+ const nk=LS.get('biwon-nick','');if(nk){$('nick').value=nk;$('hello').innerHTML=`<b>어서 오시오, ${esc(nk)} 선생.</b> 다시 비원을 찾아 주셨구려. 라방에서 받은 이번 주 암호를 넣으면 한 단계 더 오릅니다.`}
+ rebuild();load();setInterval(()=>{if(!document.hidden)load()},60000)}
+if(document.body.classList.contains('in'))boot();
+</script>
+</body>
+</html>
