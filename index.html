@@ -2393,11 +2393,11 @@ window.DWPend={
   const [h,...rows]=parseCsv(t);if(!h)return;
   const iM=h.findIndex(x=>x.includes('한 줄')),iN=h.findIndex(x=>x.includes('이름')),iH=h.findIndex(x=>x.includes('숨김'));
   if(iM<0)return;
-  const ok=rows.filter(r=>(r[iM]||'').trim()&&!/^\[(연재\d+\]|비원\]|해우소)/.test(r[iM])&&!(iH>=0&&(r[iH]||'').trim())).reverse().slice(0,100);
-  const pend=DWPend.sync(rows.map(r=>r[iM]||'')).filter(x=>!/^\[(연재\d+\]|비원\]|해우소)/.test(x.m)).reverse();
+  const ok=rows.filter(r=>(r[iM]||'').trim()&&!/^\[(연재\d+|비원)\]/.test(r[iM])&&!(iH>=0&&(r[iH]||'').trim())).reverse().slice(0,100);
+  const pend=DWPend.sync(rows.map(r=>r[iM]||'')).filter(x=>!/^\[(연재\d+|비원)\]/.test(x.m)).reverse();
   list.innerHTML=pend.map(x=>li(x.m,x.n,'방금')).join('')+ok.map(r=>li(r[iM],iN>=0?r[iN]:'',md(r[0]))).join('');
  }).catch(()=>{});
- const shownPend=()=>{if(!list.children.length)list.innerHTML=DWPend.get().filter(x=>!/^\[(연재\d+\]|비원\]|해우소)/.test(x.m)).reverse().map(x=>li(x.m,x.n,'방금')).join('')};
+ const shownPend=()=>{if(!list.children.length)list.innerHTML=DWPend.get().filter(x=>!/^\[(연재\d+|비원)\]/.test(x.m)).reverse().map(x=>li(x.m,x.n,'방금')).join('')};
  shownPend();load();
  setInterval(()=>{if(!document.hidden)load()},60000);
  const FORM='https://docs.google.com/forms/d/e/1FAIpQLScX5I1nGmVZToViRBBhc1Cg4B4nRfcEtGcAtpdCdseJYU6NLg/formResponse';
