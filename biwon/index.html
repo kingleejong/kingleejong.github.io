@@ -64,6 +64,22 @@ body.in #door{display:none}body:not(.in) #room{display:none}
 .me .r{font-family:"Song Myung",serif;font-size:26px;color:var(--seal)}
 .me .btn{font-size:16px;padding:8px 16px;margin-top:8px}
 /* 품계 사다리 */
+.court{margin:0 auto;max-width:360px}
+.court svg{display:block;width:100%;height:auto}
+.court-legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--soft);margin:8px 0 0}
+.court-legend i{display:inline-block;width:10px;height:12px;border-radius:3px 3px 1px 1px;margin-right:4px;vertical-align:-1px}
+@media(min-width:1080px){
+ .top .wrap{max-width:1240px}
+ main.wrap{max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:44px}
+ main.wrap>section{grid-column:1}
+ main.wrap>#ladder-sec{grid-column:2;grid-row:1/span 20;align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:18px 18px 14px;margin-top:24px;scrollbar-width:thin}
+ #ladder-sec h2{font-size:26px;margin-bottom:4px}
+ #ladder-sec .lede{font-size:14px;margin-bottom:8px}
+ #ladder-sec .court svg{max-height:calc(100vh - 300px);width:auto;margin:0 auto}
+ #ladder-sec .feast{grid-template-columns:1fr;gap:4px;padding:12px 14px;margin-top:12px}
+ #ladder-sec .feast .big{display:none}
+ #ladder-sec .feast h3{font-size:18px}#ladder-sec .feast p{font-size:14px}
+}
 .ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px}
 .ladder li{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-size:15px}
 .ladder li .g{font-family:"Song Myung",serif;font-size:18px}
@@ -206,8 +222,9 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
 <section id="ladder-sec">
  <div class="kicker">品 階</div>
  <h2>품계 사다리</h2>
- <p class="lede">종9품에서 시작해 라방 한 번에 한 단계씩, 열여덟 번이면 정1품 영의정에 오릅니다. 중간중간 하사품이 있습니다.</p>
- <ul class="ladder" id="ladder"></ul>
+ <p class="lede">어전 앞마당의 품계석입니다. 라방 한 번에 한 칸씩, 종9품에서 정1품까지 올라갑니다.</p>
+ <div class="court" id="ladder" role="img" aria-label="품계 사다리"></div>
+ <div class="court-legend"><span><i style="background:#2b2620"></i>지나온 품계</span><span><i style="background:#b5301c"></i>지금 내 자리</span><span><i style="background:#f6efe0;border:1px solid #a89a80"></i>앞으로</span><span style="color:#a8812f">賜 하사품</span></div>
  <div class="feast">
   <div class="big">御膳</div>
   <div>
@@ -317,13 +334,42 @@ function render(){
  $('seats').innerHTML=Array.from({length:FEAST_SEATS},(_,i)=>`<i class="${i<top?'full':''}"></i>`).join('');
  $('seats-t').textContent=left?`남은 자리 ${left}석`:'다섯 자리가 모두 찼습니다.';
  const p=roster.get(me),n=p?rankOf(p):0;
- $('ladder').innerHTML=R.map((r,i)=>{const s=i+1,g=s in GIFTS?`<span class="gift">${GIFTS[s]?esc(GIFTS[s]):'하사품 준비 중'}</span>`:'';
-  const tier=i===0?'<li class="tier">참하관 (參下官)</li>':i===6?'<li class="tier">참상관 (參上官)</li>':i===13?'<li class="tier">당상관 (堂上官)</li>':'';
-  if(s===R.length)return tier+`<li class="top ${n>=s?'done':''} ${n===s?'now':''}"><span class="g">${r[0]}</span><span class="t">${r[1]} · 최고 품계</span><span class="gift">어전 수라상 (선착 5분)</span></li>`;
-  return tier+`<li class="${n>=s?'done':''} ${n===s?'now':''}"><span class="g">${r[0]}</span><span class="t">${r[1]}</span>${g}</li>`}).join('');
+ $('ladder').innerHTML=court(n,p?p.name:'');
  if(me&&p){$('me').classList.add('on');$('me-name').textContent=p.name;$('me-rank').textContent=rName(n);
   $('me-next').textContent=n>=R.length?'최고 품계에 올랐습니다.':`다음: ${R[n][0]} ${R[n][1]} · 정1품까지 ${R.length-n}번 남음`}
 }
+
+
+/* ---------- 품계석 그림 (위가 정1품, 아래가 종9품) ---------- */
+function court(n,name){const W=320,T=118,G=31,H=T+R.length*G+68,off=i=>(i>=5?14:0)+(i>=12?14:0),HZ='一二三四五六七八九';
+ const hj=r=>(r[0][0]==='정'?'正':'從')+HZ[+r[0][1]-1]+'品';
+ let o=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Song Myung, serif">
+ <defs><pattern id="pk" width="40" height="22" patternUnits="userSpaceOnUse"><rect width="40" height="22" fill="#ddd2bc"/><path d="M0 21.5H40M20 0V11M0 11H40M8 11V22M32 11V22" stroke="#c9bca2" stroke-width="1" fill="none"/></pattern>
+ <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f2e4" stop-opacity=".0"/><stop offset="1" stop-color="#f8f2e4" stop-opacity=".55"/></linearGradient></defs>
+ <rect x="0" y="0" width="${W}" height="${H}" rx="8" fill="url(#pk)"/><rect x="0" y="0" width="${W}" height="${H}" rx="8" fill="url(#fade)"/>
+ <rect x="136" y="96" width="48" height="${H-96}" fill="#e9e0cc" stroke="#bfb193"/>
+ <!-- 어전 -->
+ <rect x="52" y="74" width="216" height="22" fill="#cfc2a6" stroke="#a89a80"/>
+ <rect x="74" y="44" width="172" height="30" fill="#efe6d2"/>
+ ${[80,112,144,176,208,236].map(x=>`<rect x="${x}" y="44" width="7" height="30" fill="#9b2b1a"/>`).join('')}
+ <path d="M40 46 Q160 30 280 46 L262 30 Q160 4 58 30 Z" fill="#2b2620"/><path d="M58 30 Q160 4 262 30" stroke="#5a4c3c" stroke-width="2" fill="none"/>
+ <rect x="138" y="50" width="44" height="20" fill="#2b3d61"/><text x="160" y="65" font-size="13" fill="#f0c76a" text-anchor="middle">御殿</text>
+ <text x="160" y="112" font-size="10.5" fill="#6b5a43" text-anchor="middle">${n>=R.length?'어전 수라상에 오르셨소':'정1품 · 선착 다섯 분 어전 수라상'}</text>`;
+ const tier=(i,label)=>{const ly=T+i*G+off(i)-11;return `<line x1="14" x2="${W-14}" y1="${ly}" y2="${ly}" stroke="#2b3d61" stroke-dasharray="3 4" stroke-width="1"/><rect x="132" y="${ly-8}" width="56" height="16" rx="8" fill="#2b3d61"/><text x="160" y="${ly+3.5}" font-size="10" fill="#f6efe0" text-anchor="middle">${label}</text>`};
+ for(let i=0;i<R.length;i++){const s=R.length-i,r=R[s-1],y=T+i*G+12+off(i),done=n>=s,cur=n===s;
+  if(i===5)o+=tier(i,'당상관');if(i===12)o+=tier(i,'참상관');
+  const fill=cur?'#b5301c':done?'#2b2620':'#f6efe0',st=cur?'#7d1f10':done?'#1c1a17':'#a89a80',tx=done||cur?'#f6efe0':'#8c7f66';
+  // 품계석(돌) 두 개: 동반·서반
+  [112,208].forEach(x=>{o+=`<path d="M${x-10} ${y+12} V${y-6} Q${x} ${y-13} ${x+10} ${y-6} V${y+12} Z" fill="${fill}" stroke="${st}" stroke-width="1.2"/><rect x="${x-13}" y="${y+11}" width="26" height="4" fill="#bfb193"/>`});
+  o+=`<text x="112" y="${y+6}" font-size="8.5" fill="${tx}" text-anchor="middle">${hj(r).slice(0,2)}</text><text x="208" y="${y+6}" font-size="8.5" fill="${tx}" text-anchor="middle">${hj(r).slice(0,2)}</text>`;
+  o+=`<text x="94" y="${y+5}" font-size="12.5" fill="${cur?'#b5301c':done?'#1c1a17':'#7a6d55'}" text-anchor="end">${r[0]}</text>`;
+  o+=`<text x="226" y="${y+5}" font-size="12.5" fill="${cur?'#b5301c':done?'#1c1a17':'#7a6d55'}">${r[1]}</text>`;
+  if(s in GIFTS&&s<R.length)o+=`<circle cx="${W-22}" cy="${y+1}" r="9" fill="${done?'#a8812f':'#fbf4e4'}" stroke="#a8812f"/><text x="${W-22}" y="${y+5}" font-size="10" fill="${done?'#fff4e6':'#a8812f'}" text-anchor="middle">賜</text>`;
+  if(cur){const nm=name.length>7?name.slice(0,7)+'…':name;
+   o+=`<g><rect x="134" y="${y-11}" width="52" height="22" rx="11" fill="#b5301c" stroke="#fff4e6" stroke-width="1.5"/><text x="160" y="${y+4}" font-size="11" fill="#fff4e6" text-anchor="middle">${esc(nm)||'나'}</text></g>`}}
+ if(!n)o+=`<g><rect x="122" y="${H-30}" width="76" height="22" rx="11" fill="#b5301c"/><text x="160" y="${H-15}" font-size="11" fill="#fff4e6" text-anchor="middle">여기서 출발</text></g>`;
+ else o+=`<text x="160" y="${H-14}" font-size="10.5" fill="#6b5a43" text-anchor="middle">${n>=R.length?'최고 품계':`정1품까지 ${R.length-n}칸`}</text>`;
+ return o+'</svg>'}
 
 /* ---------- 품계 받기 ---------- */
 const note=(t,ok)=>{$('rise-note').textContent=t;$('rise-note').className='note'+(ok?' ok':'')};
