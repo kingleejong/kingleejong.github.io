@@ -114,6 +114,13 @@ footer{padding:30px 0 50px;text-align:center;color:var(--soft);font-size:14px}
 .rnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .rnav a{font-family:"Song Myung",serif;text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 14px;font-size:15px}
 /* 라방 다시 듣기 */
+.podlock{background:#1c1a17;color:#efe5cf;border:6px solid #5a2a1c;padding:22px;text-align:center;display:grid;gap:8px;justify-items:center}
+.podlock b{font-family:"Song Myung",serif;font-weight:400;font-size:24px}
+.podlock span{color:#c9b88f;font-size:15px}
+.podlock div{display:flex;gap:8px;width:100%;max-width:360px}
+.podlock input{text-align:center}
+.podlock .note{color:#f0a48f;margin:0}
+.podlock .btn{white-space:nowrap;flex:none}
 .eps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .eps button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:4px 12px;cursor:pointer;color:var(--ink)}
 .eps button.on{background:var(--ink);color:var(--bandink);border-color:var(--ink)}
@@ -211,6 +218,8 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
  <div class="kicker">再 聽</div>
  <h2>라방 다시 듣기</h2>
  <p class="lede">목요일 라방을 다시 듣는 곳입니다. 소리와 함께 그날 채팅이 시간에 맞춰 다시 흐르고, 차례를 누르면 그 대목부터 나옵니다.</p>
+ <form class="podlock" id="podlock" autocomplete="off"><b>잠긴 서고</b><span>라방 다시 듣기는 따로 받은 암호가 있어야 열립니다.</span><div><input id="pod-code" placeholder="다시 듣기 암호" aria-label="다시 듣기 암호"><button class="btn" type="submit">열기</button></div><p class="note" id="pod-note"></p></form>
+ <div id="podbox" hidden>
  <div class="eps" id="eps"></div>
  <div class="frame"><div class="label" id="ep-label">이종대왕 라방</div>
   <div class="screen" id="screen"></div>
@@ -219,6 +228,7 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
  <h3 class="ep-title" id="ep-title"></h3>
  <p class="ep-date" id="ep-date"></p>
  <div id="ep-body"></div>
+ </div>
 </section>
 
 <section id="ladder-sec">
@@ -447,6 +457,12 @@ async function showEp(i){curEp=i;const e=EPISODES[i],id=ytId(e.yt),[y,m,d]=e.dat
   +(e.fun.length?`<div class="pod-h">웃음 실록</div><ul class="quotes">${li(e.fun)}</ul>`:'')
   +(!id?'<p class="pod-empty">차례와 오늘의 어록, 웃음 실록도 라방 뒤에 함께 올라옵니다.</p>':'');
  if(id){await ytApi();ytPlayer=new YT.Player('yt',{videoId:id,playerVars:{rel:0,modestbranding:1,playsinline:1}})}}
+/* 다시 듣기 잠금: 암호 확인값 = sha256("pod|"+암호) 앞 24자 */
+const POD_HASH='97634c96ced874cc0d942824';let podOpen=false;
+function openPod(){if(podOpen)return;podOpen=true;$('podlock').hidden=true;$('podbox').hidden=false;showEp(0)}
+$('podlock').addEventListener('submit',async e=>{e.preventDefault();const v=normCode($('pod-code').value);if(!v)return;
+ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pod|'+v)),h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24);
+ if(h===POD_HASH){LS.set('pod-in',1);openPod()}else $('pod-note').textContent='암호가 맞지 않습니다.'});
 /* 채팅 다시보기: 재생 시간에 맞춰 그 시각까지의 채팅을 보여 줌 */
 let chatShown=-1;const PAL=['#e0b25a','#9fc3a0','#d98c7a','#a7b6e0','#d6c38f','#c9a2d1','#8fcac8','#e3a56b'];
 const fmt=t=>{t=Math.max(0,t|0);const h=t/3600|0,mm=(t%3600)/60|0,ss=t%60;return (h?h+':'+String(mm).padStart(2,'0'):mm)+':'+String(ss).padStart(2,'0')};
@@ -511,7 +527,7 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 /* ---------- 시작 ---------- */
 let booted=false;
 function boot(){if(booted)return;booted=true;
- showEp(0);
+ if(LS.get('pod-in',0))openPod();
  const nk=LS.get('biwon-nick','');if(nk){$('nick').value=nk;$('hello').innerHTML=`<b>어서 오시오, ${esc(nk)} 선생.</b> 다시 귀빈각을 찾아 주셨구려. 라방에서 받은 이번 주 암호를 넣으면 한 단계 더 오릅니다.`}
  rebuild();load();setInterval(()=>{if(!document.hidden)load()},60000)}
 if(document.body.classList.contains('in'))boot();
