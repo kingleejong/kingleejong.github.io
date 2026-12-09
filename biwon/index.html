@@ -182,7 +182,7 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
 <section>
  <div class="greet">
   <div class="king" id="king"><img src="king.png" alt="이종대왕" onerror="this.parentNode.innerHTML='&lt;div class=ph&gt;大王&lt;small&gt;이종대왕&lt;/small&gt;&lt;/div&gt;'"></div>
-  <div class="bubble" id="hello"><b>어서 오시오.</b> 여기는 라방에 함께한 선생님들만 드는 귀빈각이오. 라방에 올 때마다 품계가 한 단계씩 오르니, 정1품까지 함께 가 봅시다.</div>
+  <div class="bubble" id="hello"><b>어서 오시오.</b> 여기는 라방에 함께한 <b>단단 관원(官員)</b>들만 드는 귀빈각이오. 라방에 올 때마다 품계가 한 단계씩 오르니, 정1품까지 함께 가 봅시다.</div>
  </div>
  <nav class="rnav"><a href="#rise">품계 받기</a><a href="#pod">라방 다시 듣기</a><a href="#ladder-sec">품계 사다리</a><a href="#roll-sec">개국공신록</a></nav>
 </section>
@@ -222,9 +222,9 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
 <section id="ladder-sec">
  <div class="kicker">品 階</div>
  <h2>품계 사다리</h2>
- <p class="lede">어전 앞마당의 품계석입니다. 라방 한 번에 한 칸씩, 종9품에서 정1품까지 올라갑니다.</p>
+ <p class="lede">라방 한 번에 한 칸씩, 종9품에서 정1품 어전까지 사다리를 오릅니다.</p>
  <div class="court" id="ladder" role="img" aria-label="품계 사다리"></div>
- <div class="court-legend"><span><i style="background:#2b2620"></i>지나온 품계</span><span><i style="background:#b5301c"></i>지금 내 자리</span><span><i style="background:#f6efe0;border:1px solid #a89a80"></i>앞으로</span><span style="color:#a8812f">賜 하사품</span></div>
+ <div class="court-legend"><span><i style="background:#5a3a22;height:5px"></i>오른 칸</span><span><i style="background:#b5301c;height:5px"></i>지금 내 자리</span><span><i style="background:#d8c6a4;height:5px"></i>앞으로</span><span style="color:#a8812f">賜 하사품</span></div>
  <div class="feast">
   <div class="big">御膳</div>
   <div>
@@ -239,7 +239,7 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
 <section id="roll-sec">
  <div class="kicker">開 國 功 臣 錄</div>
  <h2>개국공신록</h2>
- <p class="lede">귀빈각에 이름을 올린 선생님들과 지금 품계입니다. 높은 품계, 먼저 오른 순서로 적습니다.</p>
+ <p class="lede">귀빈각에 이름을 올린 단단 관원들과 지금 품계입니다. 높은 품계, 먼저 오른 순서로 적습니다.</p>
  <ul class="roll" id="roll"><li class="empty">불러오는 중…</li></ul>
 </section>
 
@@ -340,35 +340,36 @@ function render(){
 }
 
 
-/* ---------- 품계석 그림 (위가 정1품, 아래가 종9품) ---------- */
-function court(n,name){const W=320,T=118,G=31,H=T+R.length*G+68,off=i=>(i>=5?14:0)+(i>=12?14:0),HZ='一二三四五六七八九';
- const hj=r=>(r[0][0]==='정'?'正':'從')+HZ[+r[0][1]-1]+'品';
+/* ---------- 품계 사다리 그림 (위가 정1품, 아래가 종9품, 내 자리에 사람이 서 있음) ---------- */
+function court(n,name){const W=320,T=124,G=31,off=i=>(i>=5?14:0)+(i>=12?14:0),H=T+R.length*G+28+70,HZ='一二三四五六七八九';
+ const hj=r=>(r[0][0]==='정'?'正':'從')+HZ[+r[0][1]-1]+'品',ry=i=>T+i*G+12+off(i),L=134,Rr=186;
+ const person=(x,y,c)=>`<g><line x1="${x-5}" y1="${y-13}" x2="${L+3}" y2="${y-30}" stroke="#1c1a17" stroke-width="2.4" stroke-linecap="round"/><line x1="${x+5}" y1="${y-13}" x2="${Rr-3}" y2="${y-30}" stroke="#1c1a17" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M${x-9} ${y} L${x+9} ${y} L${x+6} ${y-16} L${x-6} ${y-16} Z" fill="${c}" stroke="#5a1a0e" stroke-width="1"/><line x1="${x}" y1="${y-16}" x2="${x}" y2="${y}" stroke="#5a1a0e" stroke-width=".8"/>
+  <circle cx="${x}" cy="${y-20.5}" r="5" fill="#f3dcc0" stroke="#7a5a3a" stroke-width=".8"/>
+  <rect x="${x-4}" y="${y-31}" width="8" height="7" rx="1.5" fill="#1c1a17"/><ellipse cx="${x}" cy="${y-24.5}" rx="10.5" ry="2" fill="#1c1a17"/></g>`;
  let o=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Song Myung, serif">
- <defs><pattern id="pk" width="40" height="22" patternUnits="userSpaceOnUse"><rect width="40" height="22" fill="#ddd2bc"/><path d="M0 21.5H40M20 0V11M0 11H40M8 11V22M32 11V22" stroke="#c9bca2" stroke-width="1" fill="none"/></pattern>
- <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f2e4" stop-opacity=".0"/><stop offset="1" stop-color="#f8f2e4" stop-opacity=".55"/></linearGradient></defs>
- <rect x="0" y="0" width="${W}" height="${H}" rx="8" fill="url(#pk)"/><rect x="0" y="0" width="${W}" height="${H}" rx="8" fill="url(#fade)"/>
- <rect x="136" y="96" width="48" height="${H-96}" fill="#e9e0cc" stroke="#bfb193"/>
- <!-- 어전 -->
- <rect x="52" y="74" width="216" height="22" fill="#cfc2a6" stroke="#a89a80"/>
- <rect x="74" y="44" width="172" height="30" fill="#efe6d2"/>
+ <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe3c6"/><stop offset="1" stop-color="#f8f2e4"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5232"/><stop offset=".5" stop-color="#a5754a"/><stop offset="1" stop-color="#6d4528"/></linearGradient></defs>
+ <rect width="${W}" height="${H}" rx="8" fill="url(#sky)"/>
+ <rect x="52" y="74" width="216" height="22" fill="#cfc2a6" stroke="#a89a80"/><rect x="74" y="44" width="172" height="30" fill="#efe6d2"/>
  ${[80,112,144,176,208,236].map(x=>`<rect x="${x}" y="44" width="7" height="30" fill="#9b2b1a"/>`).join('')}
- <path d="M40 46 Q160 30 280 46 L262 30 Q160 4 58 30 Z" fill="#2b2620"/><path d="M58 30 Q160 4 262 30" stroke="#5a4c3c" stroke-width="2" fill="none"/>
+ <path d="M40 46 Q160 30 280 46 L262 30 Q160 4 58 30 Z" fill="#2b2620"/>
  <rect x="138" y="50" width="44" height="20" fill="#2b3d61"/><text x="160" y="65" font-size="13" fill="#f0c76a" text-anchor="middle">御殿</text>
- <text x="160" y="112" font-size="10.5" fill="#6b5a43" text-anchor="middle">${n>=R.length?'어전 수라상에 오르셨소':'정1품 · 선착 다섯 분 어전 수라상'}</text>`;
- const tier=(i,label)=>{const ly=T+i*G+off(i)-11;return `<line x1="14" x2="${W-14}" y1="${ly}" y2="${ly}" stroke="#2b3d61" stroke-dasharray="3 4" stroke-width="1"/><rect x="132" y="${ly-8}" width="56" height="16" rx="8" fill="#2b3d61"/><text x="160" y="${ly+3.5}" font-size="10" fill="#f6efe0" text-anchor="middle">${label}</text>`};
- for(let i=0;i<R.length;i++){const s=R.length-i,r=R[s-1],y=T+i*G+12+off(i),done=n>=s,cur=n===s;
+ <text x="160" y="112" font-size="10.5" fill="#6b5a43" text-anchor="middle">${n>=R.length?'어전 수라상에 오르셨소':'꼭대기: 선착 다섯 분 어전 수라상'}</text>
+ <rect x="0" y="${H-34}" width="${W}" height="34" fill="#c9b892"/><path d="M0 ${H-34} H${W}" stroke="#a89a80"/>
+ <rect x="${L-4}" y="${T-6}" width="8" height="${H-34-T+8}" rx="3" fill="url(#wood)"/><rect x="${Rr-4}" y="${T-6}" width="8" height="${H-34-T+8}" rx="3" fill="url(#wood)"/>`;
+ const tier=(i,label)=>{const ly=ry(i)-25;return `<line x1="14" x2="${W-14}" y1="${ly}" y2="${ly}" stroke="#2b3d61" stroke-dasharray="3 4"/><rect x="18" y="${ly-8}" width="52" height="16" rx="8" fill="#2b3d61"/><text x="44" y="${ly+3.5}" font-size="10" fill="#f6efe0" text-anchor="middle">${label}</text>`};
+ for(let i=0;i<R.length;i++){const s=R.length-i,r=R[s-1],y=ry(i),done=n>=s,cur=n===s;
   if(i===5)o+=tier(i,'당상관');if(i===12)o+=tier(i,'참상관');
-  const fill=cur?'#b5301c':done?'#2b2620':'#f6efe0',st=cur?'#7d1f10':done?'#1c1a17':'#a89a80',tx=done||cur?'#f6efe0':'#8c7f66';
-  // 품계석(돌) 두 개: 동반·서반
-  [112,208].forEach(x=>{o+=`<path d="M${x-10} ${y+12} V${y-6} Q${x} ${y-13} ${x+10} ${y-6} V${y+12} Z" fill="${fill}" stroke="${st}" stroke-width="1.2"/><rect x="${x-13}" y="${y+11}" width="26" height="4" fill="#bfb193"/>`});
-  o+=`<text x="112" y="${y+6}" font-size="8.5" fill="${tx}" text-anchor="middle">${hj(r).slice(0,2)}</text><text x="208" y="${y+6}" font-size="8.5" fill="${tx}" text-anchor="middle">${hj(r).slice(0,2)}</text>`;
-  o+=`<text x="94" y="${y+5}" font-size="12.5" fill="${cur?'#b5301c':done?'#1c1a17':'#7a6d55'}" text-anchor="end">${r[0]}</text>`;
-  o+=`<text x="226" y="${y+5}" font-size="12.5" fill="${cur?'#b5301c':done?'#1c1a17':'#7a6d55'}">${r[1]}</text>`;
-  if(s in GIFTS&&s<R.length)o+=`<circle cx="${W-22}" cy="${y+1}" r="9" fill="${done?'#a8812f':'#fbf4e4'}" stroke="#a8812f"/><text x="${W-22}" y="${y+5}" font-size="10" fill="${done?'#fff4e6':'#a8812f'}" text-anchor="middle">賜</text>`;
-  if(cur){const nm=name.length>7?name.slice(0,7)+'…':name;
-   o+=`<g><rect x="134" y="${y-11}" width="52" height="22" rx="11" fill="#b5301c" stroke="#fff4e6" stroke-width="1.5"/><text x="160" y="${y+4}" font-size="11" fill="#fff4e6" text-anchor="middle">${esc(nm)||'나'}</text></g>`}}
- if(!n)o+=`<g><rect x="122" y="${H-30}" width="76" height="22" rx="11" fill="#b5301c"/><text x="160" y="${H-15}" font-size="11" fill="#fff4e6" text-anchor="middle">여기서 출발</text></g>`;
- else o+=`<text x="160" y="${H-14}" font-size="10.5" fill="#6b5a43" text-anchor="middle">${n>=R.length?'최고 품계':`정1품까지 ${R.length-n}칸`}</text>`;
+  o+=`<rect x="${L}" y="${y-3}" width="${Rr-L}" height="6" rx="2.5" fill="${cur?'#b5301c':done?'#5a3a22':'#d8c6a4'}" stroke="${done||cur?'#3a2414':'#b5a27e'}" stroke-width=".8"/>`;
+  const col=cur?'#b5301c':done?'#1c1a17':'#8c7f66';
+  o+=`<text x="${L-12}" y="${y+4}" font-size="12.5" fill="${col}" text-anchor="end">${r[0]}</text><text x="${L-56}" y="${y+4}" font-size="8.5" fill="${col}" text-anchor="end" opacity=".8">${hj(r)}</text>`;
+  o+=`<text x="${Rr+12}" y="${y+4}" font-size="12.5" fill="${col}">${r[1]}</text>`;
+  if(s in GIFTS&&s<R.length)o+=`<circle cx="${W-22}" cy="${y}" r="9" fill="${done?'#a8812f':'#fbf4e4'}" stroke="#a8812f"/><text x="${W-22}" y="${y+4}" font-size="10" fill="${done?'#fff4e6':'#a8812f'}" text-anchor="middle">賜</text>`}
+ if(n){const i=R.length-n,y=ry(i),nm=name.length>6?name.slice(0,6)+'…':name;o+=person(160,y-3,'#b5301c');
+  o+=`<g><rect x="${Rr+52}" y="${y-10}" width="${Math.max(44,nm.length*12+14)}" height="20" rx="10" fill="#b5301c"/><text x="${Rr+52+Math.max(44,nm.length*12+14)/2}" y="${y+4}" font-size="11" fill="#fff4e6" text-anchor="middle">${esc(nm)}</text></g>`;
+  o+=`<text x="160" y="${H-12}" font-size="11" fill="#4a3d2c" text-anchor="middle">${n>=R.length?'최고 품계에 오르셨소':`정1품까지 ${R.length-n}칸 남음`}</text>`}
+ else{o+=person(160,H-36,'#2b3d61')+`<text x="160" y="${H-12}" font-size="11" fill="#4a3d2c" text-anchor="middle">여기서 오르기 시작</text>`}
  return o+'</svg>'}
 
 /* ---------- 품계 받기 ---------- */
@@ -440,7 +441,7 @@ function vlen(s,size,gap=1.08){return [...s].length*size*gap}
 async function drawGyoji(name,n){
  const W=900,H=1240,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
  const SM='"Song Myung","Nanum Myeongjo",serif',GB='"Gowun Batang",serif';
- try{await Promise.all([document.fonts.load(`80px "Song Myung"`,'敎旨'+name+'선생을제수하노라'),document.fonts.load(`40px "Gowun Batang"`,'귀빈각')])}catch(_){}
+ try{await Promise.all([document.fonts.load(`80px "Song Myung"`,'敎旨'+name+'선생을임명하노라'),document.fonts.load(`40px "Gowun Batang"`,'귀빈각')])}catch(_){}
  // 한지
  c.fillStyle='#f3e7cc';c.fillRect(0,0,W,H);
  let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
@@ -454,9 +455,9 @@ async function drawGyoji(name,n){
  const nm=name+' 선생을';let ns=78;while(vlen(nm,ns)>H-330&&ns>34)ns-=4;
  vtext(c,nm,W-310,top+30,ns,SM,ink);
  const rk=`${R[n-1][2]} ${R[n-1][1]}에`;vtext(c,rk,W-440,top+30,78,SM,ink);
- vtext(c,"제수하노라",W-570,top+30,78,SM,ink);
+ vtext(c,"임명하노라",W-570,top+30,78,SM,ink);
  const KN=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열','열한','열두','열세','열네','열다섯','열여섯','열일곱','열여덟'];
- vtext(c,`라방 ${KN[n]||n}번 출사의 공을 기리어`,232,top+30,34,GB,'#4a3d2c',1.15);
+ // (부제 없음: '○○ 선생을 ○품 ○○에 임명하노라'만)
  const d=kst(),date=`${ganji(d.getUTCFullYear())}年 ${hNum(d.getUTCMonth()+1)}月 ${hNum(d.getUTCDate())}日`;
  vtext(c,date,140,top+30,44,SM,ink,1.12);
  // 낙관 大王之寶 (날짜 아래)
