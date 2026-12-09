@@ -65,18 +65,17 @@ body.in #door{display:none}body:not(.in) #room{display:none}
 .me .r{font-family:"Song Myung",serif;font-size:26px;color:var(--seal)}
 .me .btn{font-size:16px;padding:8px 16px;margin-top:8px}
 /* 품계 사다리 */
-.court{margin:0 auto;max-width:360px}
+.court{margin:0 auto;max-width:520px}
 .court svg{display:block;width:100%;height:auto}
 .court-legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--soft);margin:8px 0 0}
 .court-legend i{display:inline-block;width:10px;height:12px;border-radius:3px 3px 1px 1px;margin-right:4px;vertical-align:-1px}
 @media(min-width:1080px){
  .top .wrap{max-width:1240px}
- main.wrap{max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:44px}
+ main.wrap{max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr) 440px;column-gap:44px}
  main.wrap>section{grid-column:1}
  main.wrap>#ladder-sec{grid-column:2;grid-row:1/span 20;align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:18px 18px 14px;margin-top:24px;scrollbar-width:thin}
  #ladder-sec h2{font-size:26px;margin-bottom:4px}
  #ladder-sec .lede{font-size:14px;margin-bottom:8px}
- #ladder-sec .court svg{max-height:calc(100vh - 300px);width:auto;margin:0 auto}
  #ladder-sec .feast{grid-template-columns:1fr;gap:4px;padding:12px 14px;margin-top:12px}
  #ladder-sec .feast .big{display:none}
  #ladder-sec .feast h3{font-size:18px}#ladder-sec .feast p{font-size:14px}
@@ -347,13 +346,14 @@ function render(){
  $('seats-t').textContent=left?`남은 자리 ${left}석`:'다섯 자리가 모두 찼습니다.';
  const p=roster.get(me),n=p?rankOf(p):0;
  $('ladder').innerHTML=court(n,p?p.name:'');
+ {const sec=$('ladder-sec'),mk=document.getElementById('me-mark');if(mk&&matchMedia('(min-width:1080px)').matches&&!sec.dataset.sc){sec.dataset.sc=1;requestAnimationFrame(()=>{const r=mk.getBoundingClientRect(),sr=sec.getBoundingClientRect();sec.scrollTop+=r.top-sr.top-sr.height/2})}}
  if(me&&p){$('me').classList.add('on');$('me-name').textContent=p.name;$('me-rank').textContent=rName(n);
   $('me-next').textContent=n>=R.length?'최고 품계에 올랐습니다.':`다음: ${R[n][0]} ${R[n][1]} · 정1품까지 ${R.length-n}계 남음`}
 }
 
 
 /* ---------- 품계 사다리 그림 (위가 정1품, 아래가 종9품, 내 자리에 사람이 서 있음) ---------- */
-function court(n,name){const W=320,T=124,G=21,off=i=>(i>=R.length-21?16:0)+(i>=R.length-6?16:0),H=T+R.length*G+28+70,HZ='一二三四五六七八九';
+function court(n,name){const W=340,T=124,G=30,off=i=>(i>=R.length-21?16:0)+(i>=R.length-6?16:0),H=T+R.length*G+28+70,HZ='一二三四五六七八九';
  const hj=r=>(r[0][0]==='정'?'正':'從')+HZ[+r[0][1]-1]+'品',ry=i=>T+i*G+12+off(i),L=134,Rr=186;
  const person=(x,y,c)=>`<g><line x1="${x-5}" y1="${y-13}" x2="${L+3}" y2="${y-30}" stroke="#1c1a17" stroke-width="2.4" stroke-linecap="round"/><line x1="${x+5}" y1="${y-13}" x2="${Rr-3}" y2="${y-30}" stroke="#1c1a17" stroke-width="2.4" stroke-linecap="round"/>
   <path d="M${x-9} ${y} L${x+9} ${y} L${x+6} ${y-16} L${x-6} ${y-16} Z" fill="${c}" stroke="#5a1a0e" stroke-width="1"/><line x1="${x}" y1="${y-16}" x2="${x}" y2="${y}" stroke="#5a1a0e" stroke-width=".8"/>
@@ -367,21 +367,21 @@ function court(n,name){const W=320,T=124,G=21,off=i=>(i>=R.length-21?16:0)+(i>=R
  ${[80,112,144,176,208,236].map(x=>`<rect x="${x}" y="44" width="7" height="30" fill="#9b2b1a"/>`).join('')}
  <path d="M40 46 Q160 30 280 46 L262 30 Q160 4 58 30 Z" fill="#2b2620"/>
  <rect x="138" y="50" width="44" height="20" fill="#2b3d61"/><text x="160" y="65" font-size="13" fill="#f0c76a" text-anchor="middle">御殿</text>
- <text x="160" y="112" font-size="10.5" fill="#6b5a43" text-anchor="middle">${n>=R.length?'어전 수라상에 오르셨소':'꼭대기: 선착 다섯 분 어전 수라상'}</text>
+ <text x="160" y="112" font-size="12.5" fill="#6b5a43" text-anchor="middle">${n>=R.length?'어전 수라상에 오르셨소':'꼭대기: 선착 다섯 분 어전 수라상'}</text>
  <rect x="0" y="${H-34}" width="${W}" height="34" fill="#c9b892"/><path d="M0 ${H-34} H${W}" stroke="#a89a80"/>
  <rect x="${L-4}" y="${T-6}" width="8" height="${H-34-T+8}" rx="3" fill="url(#wood)"/><rect x="${Rr-4}" y="${T-6}" width="8" height="${H-34-T+8}" rx="3" fill="url(#wood)"/>`;
- const tier=(i,label)=>{const ly=ry(i)-18;return `<line x1="14" x2="${W-14}" y1="${ly}" y2="${ly}" stroke="#2b3d61" stroke-dasharray="3 4"/><rect x="18" y="${ly-8}" width="52" height="16" rx="8" fill="#2b3d61"/><text x="44" y="${ly+3.5}" font-size="10" fill="#f6efe0" text-anchor="middle">${label}</text>`};
+ const tier=(i,label)=>{const ly=ry(i)-23;return `<line x1="14" x2="${W-14}" y1="${ly}" y2="${ly}" stroke="#2b3d61" stroke-dasharray="3 4"/><rect x="12" y="${ly-10}" width="64" height="20" rx="10" fill="#2b3d61"/><text x="44" y="${ly+4}" font-size="12" fill="#f6efe0" text-anchor="middle">${label}</text>`};
  for(let i=0;i<R.length;i++){const s=R.length-i,r=R[s-1],y=ry(i),done=n>=s,cur=n===s;
   if(i===R.length-21)o+=tier(i,'당상관');if(i===R.length-6)o+=tier(i,'참상관');
   o+=`<rect x="${L}" y="${y-2.5}" width="${Rr-L}" height="5" rx="2.5" fill="${cur?'#b5301c':done?'#5a3a22':'#d8c6a4'}" stroke="${done||cur?'#3a2414':'#b5a27e'}" stroke-width=".8"/>`;
   const col=cur?'#b5301c':done?'#1c1a17':'#8c7f66';
-  const first=s===R.length||R[s][0]!==r[0];if(first&&!cur)o+=`<text x="${L-12}" y="${y+4}" font-size="12" fill="${col}" text-anchor="end">${r[0]}</text>`;else if(cur)o+=`<text x="${L-12}" y="${y+4}" font-size="12" fill="${col}" text-anchor="end">${r[0]}</text>`;if(first&&!cur)o+=`<text x="${L-52}" y="${y+4}" font-size="8.5" fill="${col}" text-anchor="end" opacity=".8">${hj(r)}</text>`;
-  o+=`<text x="${Rr+10}" y="${y+4}" font-size="11" fill="${col}">${r[1]}</text>`;
-  if(s in GIFTS&&s<R.length)o+=`<circle cx="${W-14}" cy="${y}" r="8" fill="${done?'#a8812f':'#fbf4e4'}" stroke="#a8812f"/><text x="${W-14}" y="${y+3.5}" font-size="9" fill="${done?'#fff4e6':'#a8812f'}" text-anchor="middle">賜</text>`}
- if(n){const i=R.length-n,y=ry(i),nm=name.length>5?name.slice(0,4)+'…':name;o+=person(160,y-3,'#b5301c');
-  const tw=Math.max(44,nm.length*12+14);o+=`<g><rect x="${8}" y="${y-10}" width="${tw}" height="20" rx="10" fill="#b5301c" stroke="#fff4e6"/><text x="${8+tw/2}" y="${y+4}" font-size="11" fill="#fff4e6" text-anchor="middle">${esc(nm)}</text></g>`;
-  o+=`<text x="160" y="${H-12}" font-size="11" fill="#4a3d2c" text-anchor="middle">${n>=R.length?'최고 품계에 오르셨소':`정1품까지 ${R.length-n}계 남음`}</text>`}
- else{o+=person(160,H-36,'#2b3d61')+`<text x="160" y="${H-12}" font-size="11" fill="#4a3d2c" text-anchor="middle">여기서 오르기 시작</text>`}
+  const first=s===R.length||R[s][0]!==r[0];if(first&&!cur)o+=`<text x="${L-12}" y="${y+5}" font-size="15" fill="${col}" text-anchor="end">${r[0]}</text>`;else if(cur)o+=`<text x="${L-12}" y="${y+5}" font-size="15" fill="${col}" text-anchor="end">${r[0]}</text>`;if(first&&!cur)o+=`<text x="${L-60}" y="${y+4}" font-size="10.5" fill="${col}" text-anchor="end" opacity=".8">${hj(r)}</text>`;
+  o+=`<text x="${Rr+10}" y="${y+5}" font-size="14" fill="${col}">${r[1]}</text>`;
+  if(s in GIFTS&&s<R.length)o+=`<circle cx="${W-14}" cy="${y}" r="10" fill="${done?'#a8812f':'#fbf4e4'}" stroke="#a8812f"/><text x="${W-14}" y="${y+4}" font-size="11" fill="${done?'#fff4e6':'#a8812f'}" text-anchor="middle">賜</text>`}
+ if(n){const i=R.length-n,y=ry(i);o+=`<rect id="me-mark" x="0" y="${y-40}" width="1" height="1" fill="none"/>`;const _y=y,nm=name.length>5?name.slice(0,4)+'…':name;o+=person(160,y-3,'#b5301c');
+  const tw=Math.max(48,nm.length*14+16);o+=`<g><rect x="${4}" y="${y-12}" width="${tw}" height="24" rx="12" fill="#b5301c" stroke="#fff4e6"/><text x="${4+tw/2}" y="${y+5}" font-size="13" fill="#fff4e6" text-anchor="middle">${esc(nm)}</text></g>`;
+  o+=`<text x="160" y="${H-12}" font-size="13" fill="#4a3d2c" text-anchor="middle">${n>=R.length?'최고 품계에 오르셨소':`정1품까지 ${R.length-n}계 남음`}</text>`}
+ else{o+=person(160,H-36,'#2b3d61')+`<text x="160" y="${H-12}" font-size="13" fill="#4a3d2c" text-anchor="middle">여기서 오르기 시작</text>`}
  return o+'</svg>'}
 
 /* ---------- 품계 받기 ---------- */
