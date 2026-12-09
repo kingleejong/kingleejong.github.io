@@ -59,6 +59,7 @@ body.in #door{display:none}body:not(.in) #room{display:none}
 .form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
 .form label{font-size:14px;color:var(--soft)}
 @media(max-width:640px){.form{grid-template-columns:1fr}.form .btn{width:100%}}
+.att{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px}.att .btn{font-size:16px;padding:8px 16px}.att span{font-size:14px;color:var(--soft)}
 .me{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--seal);padding:14px 18px;border-radius:6px;display:none}
 .me.on{display:block}
 .me .r{font-family:"Song Myung",serif;font-size:26px;color:var(--seal)}
@@ -190,13 +191,14 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
 <section id="rise">
  <div class="kicker">出 仕</div>
  <h2>오늘의 품계 받기</h2>
- <p class="lede">라방에서 받은 <b>이번 주 암호</b>와 내 호(닉네임)를 넣으면 한 단계 오르고 교지를 받습니다. 같은 암호는 한 번만 셉니다.</p>
+ <p class="lede">라방에서 받은 <b>이번 주 암호</b>와 내 호(닉네임)를 넣으면 <b>3계급 특진</b>하고 교지를 받습니다. 라방이 없는 날은 <b>출석 도장</b>을 찍어 주세요. 10일마다 한 계급 오릅니다.</p>
  <form class="form" id="rise-form" autocomplete="off">
   <div><label for="nick">호 (닉네임, 늘 같은 이름으로)</label><input id="nick" maxlength="16" placeholder="예: 단단쌤"></div>
   <div><label for="code">이번 주 암호</label><input id="code" placeholder="라방에서 받은 암호" autocapitalize="off"></div>
   <button class="btn" type="submit">품계 받기</button>
  </form>
  <p class="note" id="rise-note"></p>
+ <div class="att"><button class="btn ghost" type="button" id="att-btn">오늘 출석 도장</button><span id="att-t"></span></div>
  <div class="me" id="me">
   <div><span id="me-name"></span> 선생의 지금 품계</div>
   <div class="r" id="me-rank"></div>
@@ -222,7 +224,7 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
 <section id="ladder-sec">
  <div class="kicker">品 階</div>
  <h2>품계 사다리</h2>
- <p class="lede">라방 한 번에 한 칸씩, 종9품에서 정1품 어전까지 사다리를 오릅니다.</p>
+ <p class="lede">조선의 30계 품계입니다. 라방 암호 한 번에 세 칸, 출석 10일에 한 칸씩 정1품 어전까지 오릅니다.</p>
  <div class="court" id="ladder" role="img" aria-label="품계 사다리"></div>
  <div class="court-legend"><span><i style="background:#5a3a22;height:5px"></i>오른 칸</span><span><i style="background:#b5301c;height:5px"></i>지금 내 자리</span><span><i style="background:#d8c6a4;height:5px"></i>앞으로</span><span style="color:#a8812f">賜 하사품</span></div>
  <div class="feast">
@@ -248,7 +250,9 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
  <h2>귀빈각의 법도</h2>
  <ul class="rules">
   <li>암호는 라방이 있는 그 주(월~일)에만 통합니다. 지난 암호로는 문만 열립니다.</li>
-  <li>한 회 암호로는 한 번만 오릅니다. 호(닉네임)는 늘 같은 이름으로 적어 주세요.</li>
+  <li>라방 암호 한 번에 3계급, 출석 10일에 1계급 오릅니다. 한 회 암호와 하루 출석은 한 번만 셉니다.</li>
+  <li>홈피 '다녀갑니다'에 같은 호로 한 줄 남긴 날도 출석으로 셉니다.</li>
+  <li>호(닉네임)는 늘 같은 이름으로 적어 주세요.</li>
   <li>방금 받은 품계가 공신록에 뜨기까지 몇 분 걸릴 수 있습니다.</li>
   <li>교지는 그림으로 저장해 두세요. 휴대폰은 그림을 길게 눌러 저장합니다.</li>
  </ul>
@@ -268,9 +272,10 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
 /* 라방 회차: [라방 날짜(목, 한국), 암호 확인값]. 암호 원문은 사이트에 없음(사용자 암호표에만). 확인값 = sha256("biwon|"+암호) 앞 24자 */
 const WEEKS=[["2026-12-10","60f0f9a85d91fa457f5601db"],["2026-12-17","0d986c95339ad2b78e1fbd7a"],["2026-12-24","df6582a78d8a59e3e88fda94"],["2026-12-31","2f1a8ed025e9d838fbcc985b"],["2027-01-07","e9906b269c2424ac2b111de7"],["2027-01-14","b914d71740b0e744fdae885f"],["2027-01-21","a5c663f11a0b0b759c5f6df1"],["2027-01-28","a1a6eb0108bc081e47a9b238"],["2027-02-04","0f3656355569e0f47162101d"],["2027-02-11","9ba658694ab3c268eae52620"],["2027-02-18","59d5d78b4199887086ae3418"],["2027-02-25","a3657dd1d787ca91144d9161"],["2027-03-04","b9a0755058cef5a8fd1ab833"],["2027-03-11","01cadc061fa954d435b192bd"],["2027-03-18","15f0818d1aaab82d820baf33"],["2027-03-25","12cbb0391d429adfc6d3868a"],["2027-04-01","d758ab4c26c46b8dff4fcf1d"],["2027-04-08","f70569ef8199d923da149730"],["2027-04-15","a01be284374ce060459209d2"],["2027-04-22","d6fafa643324f84ef5af4169"],["2027-04-29","68d9f691c3cb57510b277900"],["2027-05-06","58b05b6dff20c5b95cb42c13"],["2027-05-13","55ca0ef3a6d9de1f04229aba"],["2027-05-20","1d1dafc8c9c6ecdf49142f7f"],["2027-05-27","17c57b99647bb5ca4a9f4d80"],["2027-06-03","6e0be1ff71327a6cabdd2b62"],["2027-06-10","4b7842adfda6ed6bd221d457"],["2027-06-17","e606829a6045205ad8ee7ef2"],["2027-06-24","65b8a7c8f9c6d0229d28b21c"],["2027-07-01","36091f1afcb2b87d59866816"],["2027-07-08","bfaa9cc882a9ebe1877abbb9"],["2027-07-15","f1c8bcc4ec76d0e9ca0313be"],["2027-07-22","102a648db5cbd3db7c739cec"],["2027-07-29","e7a293ede397948cd3df92f5"],["2027-08-05","4d981a61767ddc026ad2fae7"],["2027-08-12","564ce54aa23fb4c8c74bf1c3"],["2027-08-19","a72101d095b458f1a99cf6eb"],["2027-08-26","2fe5be32206f33808fa25081"],["2027-09-02","25e94710a3bc34cab7628a9f"],["2027-09-09","eddec19f32a929701dd33024"]];
 /* 품계: [품, 관직, 교지에 쓸 읽기] */
-const R=[['종9품','참봉','종구품'],['정9품','정자','정구품'],['종8품','봉사','종팔품'],['정8품','저작','정팔품'],['종7품','직장','종칠품'],['정7품','박사','정칠품'],['종6품','주부','종육품'],['정6품','좌랑','정육품'],['종5품','판관','종오품'],['정5품','정랑','정오품'],['종4품','첨정','종사품'],['정4품','장령','정사품'],['종3품','집의','종삼품'],['정3품','승지','정삼품'],['종2품','참판','종이품'],['정2품','판서','정이품'],['종1품','찬성','종일품'],['정1품','영의정','정일품']];
+const R=[['종9품','장사랑','종구품'],['정9품','종사랑','정구품'],['종8품','승사랑','종팔품'],['정8품','통사랑','정팔품'],['종7품','계공랑','종칠품'],['정7품','무공랑','정칠품'],['종6품','선무랑','종육품'],['종6품','선교랑','종육품'],['정6품','승훈랑','정육품'],['정6품','승의랑','정육품'],['종5품','봉훈랑','종오품'],['종5품','봉직랑','종오품'],['정5품','통선랑','정오품'],['정5품','통덕랑','정오품'],['종4품','조봉대부','종사품'],['종4품','조산대부','종사품'],['정4품','봉렬대부','정사품'],['정4품','봉정대부','정사품'],['종3품','중훈대부','종삼품'],['종3품','중직대부','종삼품'],['정3품','통훈대부','정삼품'],['정3품','통정대부','정삼품'],['종2품','가선대부','종이품'],['종2품','가정대부','종이품'],['정2품','자헌대부','정이품'],['정2품','정헌대부','정이품'],['종1품','숭정대부','종일품'],['종1품','숭록대부','종일품'],['정1품','보국숭록대부','정일품'],['정1품','대광보국숭록대부','정일품']];
+const LIVE_STEP=3,ATT_DAYS=10; // 라방 암호 1번 = 3계급 특진, 출석 10일 = 1계급
 /* 하사품: 품계 번호(1~18) → 상품 이름. 비워 두면 '하사품 준비 중'으로 보임 */
-const GIFTS={6:'',10:'',14:'',16:''};
+const GIFTS={6:'',13:'',22:'',25:''};
 const FEAST_SEATS=5;
 /* 기록: '다녀갑니다' 구글폼·시트를 같이 씀. "한 줄"에 "[비원] N회 · 품계" , "이름"에 호 */
 const SHEET='https://docs.google.com/spreadsheets/d/1RLmuF3rKL16aN-twWl0K_79Hdk2RAxY88DI24-mMD6w/gviz/tq?tqx=out:csv&gid=1067524102';
@@ -310,12 +315,20 @@ function csv(t){const rows=[];let r=[],v='',q=false;for(let i=0;i<t.length;i++){
  else if(c==='"')q=true;else if(c===','){r.push(v);v=''}
  else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(v);rows.push(r);r=[];v=''}else v+=c}
  if(v||r.length){r.push(v);rows.push(r)}return rows}
-function addRec(map,name,w,pos){if(!(w>=0&&w<WEEKS.length&&started(w)))return;const k=keyNick(name);if(!k)return;
- let p=map.get(k);if(!p){p={name:normNick(name),weeks:new Set(),reach:[]};map.set(k,p)}
- if(p.weeks.has(w))return;p.weeks.add(w);p.reach.push(pos)}
+const getP=(map,name)=>{const k=keyNick(name);if(!k)return null;let p=map.get(k);if(!p){p={name:normNick(name),weeks:new Set(),days:new Set(),ev:[]};map.set(k,p)}return p};
+function addRec(map,name,w,pos){if(!(w>=0&&w<WEEKS.length&&started(w)))return;const p=getP(map,name);if(!p||p.weeks.has(w))return;p.weeks.add(w);p.ev.push([pos,'w'])}
+function addDay(map,name,day,pos){if(!/^\d{4}-\d\d-\d\d$/.test(day)||dayNum(day)>todayNum())return;const p=getP(map,name);if(!p||p.days.has(day))return;p.days.add(day);p.ev.push([pos,'d'])}
+const tsDay=s=>{const n=String(s).match(/\d+/g);if(!n||n.length<3)return'';const [y,m,d]=n[0].length===4?[n[0],n[1],n[2]]:[n[2],n[0],n[1]];return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`};
+const todayStr=()=>{const d=kst();return d.toISOString().slice(0,10)};
 function build(rows,iM,iN,iH){const map=new Map();
- rows.forEach((r,ix)=>{if(iH>=0&&(r[iH]||'').trim())return;const m=(r[iM]||'').match(/^\[비원\]\s*(\d+)회/);if(m)addRec(map,r[iN]||'',+m[1]-1,ix)});
- const base=1e9;mine().forEach((x,j)=>addRec(map,x.n,x.w,base+x.t));   // 내 기기 기록은 시트에 없을 때만 더해짐
+ rows.forEach((r,ix)=>{if(iH>=0&&(r[iH]||'').trim())return;const v=r[iM]||'',nm=r[iN]||'';let m;
+  if(m=v.match(/^\[비원\]\s*(\d+)회/))addRec(map,nm,+m[1]-1,ix);
+  else if(m=v.match(/^\[비원\]\s*출석\s*·?\s*(\d{4}-\d\d-\d\d)/))addDay(map,nm,m[1],ix);
+  });
+ rows.forEach((r,ix)=>{if(iH>=0&&(r[iH]||'').trim())return;const v=r[iM]||'',nm=r[iN]||'';   // 다녀갑니다 방명록에 같은 호로 남긴 날도 출석
+  if(nm.trim()&&v.trim()&&!/^\[/.test(v)&&map.has(keyNick(nm)))addDay(map,nm,tsDay(r[0]),ix)});
+ const base=1e9;mine().forEach(x=>x.d?addDay(map,x.n,x.d,base+x.t):addRec(map,x.n,x.w,base+x.t));
+ map.forEach(p=>{p.ev.sort((a,b)=>a[0]-b[0]);let w=0,d=0;p.reach=[];p.ev.forEach(([pos,k])=>{k==='w'?w++:d++;const pts=Math.min(R.length,w*LIVE_STEP+Math.floor(d/ATT_DAYS));while(p.reach.length<pts)p.reach.push(pos)})});
  return map}
 let sheetRows=null,cols=null;
 function rebuild(){roster=sheetRows?build(sheetRows,...cols):build([],0,1,-1);render()}
@@ -323,9 +336,9 @@ function load(){return fetch(SHEET+'&t='+Date.now()).then(r=>r.ok?r.text():'').t
  if(!t||t.trim().startsWith('<'))throw 0;const [h,...rows]=csv(t);
  const iM=h.findIndex(x=>x.includes('한 줄')),iN=h.findIndex(x=>x.includes('이름')),iH=h.findIndex(x=>x.includes('숨김'));if(iM<0||iN<0)throw 0;
  sheetRows=rows;cols=[iM,iN,iH];rebuild()}).catch(()=>{rebuild()})}
-const rankOf=p=>Math.min(p.weeks.size,R.length);
+const ptsOf=p=>p.weeks.size*LIVE_STEP+Math.floor(p.days.size/ATT_DAYS),rankOf=p=>Math.min(ptsOf(p),R.length);
 const rName=n=>n?`${R[n-1][0]} ${R[n-1][1]}`:'아직 품계 없음';
-function sorted(){return [...roster.values()].filter(p=>p.weeks.size).sort((a,b)=>rankOf(b)-rankOf(a)||a.reach[rankOf(a)-1]-b.reach[rankOf(b)-1])}
+function sorted(){return [...roster.values()].filter(p=>rankOf(p)>0).sort((a,b)=>rankOf(b)-rankOf(a)||a.reach[rankOf(a)-1]-b.reach[rankOf(b)-1])}
 
 function render(){
  const me=keyNick(LS.get('biwon-nick','')),list=sorted();
@@ -336,12 +349,13 @@ function render(){
  const p=roster.get(me),n=p?rankOf(p):0;
  $('ladder').innerHTML=court(n,p?p.name:'');
  if(me&&p){$('me').classList.add('on');$('me-name').textContent=p.name;$('me-rank').textContent=rName(n);
-  $('me-next').textContent=n>=R.length?'최고 품계에 올랐습니다.':`다음: ${R[n][0]} ${R[n][1]} · 정1품까지 ${R.length-n}번 남음`}
+  $('me-next').textContent=n>=R.length?'최고 품계에 올랐습니다.':`다음: ${R[n][0]} ${R[n][1]} · 정1품까지 ${R.length-n}계 남음`}
+ attRender()
 }
 
 
 /* ---------- 품계 사다리 그림 (위가 정1품, 아래가 종9품, 내 자리에 사람이 서 있음) ---------- */
-function court(n,name){const W=320,T=124,G=31,off=i=>(i>=5?14:0)+(i>=12?14:0),H=T+R.length*G+28+70,HZ='一二三四五六七八九';
+function court(n,name){const W=320,T=124,G=21,off=i=>(i>=R.length-21?16:0)+(i>=R.length-6?16:0),H=T+R.length*G+28+70,HZ='一二三四五六七八九';
  const hj=r=>(r[0][0]==='정'?'正':'從')+HZ[+r[0][1]-1]+'品',ry=i=>T+i*G+12+off(i),L=134,Rr=186;
  const person=(x,y,c)=>`<g><line x1="${x-5}" y1="${y-13}" x2="${L+3}" y2="${y-30}" stroke="#1c1a17" stroke-width="2.4" stroke-linecap="round"/><line x1="${x+5}" y1="${y-13}" x2="${Rr-3}" y2="${y-30}" stroke="#1c1a17" stroke-width="2.4" stroke-linecap="round"/>
   <path d="M${x-9} ${y} L${x+9} ${y} L${x+6} ${y-16} L${x-6} ${y-16} Z" fill="${c}" stroke="#5a1a0e" stroke-width="1"/><line x1="${x}" y1="${y-16}" x2="${x}" y2="${y}" stroke="#5a1a0e" stroke-width=".8"/>
@@ -358,17 +372,17 @@ function court(n,name){const W=320,T=124,G=31,off=i=>(i>=5?14:0)+(i>=12?14:0),H=
  <text x="160" y="112" font-size="10.5" fill="#6b5a43" text-anchor="middle">${n>=R.length?'어전 수라상에 오르셨소':'꼭대기: 선착 다섯 분 어전 수라상'}</text>
  <rect x="0" y="${H-34}" width="${W}" height="34" fill="#c9b892"/><path d="M0 ${H-34} H${W}" stroke="#a89a80"/>
  <rect x="${L-4}" y="${T-6}" width="8" height="${H-34-T+8}" rx="3" fill="url(#wood)"/><rect x="${Rr-4}" y="${T-6}" width="8" height="${H-34-T+8}" rx="3" fill="url(#wood)"/>`;
- const tier=(i,label)=>{const ly=ry(i)-25;return `<line x1="14" x2="${W-14}" y1="${ly}" y2="${ly}" stroke="#2b3d61" stroke-dasharray="3 4"/><rect x="18" y="${ly-8}" width="52" height="16" rx="8" fill="#2b3d61"/><text x="44" y="${ly+3.5}" font-size="10" fill="#f6efe0" text-anchor="middle">${label}</text>`};
+ const tier=(i,label)=>{const ly=ry(i)-18;return `<line x1="14" x2="${W-14}" y1="${ly}" y2="${ly}" stroke="#2b3d61" stroke-dasharray="3 4"/><rect x="18" y="${ly-8}" width="52" height="16" rx="8" fill="#2b3d61"/><text x="44" y="${ly+3.5}" font-size="10" fill="#f6efe0" text-anchor="middle">${label}</text>`};
  for(let i=0;i<R.length;i++){const s=R.length-i,r=R[s-1],y=ry(i),done=n>=s,cur=n===s;
-  if(i===5)o+=tier(i,'당상관');if(i===12)o+=tier(i,'참상관');
-  o+=`<rect x="${L}" y="${y-3}" width="${Rr-L}" height="6" rx="2.5" fill="${cur?'#b5301c':done?'#5a3a22':'#d8c6a4'}" stroke="${done||cur?'#3a2414':'#b5a27e'}" stroke-width=".8"/>`;
+  if(i===R.length-21)o+=tier(i,'당상관');if(i===R.length-6)o+=tier(i,'참상관');
+  o+=`<rect x="${L}" y="${y-2.5}" width="${Rr-L}" height="5" rx="2.5" fill="${cur?'#b5301c':done?'#5a3a22':'#d8c6a4'}" stroke="${done||cur?'#3a2414':'#b5a27e'}" stroke-width=".8"/>`;
   const col=cur?'#b5301c':done?'#1c1a17':'#8c7f66';
-  o+=`<text x="${L-12}" y="${y+4}" font-size="12.5" fill="${col}" text-anchor="end">${r[0]}</text><text x="${L-56}" y="${y+4}" font-size="8.5" fill="${col}" text-anchor="end" opacity=".8">${hj(r)}</text>`;
-  o+=`<text x="${Rr+12}" y="${y+4}" font-size="12.5" fill="${col}">${r[1]}</text>`;
-  if(s in GIFTS&&s<R.length)o+=`<circle cx="${W-22}" cy="${y}" r="9" fill="${done?'#a8812f':'#fbf4e4'}" stroke="#a8812f"/><text x="${W-22}" y="${y+4}" font-size="10" fill="${done?'#fff4e6':'#a8812f'}" text-anchor="middle">賜</text>`}
- if(n){const i=R.length-n,y=ry(i),nm=name.length>6?name.slice(0,6)+'…':name;o+=person(160,y-3,'#b5301c');
-  o+=`<g><rect x="${Rr+52}" y="${y-10}" width="${Math.max(44,nm.length*12+14)}" height="20" rx="10" fill="#b5301c"/><text x="${Rr+52+Math.max(44,nm.length*12+14)/2}" y="${y+4}" font-size="11" fill="#fff4e6" text-anchor="middle">${esc(nm)}</text></g>`;
-  o+=`<text x="160" y="${H-12}" font-size="11" fill="#4a3d2c" text-anchor="middle">${n>=R.length?'최고 품계에 오르셨소':`정1품까지 ${R.length-n}칸 남음`}</text>`}
+  const first=s===R.length||R[s][0]!==r[0];if(first&&!cur)o+=`<text x="${L-12}" y="${y+4}" font-size="12" fill="${col}" text-anchor="end">${r[0]}</text>`;else if(cur)o+=`<text x="${L-12}" y="${y+4}" font-size="12" fill="${col}" text-anchor="end">${r[0]}</text>`;if(first&&!cur)o+=`<text x="${L-52}" y="${y+4}" font-size="8.5" fill="${col}" text-anchor="end" opacity=".8">${hj(r)}</text>`;
+  o+=`<text x="${Rr+10}" y="${y+4}" font-size="11" fill="${col}">${r[1]}</text>`;
+  if(s in GIFTS&&s<R.length)o+=`<circle cx="${W-14}" cy="${y}" r="8" fill="${done?'#a8812f':'#fbf4e4'}" stroke="#a8812f"/><text x="${W-14}" y="${y+3.5}" font-size="9" fill="${done?'#fff4e6':'#a8812f'}" text-anchor="middle">賜</text>`}
+ if(n){const i=R.length-n,y=ry(i),nm=name.length>5?name.slice(0,4)+'…':name;o+=person(160,y-3,'#b5301c');
+  const tw=Math.max(44,nm.length*12+14);o+=`<g><rect x="${8}" y="${y-10}" width="${tw}" height="20" rx="10" fill="#b5301c" stroke="#fff4e6"/><text x="${8+tw/2}" y="${y+4}" font-size="11" fill="#fff4e6" text-anchor="middle">${esc(nm)}</text></g>`;
+  o+=`<text x="160" y="${H-12}" font-size="11" fill="#4a3d2c" text-anchor="middle">${n>=R.length?'최고 품계에 오르셨소':`정1품까지 ${R.length-n}계 남음`}</text>`}
  else{o+=person(160,H-36,'#2b3d61')+`<text x="160" y="${H-12}" font-size="11" fill="#4a3d2c" text-anchor="middle">여기서 오르기 시작</text>`}
  return o+'</svg>'}
 
@@ -388,12 +402,28 @@ $('rise-form').addEventListener('submit',async e=>{e.preventDefault();
  if(used[w]&&used[w]!==k){note('이 기기에서는 이번 회 암호를 이미 다른 호로 쓰셨습니다.');return}
  if(p&&keyNick(LS.get('biwon-nick',''))!==k&&warned!==k){warned=k;note(`'${p.name}'은(는) 이미 공신록에 있는 호입니다. 본인이 맞으면 한 번 더 눌러 주세요. 아니라면 다른 호를 써 주세요.`);return}
  const btn=e.submitter||$('rise-form').querySelector('button');btn.disabled=true;note('교지를 쓰는 중…',1);
- const n=Math.min((p?p.weeks.size:0)+1,R.length);
+ const n0=p?rankOf(p):0,n=Math.min((p?ptsOf(p):0)+LIVE_STEP,R.length);
  const fd=new FormData();fd.append(E_MSG,`[비원] ${w+1}회 · ${R[n-1][0]} ${R[n-1][1]}`);fd.append(E_NAME,name);
  try{await fetch(FORM,{method:'POST',mode:'no-cors',body:fd})}catch(_){btn.disabled=false;note('보내지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요.');return}
  const m=mine();m.push({n:name,w,t:Date.now()});LS.set('biwon-mine',m);used[w]=k;LS.set('biwon-used',used);LS.set('biwon-nick',name);
- rebuild();btn.disabled=false;$('code').value='';note(`${R[n-1][0]} ${R[n-1][1]}에 오르셨습니다.`,1);
- showGyoji(name,n,true);setTimeout(load,20000)});
+ rebuild();btn.disabled=false;$('code').value='';note(`${LIVE_STEP}계급 특진! ${R[n-1][0]} ${R[n-1][1]}에 오르셨습니다.`,1);
+ if(n>n0)showGyoji(name,n,true);setTimeout(load,20000)});
+
+/* 출석 도장: 하루 한 번, 10일마다 한 계급 */
+function attRender(){const k=keyNick(LS.get('biwon-nick','')||$('nick').value),p=roster.get(k),d=p?p.days.size:0,today=p&&p.days.has(todayStr());
+ $('att-btn').disabled=!!today;$('att-btn').textContent=today?'오늘 출석 완료':'오늘 출석 도장';
+ $('att-t').textContent=p?`출석 ${d}일 · 다음 계급까지 ${ATT_DAYS-d%ATT_DAYS}일`:`하루 한 번 도장, ${ATT_DAYS}일마다 한 계급 오릅니다.`}
+$('att-btn').addEventListener('click',async()=>{const name=normNick($('nick').value||LS.get('biwon-nick',''));
+ if(!name){note('호(닉네임)를 먼저 적어 주세요.');$('nick').focus();return}
+ const k=keyNick(name),day=todayStr(),p=roster.get(k);if(p&&p.days.has(day)){attRender();return}
+ const used=LS.get('biwon-att',{});if(used[day]&&used[day]!==k){note('이 기기에서는 오늘 다른 호로 출석하셨습니다.');return}
+ const n0=p?rankOf(p):0,b=$('att-btn');b.disabled=true;
+ const fd=new FormData();fd.append(E_MSG,`[비원] 출석 · ${day}`);fd.append(E_NAME,name);
+ try{await fetch(FORM,{method:'POST',mode:'no-cors',body:fd})}catch(_){b.disabled=false;note('보내지 못했습니다. 다시 눌러 주세요.');return}
+ const m=mine();m.push({n:name,d:day,t:Date.now()});LS.set('biwon-mine',m);used[day]=k;LS.set('biwon-att',used);LS.set('biwon-nick',name);
+ rebuild();const q=roster.get(k),n=q?rankOf(q):0;
+ if(n>n0){note(`출석 ${q.days.size}일! ${R[n-1][0]} ${R[n-1][1]}에 오르셨습니다.`,1);showGyoji(name,n,true)}else note('출석 도장을 찍었습니다.',1);setTimeout(load,20000)});
+$('nick').addEventListener('change',attRender);
 $('me-gyoji').addEventListener('click',()=>{const p=roster.get(keyNick(LS.get('biwon-nick','')));if(p)showGyoji(p.name,rankOf(p),false)});
 
 
@@ -454,7 +484,7 @@ async function drawGyoji(name,n){
  vtext(c,'敎旨',W-150,top+40,104,SM,ink,1.25);
  const nm=name+' 선생을';let ns=78;while(vlen(nm,ns)>H-330&&ns>34)ns-=4;
  vtext(c,nm,W-310,top+30,ns,SM,ink);
- const rk=`${R[n-1][2]} ${R[n-1][1]}에`;vtext(c,rk,W-440,top+30,78,SM,ink);
+ const rk=`${R[n-1][2]} ${R[n-1][1]}에`;let rs=78;while(vlen(rk,rs)>H-330&&rs>34)rs-=4;vtext(c,rk,W-440,top+30,rs,SM,ink);
  vtext(c,"임명하노라",W-570,top+30,78,SM,ink);
  const KN=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열','열한','열두','열세','열네','열다섯','열여섯','열일곱','열여덟'];
  // (부제 없음: '○○ 선생을 ○품 ○○에 임명하노라'만)
