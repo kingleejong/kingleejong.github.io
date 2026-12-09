@@ -93,6 +93,33 @@ body.in #door{display:none}body:not(.in) #room{display:none}
 @media(max-width:560px){.roll{columns:1}}
 .rules{font-size:15px;color:var(--soft);padding-left:20px;margin:0}
 footer{padding:30px 0 50px;text-align:center;color:var(--soft);font-size:14px}
+[hidden]{display:none!important}
+.rnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.rnav a{font-family:"Song Myung",serif;text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 14px;font-size:15px}
+/* 라방 다시 듣기 */
+.eps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.eps button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:4px 12px;cursor:pointer;color:var(--ink)}
+.eps button.on{background:var(--ink);color:var(--bandink);border-color:var(--ink)}
+.frame{position:relative;background:#e9dcbf;padding:18px 18px 18px 58px;border:6px solid #5a2a1c;outline:2px solid #5a2a1c;outline-offset:-14px;box-shadow:0 6px 22px rgba(40,25,10,.25)}
+.frame .label{position:absolute;left:14px;top:22px;bottom:22px;width:30px;background:#f8f2e4;border:1px solid #8a6a4a;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-family:"Song Myung",serif;font-size:16px;letter-spacing:.15em;color:var(--ink)}
+.screen{position:relative;aspect-ratio:16/9;background:#1c1a17;border:1px solid #3a2a1c}
+.screen iframe,.screen #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen .wait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#d9c99f;padding:20px}
+.screen .wait b{display:block;font-family:"Song Myung",serif;font-weight:400;font-size:clamp(22px,4vw,30px);color:#efe5cf;margin-bottom:6px}
+.frame .seal2{position:absolute;right:8px;bottom:8px;width:44px;height:44px;display:grid;place-items:center;background:var(--seal);color:#fff4e6;font-family:"Song Myung",serif;font-size:14px;line-height:1.05;text-align:center;box-shadow:inset 0 0 0 2px #fff4e6;transform:rotate(4deg);opacity:.92}
+@media(max-width:560px){.frame{padding:12px 12px 12px 44px;border-width:4px;outline-offset:-10px}.frame .label{left:10px;width:24px;font-size:13px}.frame .seal2{width:34px;height:34px;font-size:11px}}
+.ep-title{font-family:"Song Myung",serif;font-size:22px;margin:18px 0 4px}
+.ep-date{color:var(--soft);font-size:14px;margin:0 0 10px}
+.chap{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid var(--line)}
+.chap li{border-bottom:1px solid var(--line)}
+.chap button{all:unset;cursor:pointer;display:grid;grid-template-columns:64px 1fr;gap:10px;width:100%;padding:9px 4px;box-sizing:border-box}
+.chap button:hover,.chap button:focus-visible{background:var(--paper)}
+.chap .ts{font-family:"Song Myung",serif;color:var(--seal)}
+.pod-h{font-family:"Song Myung",serif;font-size:18px;color:var(--jjok);margin:16px 0 8px}
+.quotes{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.quotes li{background:var(--paper);border-left:3px solid var(--seal);padding:8px 14px;border-radius:0 6px 6px 0}
+.quotes li small{color:var(--soft);margin-left:6px}
+.pod-empty{color:var(--soft);font-size:15px}
 /* 교지 창 */
 dialog{border:0;padding:0;background:transparent;max-width:min(94vw,520px);width:100%}
 dialog::backdrop{background:rgba(20,18,14,.78)}
@@ -127,6 +154,7 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
   <div class="king" id="king"><img src="king.png" alt="이종대왕" onerror="this.parentNode.innerHTML='&lt;div class=ph&gt;大王&lt;small&gt;이종대왕&lt;/small&gt;&lt;/div&gt;'"></div>
   <div class="bubble" id="hello"><b>어서 오시오.</b> 여기는 라방에 함께한 선생님들만 드는 비원이오. 라방에 올 때마다 품계가 한 단계씩 오르니, 정1품까지 함께 가 봅시다.</div>
  </div>
+ <nav class="rnav"><a href="#rise">품계 받기</a><a href="#pod">라방 다시 듣기</a><a href="#ladder-sec">품계 사다리</a><a href="#roll-sec">개국공신록</a></nav>
 </section>
 
 <section id="rise">
@@ -145,6 +173,19 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
   <div id="me-next" style="color:var(--soft);font-size:15px"></div>
   <button class="btn ghost" type="button" id="me-gyoji">내 교지 다시 보기</button>
  </div>
+</section>
+
+<section id="pod">
+ <div class="kicker">再 聽</div>
+ <h2>라방 다시 듣기</h2>
+ <p class="lede">목요일 라방을 다시 듣는 곳입니다. 차례를 누르면 그 대목부터 흘러나옵니다.</p>
+ <div class="eps" id="eps"></div>
+ <div class="frame"><div class="label" id="ep-label">이종대왕 라방</div>
+  <div class="screen" id="screen"></div>
+  <div class="seal2">大王</div></div>
+ <h3 class="ep-title" id="ep-title"></h3>
+ <p class="ep-date" id="ep-date"></p>
+ <div id="ep-body"></div>
 </section>
 
 <section id="ladder-sec">
@@ -293,6 +334,29 @@ $('rise-form').addEventListener('submit',async e=>{e.preventDefault();
  showGyoji(name,n,true);setTimeout(load,20000)});
 $('me-gyoji').addEventListener('click',()=>{const p=roster.get(keyNick(LS.get('biwon-nick','')));if(p)showGyoji(p.name,rankOf(p),false)});
 
+
+/* ---------- 라방 다시 듣기: 회차를 위에 추가. yt = 유튜브 주소(일부 공개), chapters = [['0:00','제목'],...], quotes = 명언, fun = 웃긴 순간 ---------- */
+const EPISODES=[
+ {date:'2026-12-10',title:'첫 라방, 비원의 문을 열다',yt:'',chapters:[],quotes:[],fun:[]}
+];
+const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:''};
+const toSec=t=>String(t).split(':').reduce((a,b)=>a*60+(+b||0),0);
+let ytPlayer=null,ytReady=null,curEp=0;
+function ytApi(){if(ytReady)return ytReady;ytReady=new Promise(res=>{window.onYouTubeIframeAPIReady=res;const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)});return ytReady}
+async function showEp(i){curEp=i;const e=EPISODES[i],id=ytId(e.yt),[y,m,d]=e.date.split('-');
+ $('eps').innerHTML=EPISODES.length>1?EPISODES.map((x,j)=>{const[,mm,dd]=x.date.split('-');return `<button type="button" data-i="${j}" class="${j===i?'on':''}">${+mm}월 ${+dd}일</button>`}).join(''):'';
+ $('ep-label').textContent=`${+m}월 ${+d}일 라방`;$('ep-title').textContent=e.title;$('ep-date').textContent=`${y}년 ${+m}월 ${+d}일 목요일 저녁`;
+ if(ytPlayer){try{ytPlayer.destroy()}catch(_){}ytPlayer=null}
+ $('screen').innerHTML=id?'<div id="yt"></div>':`<div class="wait"><div><b>곧 걸립니다</b>${+m}월 ${+d}일 라방이 끝나면 이 액자에 걸어 두겠습니다.</div></div>`;
+ const li=a=>a.map(x=>`<li>${esc(Array.isArray(x)?x[1]:x)}${Array.isArray(x)&&x[0]?`<small>${esc(x[0])}</small>`:''}</li>`).join('');
+ $('ep-body').innerHTML=(e.chapters.length?`<div class="pod-h">차례</div><ul class="chap">${e.chapters.map(c=>`<li><button type="button" data-t="${toSec(c[0])}"><span class="ts">${esc(c[0])}</span><span>${esc(c[1])}</span></button></li>`).join('')}</ul>`:'')
+  +(e.quotes.length?`<div class="pod-h">오늘의 어록</div><ul class="quotes">${li(e.quotes)}</ul>`:'')
+  +(e.fun.length?`<div class="pod-h">웃음 실록</div><ul class="quotes">${li(e.fun)}</ul>`:'')
+  +(!id?'<p class="pod-empty">차례와 오늘의 어록, 웃음 실록도 라방 뒤에 함께 올라옵니다.</p>':'');
+ if(id){await ytApi();ytPlayer=new YT.Player('yt',{videoId:id,playerVars:{rel:0,modestbranding:1,playsinline:1}})}}
+$('eps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showEp(+b.dataset.i)});
+$('ep-body').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b||!ytPlayer||!ytPlayer.seekTo)return;ytPlayer.seekTo(+b.dataset.t,true);ytPlayer.playVideo();$('screen').scrollIntoView({behavior:'smooth',block:'center'})});
+
 /* ---------- 교지 그림 ---------- */
 const HN='〇一二三四五六七八九';
 const hNum=n=>n<=10?(n===10?'十':HN[n]):n<20?'十'+HN[n-10]:HN[Math.floor(n/10)]+'十'+(n%10?HN[n%10]:'');
@@ -343,6 +407,7 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 /* ---------- 시작 ---------- */
 let booted=false;
 function boot(){if(booted)return;booted=true;
+ showEp(0);
  const nk=LS.get('biwon-nick','');if(nk){$('nick').value=nk;$('hello').innerHTML=`<b>어서 오시오, ${esc(nk)} 선생.</b> 다시 비원을 찾아 주셨구려. 라방에서 받은 이번 주 암호를 넣으면 한 단계 더 오릅니다.`}
  rebuild();load();setInterval(()=>{if(!document.hidden)load()},60000)}
 if(document.body.classList.contains('in'))boot();
