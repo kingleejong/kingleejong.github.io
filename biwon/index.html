@@ -54,7 +54,7 @@ body.in #door{display:none}body:not(.in) #room{display:none}
 .bubble{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:18px}
 .bubble::before{content:"";position:absolute;left:-9px;top:50%;width:16px;height:16px;background:var(--paper);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateY(-50%) rotate(45deg)}
 .bubble b{font-family:"Song Myung",serif;font-weight:400;color:var(--seal)}
-@media(max-width:560px){.greet{grid-template-columns:1fr;justify-items:center;text-align:center}.greet .bubble::before{left:50%;top:-9px;transform:translateX(-50%) rotate(135deg)}}
+@media(max-width:560px){.greet{grid-template-columns:1fr;justify-items:center;text-align:center}.bubble::before{left:50%;top:-9px;transform:translateX(-50%) rotate(135deg)}}
 /* 진급 */
 .form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
 .form label{font-size:14px;color:var(--soft)}
@@ -93,29 +93,6 @@ body.in #door{display:none}body:not(.in) #room{display:none}
 @media(max-width:560px){.roll{columns:1}}
 .rules{font-size:15px;color:var(--soft);padding-left:20px;margin:0}
 footer{padding:30px 0 50px;text-align:center;color:var(--soft);font-size:14px}
-[hidden]{display:none!important}
-/* 해우소 */
-.hae-guide{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--jjok);padding:12px 16px;border-radius:6px;font-size:15px;color:var(--soft);margin:0 0 14px}
-.hae-guide b{color:var(--ink)}
-#hae-text{width:100%;min-height:120px;padding:12px 14px;border:1px solid var(--line);background:#fffaf0;border-radius:6px;font:inherit;font-size:17px;color:var(--ink);resize:vertical}
-#hae-text:focus{outline:2px solid var(--jjok);outline-offset:1px}
-.hae-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
-.hae-row small{color:var(--soft)}
-.comfort{display:none;margin-top:14px;grid-template-columns:54px 1fr;gap:12px;align-items:center}
-.comfort.on{display:grid}
-.comfort .mini{width:54px;height:54px;border-radius:50%;border:2px double var(--seal);background:var(--paper);display:grid;place-items:center;font-family:"Song Myung",serif;color:var(--seal);overflow:hidden}
-.comfort .mini img{width:100%;height:100%;object-fit:cover}
-.comfort .bubble{font-size:16px;padding:10px 14px}
-.posts{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
-.posts li{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
-.posts li p{margin:0 0 8px;white-space:pre-wrap}
-.posts .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--soft)}
-.me2{border:1px solid var(--seal);background:transparent;color:var(--seal);border-radius:999px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
-.me2.on{background:var(--seal);color:#fff4e6}
-.posts .empty{color:var(--soft);background:none;border:0;padding:0}
-#hae-more{margin-top:12px}
-.rnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.rnav a{font-family:"Song Myung",serif;text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 14px;font-size:15px}
 /* 교지 창 */
 dialog{border:0;padding:0;background:transparent;max-width:min(94vw,520px);width:100%}
 dialog::backdrop{background:rgba(20,18,14,.78)}
@@ -150,7 +127,6 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
   <div class="king" id="king"><img src="king.png" alt="이종대왕" onerror="this.parentNode.innerHTML='&lt;div class=ph&gt;大王&lt;small&gt;이종대왕&lt;/small&gt;&lt;/div&gt;'"></div>
   <div class="bubble" id="hello"><b>어서 오시오.</b> 여기는 라방에 함께한 선생님들만 드는 비원이오. 라방에 올 때마다 품계가 한 단계씩 오르니, 정1품까지 함께 가 봅시다.</div>
  </div>
- <nav class="rnav"><a href="#rise">품계 받기</a><a href="#ladder-sec">품계 사다리</a><a href="#roll-sec">개국공신록</a><a href="#haewoo">해우소</a></nav>
 </section>
 
 <section id="rise">
@@ -192,21 +168,6 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
  <h2>개국공신록</h2>
  <p class="lede">비원에 이름을 올린 선생님들과 지금 품계입니다. 높은 품계, 먼저 오른 순서로 적습니다.</p>
  <ul class="roll" id="roll"><li class="empty">불러오는 중…</li></ul>
-</section>
-
-<section id="haewoo">
- <div class="kicker">解 憂 所</div>
- <h2>해우소</h2>
- <p class="lede">근심을 푸는 곳. 오늘 교실과 학부모에게 쌓인 속을 여기 내려놓고 가세요. 이름 없이 남고, 비원에 든 선생님들끼리만 봅니다.</p>
- <div class="hae-guide"><b>우아하게 까는 곳입니다.</b> 교사답게, 상소문처럼 품위 있게 흉보아 주세요.<br>· 실명, 학교, 반, 알아볼 만한 이야기는 쓰지 않습니다.<br>· 선 넘는 욕과 이름·학교·전화번호처럼 보이는 말은 저절로 ○○로 가려집니다.</div>
- <form id="hae-form" autocomplete="off">
-  <textarea id="hae-text" maxlength="500" placeholder="아뢰옵기 황공하오나, 오늘 어느 어머님께서 밤 열한 시에 '선생님 주무세요?'라는 문자를 보내셨사옵니다…"></textarea>
-  <div class="hae-row"><small id="hae-count">0 / 500</small><button class="btn" type="submit">내려놓기</button></div>
- </form>
- <p class="note" id="hae-note"></p>
- <div class="comfort" id="comfort"><div class="mini" id="mini">王</div><div class="bubble" id="comfort-t"></div></div>
- <ul class="posts" id="posts"><li class="empty">불러오는 중…</li></ul>
- <button class="btn ghost" type="button" id="hae-more" hidden>더 보기</button>
 </section>
 
 <section>
@@ -288,7 +249,7 @@ function rebuild(){roster=sheetRows?build(sheetRows,...cols):build([],0,1,-1);re
 function load(){return fetch(SHEET+'&t='+Date.now()).then(r=>r.ok?r.text():'').then(t=>{
  if(!t||t.trim().startsWith('<'))throw 0;const [h,...rows]=csv(t);
  const iM=h.findIndex(x=>x.includes('한 줄')),iN=h.findIndex(x=>x.includes('이름')),iH=h.findIndex(x=>x.includes('숨김'));if(iM<0||iN<0)throw 0;
- sheetRows=rows;cols=[iM,iN,iH];rebuild();haeBuild(rows,iM,iH)}).catch(()=>{rebuild();haeBuild([],0,-1)})}
+ sheetRows=rows;cols=[iM,iN,iH];rebuild()}).catch(()=>{rebuild()})}
 const rankOf=p=>Math.min(p.weeks.size,R.length);
 const rName=n=>n?`${R[n-1][0]} ${R[n-1][1]}`:'아직 품계 없음';
 function sorted(){return [...roster.values()].filter(p=>p.weeks.size).sort((a,b)=>rankOf(b)-rankOf(a)||a.reach[rankOf(a)-1]-b.reach[rankOf(b)-1])}
@@ -331,55 +292,6 @@ $('rise-form').addEventListener('submit',async e=>{e.preventDefault();
  rebuild();btn.disabled=false;$('code').value='';note(`${R[n-1][0]} ${R[n-1][1]}에 오르셨습니다.`,1);
  showGyoji(name,n,true);setTimeout(load,20000)});
 $('me-gyoji').addEventListener('click',()=>{const p=roster.get(keyNick(LS.get('biwon-nick','')));if(p)showGyoji(p.name,rankOf(p),false)});
-
-
-/* ---------- 해우소: '다녀갑니다' 폼·시트에 "[해우소 id] 글", 공감은 "[해우소+id]". 저장 전에 가림 ---------- */
-const HAE={
- bad:['씨발','시발','씨팔','시팔','씨빨','ㅅㅂ','ㅆㅂ','ㅅ1ㅂ','병신','븅신','빙신','ㅂㅅ','ㅄ','좆','존나','씨8','시8','ㅆ8','개새끼','개새기','개색기','개색히','개쉐','새끼','니미','느금','니애미','니애비','애미','애비','엠창','썅','씹','지랄','ㅈㄹ','미친년','미친놈','미친새','또라이','등신','쌍놈','쌍년','걸레','창녀','꺼져','닥쳐','죽여','죽일','뒤져','뒈져','뒤지','fuck','shit','bitch'],
- safe:new Set(['우리','진상','그집','그반','옆반','학생','아이','애들','그애','금쪽','그분','담임','학급','저희','어떤','이번','그냥','다른','친구','반장','동생','오늘','어제','내일','그댁','모든','어느','한분','두분','모둠','남자','여자','첫째','둘째','막내','우리애','그학생','우리반','옆집','엄마','아빠','외동','쌍둥이']),
- mask(t){let n=0;const hit=()=>{n++;return '○○'};
-  this.bad.forEach(w=>{const re=new RegExp([...w].map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('[\\s\\d._\\-*~!]*'),'gi');t=t.replace(re,hit)});
-  t=t.replace(/0\d{1,2}[\s.\-)]*\d{3,4}[\s.\-]*\d{4}/g,hit);
-  t=t.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,hit);
-  t=t.replace(/[가-힣]{1,10}\s?(초등학교|중학교|고등학교|초교|여중|여고|남중|남고|유치원|어린이집|학원)/g,(m,a)=>{n++;return '○○'+a});
-  t=t.replace(/([가-힣]{2,5})초(?=\s|에서|에|의|는|은|이|가|[,.!?]|$)/g,(m,a)=>/^(학기|이번주|올해|새해|연|월|주|기|최|당|애|올|년|매년|매월|지난주|다음주|첫주|이번달|다음달|지난달|내년)$/.test(a)?m:(n++,'○○초'));
-  t=t.replace(/\d+\s?학년\s?\d+\s?반/g,()=>{n++;return '○학년 ○반'});
-  t=t.replace(/\d+\s?-\s?\d+\s?반/g,()=>{n++;return '○반'});
-  t=t.replace(/([가-힣]{2,4})(?=\s?(엄마|아빠|어머니|어머님|아버지|아버님|할머니|할아버지))/g,(m)=>this.safe.has(m)||/^(이|그|저|우리|옆|앞|뒷|윗|아랫|요즘|진짜|정말|완전)/.test(m)&&m.length<=2?m:(n++,'○○'));
-  return {t,n}},
- lines:['그대의 근심, 짐이 받았소. 오늘 밤은 푹 주무시오.','참으로 애쓰셨소. 그 교실을 버틴 것만으로 이미 공이 크오.','상소 잘 받았소. 그대 잘못이 아니오.','그대 같은 신하가 있어 교실이 지켜지는 것이오.','속은 여기 두고, 몸만 가볍게 퇴근하시오.','짐도 같은 일을 겪었소. 그대 혼자가 아니오.','오늘은 그대가 이긴 날이오. 버텼으니 말이오.','품위 있게 까셨구려. 과연 선비로다.'],
- id:()=>Math.random().toString(36).slice(2,8),
- pend(){const a=LS.get('hae-pend',[]).filter(x=>Date.now()-x.t<3*864e5);return a},
- shown:12
-};
-let haePosts=[],haeLikes={};
-function haeBuild(rows,iM,iH){const posts=[],likes={};
- rows.forEach((r,ix)=>{if(iH>=0&&(r[iH]||'').trim())return;const v=r[iM]||'';let m=v.match(/^\[해우소\+([a-z0-9]+)\]/);
-  if(m){likes[m[1]]=(likes[m[1]]||0)+1;return}
-  m=v.match(/^\[해우소 ([a-z0-9]+)\]\s*([\s\S]+)$/);if(m)posts.push({id:m[1],t:HAE.mask(m[2].trim()).t,d:r[0]||''})});
- const have=new Set(posts.map(p=>p.id));const pe=HAE.pend().filter(x=>!have.has(x.id));LS.set('hae-pend',pe);
- pe.forEach(x=>posts.push({id:x.id,t:x.text,d:'방금'}));
- LS.get('hae-mylikes',[]).forEach(id=>{if(!likes[id])likes[id]=1});
- haePosts=posts.reverse();haeLikes=likes;haeRender()}
-const hday=s=>{const n=String(s).match(/\d+/g);if(!n||n.length<3)return s;return n[0].length===4?`${+n[1]}월 ${+n[2]}일`:`${+n[0]}월 ${+n[1]}일`};
-function haeRender(){const my=new Set(LS.get('hae-mylikes',[]));
- const list=haePosts.slice(0,HAE.shown);
- $('posts').innerHTML=list.length?list.map(p=>`<li><p>${esc(p.t)}</p><div class="meta"><span>익명 선생 · ${esc(hday(p.d))}</span><button class="me2 ${my.has(p.id)?'on':''}" data-id="${p.id}" type="button">나도 그래요 ${haeLikes[p.id]||''}</button></div></li>`).join(''):'<li class="empty">아직 내려놓은 근심이 없습니다. 첫 상소를 올려 주세요.</li>';
- $('hae-more').hidden=haePosts.length<=HAE.shown}
-$('hae-more').addEventListener('click',()=>{HAE.shown+=12;haeRender()});
-$('posts').addEventListener('click',async e=>{const b=e.target.closest('.me2');if(!b)return;const id=b.dataset.id,my=LS.get('hae-mylikes',[]);
- if(my.includes(id))return;my.push(id);LS.set('hae-mylikes',my);haeLikes[id]=(haeLikes[id]||0)+1;haeRender();
- const fd=new FormData();fd.append(E_MSG,`[해우소+${id}]`);fd.append(E_NAME,'해우소');try{await fetch(FORM,{method:'POST',mode:'no-cors',body:fd})}catch(_){}});
-$('hae-text').addEventListener('input',e=>{$('hae-count').textContent=`${e.target.value.length} / 500`});
-$('hae-form').addEventListener('submit',async e=>{e.preventDefault();const raw=$('hae-text').value.trim(),hn=$('hae-note');
- if(raw.length<5){hn.className='note';hn.textContent='조금만 더 적어 주세요.';return}
- const {t,n}=HAE.mask(raw),id=HAE.id(),b=e.submitter||$('hae-form').querySelector('button');b.disabled=true;
- const fd=new FormData();fd.append(E_MSG,`[해우소 ${id}] ${t}`);fd.append(E_NAME,'해우소');
- try{await fetch(FORM,{method:'POST',mode:'no-cors',body:fd})}catch(_){b.disabled=false;hn.className='note';hn.textContent='보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.';return}
- const pe=HAE.pend();pe.push({id,text:t,t:Date.now()});LS.set('hae-pend',pe);haePosts.unshift({id,t,d:'방금'});haeRender();
- $('hae-text').value='';$('hae-count').textContent='0 / 500';b.disabled=false;
- hn.className='note ok';hn.textContent=n?`내려놓았습니다. 알아볼 만한 말이나 거친 말 ${n}곳은 ○○로 가렸습니다.`:'내려놓았습니다.';
- $('comfort-t').textContent=HAE.lines[Math.floor(Math.random()*HAE.lines.length)];$('comfort').classList.add('on')});
 
 /* ---------- 교지 그림 ---------- */
 const HN='〇一二三四五六七八九';
@@ -431,7 +343,6 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 /* ---------- 시작 ---------- */
 let booted=false;
 function boot(){if(booted)return;booted=true;
- {const im=new Image();im.onload=()=>{$('mini').innerHTML='';$('mini').appendChild(im)};im.alt='';im.src='king.png'}
  const nk=LS.get('biwon-nick','');if(nk){$('nick').value=nk;$('hello').innerHTML=`<b>어서 오시오, ${esc(nk)} 선생.</b> 다시 비원을 찾아 주셨구려. 라방에서 받은 이번 주 암호를 넣으면 한 단계 더 오릅니다.`}
  rebuild();load();setInterval(()=>{if(!document.hidden)load()},60000)}
 if(document.body.classList.contains('in'))boot();
