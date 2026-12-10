@@ -11,7 +11,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"Gowun Batang
 h1{font-weight:400;font-size:30px;margin:0 0 4px;letter-spacing:.06em}
 .sub{color:#6b5a42;margin:0 0 18px}
 .frame{background:#3a2a1c;padding:12px;border-radius:3px;box-shadow:0 8px 24px rgba(0,0,0,.18),inset 0 0 0 2px #6b4a2c}
-.screen{position:relative;aspect-ratio:16/10;background:var(--ink);overflow:hidden}
+.screen{cursor:pointer;position:relative;aspect-ratio:16/10;background:var(--ink);overflow:hidden}
 @media(max-width:560px){.screen{aspect-ratio:4/5}}
 .chatlog{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:40px 18px 16px;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
 .c{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;animation:cin .35s ease-out}
@@ -47,7 +47,7 @@ h2 small{font-size:13px;color:#8a7658;margin-left:8px}
 <p class="sub">12월 10일 · 첫 라방, 귀빈각의 문을 열다 <span style="color:#8a7658">(앞 10분)</span></p>
 <div class="frame">
  <div class="screen"><div class="head"><span><b>●</b> 12월 10일 라방 채팅</span><span>이름은 가렸습니다</span></div>
-  <div class="chatlog" id="log"><div class="wait"><div><b>▶ 재생을 눌러 주세요</b>그날 채팅이 시간에 맞춰 이 자리에 흐릅니다.</div></div></div></div>
+  <div class="chatlog" id="log"><div class="wait"><div><b>▶ 화면을 누르면 시작합니다</b>그날 채팅이 목소리에 맞춰 이 자리에 흐릅니다.</div></div></div></div>
  <div class="ctrl"><div class="yt"><div id="yt"></div></div><button class="pl" id="pl" aria-label="재생">▶</button><input id="sk" type="range" min="0" max="1400" value="748" step="1"><span class="t"><span id="tm">0:00</span> / <span id="dur">22:28</span></span><div class="hint"><div class="nudge">채팅 맞추기: <button data-n="-10">-10초</button><button data-n="-1">-1초</button><b id="off">0초</b><button data-n="1">+1초</button><button data-n="10">+10초</button></div></div></div>
 </div>
 <h2>차례 <small>누르면 그 대목으로</small></h2>
@@ -75,7 +75,7 @@ function draw(){const n=CHAT.findIndex(c=>c[0]>t);const k=n<0?CHAT.length:n;$('t
 const showOff=()=>{$('off').textContent=(OFF>0?'+':'')+OFF+'초'};showOff();document.querySelector('.nudge').onclick=e=>{const b=e.target.closest('button');if(!b)return;OFF+=+b.dataset.n;shown=-2;showOff()};
 window.onYouTubeIframeAPIReady=()=>{P=new YT.Player('yt',{videoId:'eP4cyPicErs',playerVars:{playsinline:1,rel:0,start:BASE},events:{onReady:()=>{const d=P.getDuration();if(d>0){$('sk').max=d|0;$('dur').textContent=fmt(d)}},onStateChange:e=>{playing=e.data===1;$('pl').textContent=playing?'❚❚':'▶';const d=P.getDuration&&P.getDuration();if(d>0){$('sk').max=d|0;$('dur').textContent=fmt(d)}}}})};
 const tg=document.createElement('script');tg.src='https://www.youtube.com/iframe_api';document.head.appendChild(tg);
-$('pl').onclick=()=>{if(!P||!P.playVideo)return;playing?P.pauseVideo():P.playVideo()};
+const tog=()=>{if(!P||!P.playVideo)return;playing?P.pauseVideo():P.playVideo()};$('pl').onclick=tog;document.querySelector('.screen').onclick=tog;
 $('sk').oninput=()=>{dragging=true;$('tm').textContent=fmt($('sk').value-OFF)};$('sk').onchange=()=>{dragging=false;shown=-2;if(P&&P.seekTo)P.seekTo(+$('sk').value,true)};
 setInterval(()=>{if(P&&P.getCurrentTime){t=(P.getCurrentTime()||0)-OFF;draw()}},300);
 const go=s=>{t=s;shown=-2;if(P&&P.seekTo){P.seekTo(s+OFF,true);P.playVideo()}$('log').scrollIntoView({behavior:'smooth',block:'center'})};
