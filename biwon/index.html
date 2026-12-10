@@ -290,7 +290,10 @@ const todayNum=()=>{const d=kst();return Date.UTC(d.getUTCFullYear(),d.getUTCMon
 const started=i=>todayNum()>=dayNum(WEEKS[i][0])-3;           // 그 주 월요일부터
 const open=i=>Math.abs(todayNum()-dayNum(WEEKS[i][0]))<=3;     // 월~일
 async function hash(code){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('biwon|'+normCode(code)));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
-async function findWeek(code){const h=await hash(code);return WEEKS.findIndex(w=>w[1]===h)}
+async function findWeek(code){const h=await hash(code);const i=WEEKS.findIndex(w=>w[1]===h);if(i>=0)return i;
+ /* 12/10 첫 라방: 입구 암호(한뒤평남)를 품계 칸에 넣어도 1회로 인정 */
+ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pod|'+normCode(code))),ph=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24);
+ return ph===POD_HASH&&open(0)?0:-1}
 
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
 /* 이 기기에서 받은 기록(시트 반영 전에도 보이게) */
