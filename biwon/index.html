@@ -152,6 +152,14 @@ footer{padding:30px 0 50px;text-align:center;color:var(--soft);font-size:14px}
 .quotes li{background:var(--paper);border-left:3px solid var(--seal);padding:8px 14px;border-radius:0 6px 6px 0}
 .quotes li small{color:var(--soft);margin-left:6px}
 .chap-more{all:unset;cursor:pointer;display:block;margin:-10px 0 18px;padding:8px 4px;color:var(--seal);font-size:15px}
+.rev-form{display:grid;grid-template-columns:1fr 110px auto;gap:8px}
+.rev-form input{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:#fffdf7;min-width:0}
+.rev-form button{font:inherit;background:var(--seal);color:#fff;border:0;border-radius:6px;padding:0 16px;cursor:pointer}
+@media(max-width:560px){.rev-form{grid-template-columns:1fr auto}.rev-form #rev-msg{grid-column:1/-1}}
+.rev-note{font-size:13px;color:var(--soft);margin:6px 0 10px}
+.rev-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rev-list li{padding:9px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.rev-list li small{color:var(--soft);margin-left:8px;font-size:13px}
 .pod-empty{color:var(--soft);font-size:15px}
 /* 교지 창 */
 dialog{border:0;padding:0;background:transparent;max-width:min(94vw,520px);width:100%}
@@ -222,6 +230,13 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
  <h3 class="ep-title" id="ep-title"></h3>
  <p class="ep-date" id="ep-date"></p>
  <div id="ep-body"></div>
+ <div class="rev" id="rev" hidden>
+  <div class="pod-h">한 줄 평</div>
+  <form id="rev-form" class="rev-form" autocomplete="off"><input id="rev-msg" maxlength="80" placeholder="이 라방, 한 줄로 남겨 주세요" required><input id="rev-nick" maxlength="20" placeholder="호" required><button type="submit">남기기</button></form>
+  <p class="rev-note" id="rev-note">귀빈각 안에서만 보입니다.</p>
+  <ul class="rev-list" id="rev-list"></ul>
+  <button type="button" class="chap-more" id="rev-more" hidden></button>
+ </div>
  </div>
 </section>
 
@@ -332,8 +347,16 @@ function build(rows,iM,iN,iH){const map=new Map();
  const base=1e9;mine().forEach(x=>{if(!x.d)addRec(map,x.n,x.w,base+x.t)});
  map.forEach(p=>{p.ev.sort((a,b)=>a[0]-b[0]);let w=0,d=0;p.reach=[];p.ev.forEach(([pos,k])=>{k==='w'?w++:d++;const pts=Math.min(R.length,w*LIVE_STEP);while(p.reach.length<pts)p.reach.push(pos)})});
  return map}
-let sheetRows=null,cols=null;
-function rebuild(){roster=sheetRows?build(sheetRows,...cols):build([],0,1,-1);render()}
+let sheetRows=null,cols=null,revAll=false;
+const revKey=e=>'귀빈평'+e.date.slice(5).replace('-','');
+function renderRev(){const e=EPISODES[curEp];if(!e||!ytId(e.yt)){$('rev').hidden=true;return}$('rev').hidden=false;
+ const tag='['+revKey(e)+']',out=[];
+ if(sheetRows){const [iM,iN,iH]=cols;sheetRows.forEach(r=>{if(iH>=0&&(r[iH]||'').trim())return;const v=(r[iM]||'').trim();if(v.startsWith(tag))out.push([v.slice(tag.length).trim(),r[iN]||''])})}
+ const seen=new Set(out.map(x=>x[0]+'|'+x[1]));LS.get('biwon-rev',[]).forEach(x=>{if(x.k===tag&&!seen.has(x.m+'|'+x.n))out.push([x.m,x.n])});
+ out.reverse();const show=revAll?out:out.slice(0,6);
+ $('rev-list').innerHTML=show.map(x=>`<li>${esc(x[0])}<small>${esc(x[1])}</small></li>`).join('')||'<li class="pod-empty">첫 한 줄을 남겨 주세요.</li>';
+ $('rev-more').hidden=revAll||out.length<=6;$('rev-more').textContent=`${out.length-6}개 더 보기 ▾`}
+function rebuild(){roster=sheetRows?build(sheetRows,...cols):build([],0,1,-1);render();renderRev()}
 function load(){return fetch(SHEET+'&t='+Date.now()).then(r=>r.ok?r.text():'').then(t=>{
  if(!t||t.trim().startsWith('<'))throw 0;const [h,...rows]=csv(t);
  const iM=h.findIndex(x=>x.includes('한 줄')),iN=h.findIndex(x=>x.includes('이름')),iH=h.findIndex(x=>x.includes('숨김'));if(iM<0||iN<0)throw 0;
@@ -421,7 +444,7 @@ let ytPlayer=null,ytReady=null,curEp=0;
 function ytApi(){if(ytReady)return ytReady;ytReady=new Promise(res=>{window.onYouTubeIframeAPIReady=res;const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)});return ytReady}
 async function showEp(i){curEp=i;const e=EPISODES[i],id=ytId(e.yt),[y,m,d]=e.date.split('-');
  $('eps').innerHTML=EPISODES.length>1?EPISODES.map((x,j)=>{const[,mm,dd]=x.date.split('-');return `<button type="button" data-i="${j}" class="${j===i?'on':''}">${+mm}월 ${+dd}일</button>`}).join(''):'';
- $('ep-label').textContent=`${+m}월 ${+d}일 라방`;$('ep-title').textContent=e.title;$('ep-date').textContent=`${y}년 ${+m}월 ${+d}일 목요일 저녁`;
+ revAll=false;renderRev();if(!$('rev-nick').value)$('rev-nick').value=LS.get('biwon-nick','');$('ep-label').textContent=`${+m}월 ${+d}일 라방`;$('ep-title').textContent=e.title;$('ep-date').textContent=`${y}년 ${+m}월 ${+d}일 목요일 저녁`;
  if(ytPlayer){try{ytPlayer.destroy()}catch(_){}ytPlayer=null}
  $('bar').hidden=!id;
  chatShown=-1;$('screen').innerHTML=id?`<div class="chathead"><span><b>●</b> ${+m}월 ${+d}일 라방 채팅</span><span id="ctime">이름은 가렸습니다</span></div><div class="chatlog" id="chatlog"><div class="wait" style="position:static;margin:auto"><div><b>▶ 화면을 누르면 시작합니다</b>그날 채팅이 목소리에 맞춰 이 자리에 흐릅니다.</div></div></div>`:`<div class="wait"><div><b>곧 걸립니다</b>${+m}월 ${+d}일 라방이 끝나면 이 액자에 걸어 두겠습니다.</div></div>`;
@@ -449,6 +472,12 @@ function chatTick(){if(!ytPlayer||!ytPlayer.getCurrentTime||!$('chatlog'))return
  const box=$('chatlog');if(from===chatShown&&chatShown>0)box.insertAdjacentHTML('beforeend',html);else box.innerHTML=html||'<div class="wait" style="position:static;margin:auto"><div>아직 채팅이 없습니다.</div></div>';
  while(box.children.length>40)box.firstChild.remove();chatShown=n}
 setInterval(chatTick,400);
+$('rev-more').addEventListener('click',()=>{revAll=true;renderRev()});
+$('rev-form').addEventListener('submit',async ev=>{ev.preventDefault();const e=EPISODES[curEp],m=$('rev-msg').value.trim().replace(/\s+/g,' '),n=$('rev-nick').value.trim(),btn=ev.target.querySelector('button');if(!m||!n)return;
+ const tag='['+revKey(e)+']';btn.disabled=true;const fd=new FormData();fd.append(E_MSG,tag+' '+m);fd.append(E_NAME,n);
+ try{await fetch(FORM,{method:'POST',mode:'no-cors',body:fd})}catch(_){btn.disabled=false;$('rev-note').textContent='보내지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요.';return}
+ const a=LS.get('biwon-rev',[]);a.push({k:tag,m,n,t:Date.now()});LS.set('biwon-rev',a.slice(-30));LS.set('biwon-nick',n);
+ $('rev-msg').value='';btn.disabled=false;$('rev-note').textContent='남겼습니다. 고맙습니다.';renderRev()});
 $('pl').addEventListener('click',podToggle);$('screen').addEventListener('click',podToggle);
 $('sk').addEventListener('input',()=>{podDrag=true;$('tm').textContent=fmt(+$('sk').value)});
 $('sk').addEventListener('change',()=>{podDrag=false;chatShown=-2;if(ytPlayer&&ytPlayer.seekTo){ytPlayer.seekTo(+$('sk').value,true);ytPlayer.playVideo()}});
