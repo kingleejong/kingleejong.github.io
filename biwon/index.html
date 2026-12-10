@@ -129,11 +129,13 @@ footer{padding:30px 0 50px;text-align:center;color:var(--soft);font-size:14px}
 .chathead{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;padding:8px 14px;font-size:12px;color:#9c8f74;background:linear-gradient(#1c1a17,transparent);font-family:"Song Myung",serif;letter-spacing:.08em}
 .chathead b{color:#e06a52;font-weight:400}
 .bar{display:flex;gap:14px;align-items:center;margin-top:12px;flex-wrap:wrap}
-.bar .yt{width:200px;height:113px;flex:none;background:#000;border:1px solid #3a2a1c}
-.bar .yt iframe{width:100%;height:100%;border:0;display:block}
-.bar .hint{font-size:14px;color:#5b4a35;flex:1 1 160px;padding-right:48px}
-.bar .hint b{font-family:"Song Myung",serif;font-weight:400;font-size:17px;color:var(--ink);display:block}
-@media(max-width:560px){.bar .yt{width:100%;height:auto;aspect-ratio:16/9}}
+.yt{position:fixed;left:0;bottom:0;width:200px;height:200px;opacity:0;pointer-events:none;z-index:-1}
+.yt iframe{width:100%;height:100%;border:0}
+.screen{cursor:pointer}
+.bar .pl{background:var(--seal);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:17px;cursor:pointer;flex:none}
+.bar input[type=range]{flex:1;min-width:120px;accent-color:var(--seal)}
+.bar .t{font-variant-numeric:tabular-nums;font-size:14px;color:#5b4a35;padding-right:48px}
+.bar .t b{color:var(--seal);font-weight:400}
 .screen .wait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#d9c99f;padding:20px}
 .screen .wait b{display:block;font-family:"Song Myung",serif;font-weight:400;font-size:clamp(22px,4vw,30px);color:#efe5cf;margin-bottom:6px}
 .frame .seal2{position:absolute;right:8px;bottom:8px;width:44px;height:44px;display:grid;place-items:center;background:var(--seal);color:#fff4e6;font-family:"Song Myung",serif;font-size:14px;line-height:1.05;text-align:center;box-shadow:inset 0 0 0 2px #fff4e6;transform:rotate(4deg);opacity:.92}
@@ -149,6 +151,7 @@ footer{padding:30px 0 50px;text-align:center;color:var(--soft);font-size:14px}
 .quotes{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .quotes li{background:var(--paper);border-left:3px solid var(--seal);padding:8px 14px;border-radius:0 6px 6px 0}
 .quotes li small{color:var(--soft);margin-left:6px}
+.chap-more{all:unset;cursor:pointer;display:block;margin:-10px 0 18px;padding:8px 4px;color:var(--seal);font-size:15px}
 .pod-empty{color:var(--soft);font-size:15px}
 /* 교지 창 */
 dialog{border:0;padding:0;background:transparent;max-width:min(94vw,520px);width:100%}
@@ -208,12 +211,13 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
 <section id="pod">
  <div class="kicker">再 聽</div>
  <h2>라방 다시 듣기</h2>
- <p class="lede">목요일 라방을 다시 듣는 곳입니다. 소리와 함께 그날 채팅이 시간에 맞춰 다시 흐르고, 차례를 누르면 그 대목부터 나옵니다.</p>
+ <p class="lede">목요일 라방을 다시 듣는 곳입니다. 검은 화면을 누르면 그날 목소리가 나오고, 채팅도 시간에 맞춰 다시 흐릅니다. 이름은 모두 가렸습니다. 차례를 누르면 그 대목부터 나옵니다.</p>
  <div id="podbox">
  <div class="eps" id="eps"></div>
  <div class="frame"><div class="label" id="ep-label">이종대왕 라방</div>
   <div class="screen" id="screen"></div>
-  <div class="bar" id="bar" hidden><div class="yt"><div id="yt"></div></div><div class="hint"><b>소리로 듣는 라방</b>재생을 누르면 그날 채팅이 시간에 맞춰 위 화면에 흐릅니다. 이름은 가렸습니다.</div></div>
+  <div class="yt" id="ytbox"><div id="yt"></div></div>
+  <div class="bar" id="bar" hidden><button type="button" class="pl" id="pl" aria-label="재생">▶</button><input id="sk" type="range" min="0" max="18000" value="0" aria-label="재생 위치"><span class="t"><b id="tm">0:00</b> / <span id="dur">-</span></span></div>
   <div class="seal2">大王</div></div>
  <h3 class="ep-title" id="ep-title"></h3>
  <p class="ep-date" id="ep-date"></p>
@@ -407,9 +411,9 @@ $('rise-form').addEventListener('submit',async e=>{e.preventDefault();
 $('me-gyoji').addEventListener('click',()=>{const p=roster.get(keyNick(LS.get('biwon-nick','')));if(p)showGyoji(p.name,rankOf(p),false)});
 
 
-/* ---------- 라방 다시 듣기: chat = [[녹음 시작부터 초, 사람 번호, '채팅'],...] 이름은 넣지 않음. 회차를 위에 추가. yt = 유튜브 주소(일부 공개), chapters = [['0:00','제목'],...], quotes = 명언, fun = 웃긴 순간 ---------- */
+/* ---------- 라방 다시 듣기: start = 처음 재생할 초, chatUrl = 채팅 파일(같은 폴더), chat = [[유튜브 시각(초), 사람 번호, '채팅'],...] 이름은 넣지 않음. 회차를 위에 추가. yt = 유튜브 주소(일부 공개), chapters = [['0:00','제목'],...], quotes = 명언, fun = 웃긴 순간 ---------- */
 const EPISODES=[
- {date:'2026-12-10',title:'첫 라방, 귀빈각의 문을 열다',yt:'',chapters:[],quotes:[],fun:[],chat:[]}
+ {date:'2026-12-10',title:'첫 라방, 귀빈각의 문을 열다',yt:'https://youtu.be/eP4cyPicErs',start:748,chatUrl:'ep1-chat.json',chapters:[["12:28", "여는 인사, \"목소리 들리시나요?\""], ["14:28", "오늘의 그림 제목 맞히기: 100일의 거짓말"], ["15:03", "AI에 채찍질해 뽑은 그림, 갑자기 납량특집"], ["16:43", "\"오늘 중요한 거 있어요\" 예고"], ["18:23", "산타 카리나 소동"], ["19:38", "아이돌 하면 신화?"], ["31:40", "내년 학년 쓰기, 기피 학년도 괜찮다"], ["39:00", "결석·지각 연락과 나이스"], ["54:00", "하이톡 닫기"], ["59:00", "고고전진 묻고 답하기"], ["1:10:45", "고고전진 \"너너너너너\""], ["1:28:10", "점수가 아니라 아이들을 봐라"], ["1:39:30", "AI(클로드)로 문제 만들기"], ["1:46:00", "카리나 말고 채리나"], ["1:46:40", "셀프 스피드 퀴즈"], ["2:09:30", "후기왕 시상"], ["2:21:30", "학부모 연락과 사건반장"], ["2:30:20", "쉬는 시간 뺏기"], ["2:37:50", "수업 중 이름 부르기, 포켓몬 카드"], ["2:43:40", "연필 다툼과 솔로몬의 판결"], ["3:00:00", "교실의 주도권"], ["3:16:30", "학부모 요구에 답하는 법, 질문 읽기"], ["3:21:00", "학폭과 알림장"], ["3:33:30", "모자 쓰는 아이"], ["3:38:30", "위생 지도"], ["3:41:40", "용기 있게 인정하기"], ["3:49:45", "이종실록 첫 공개"], ["3:55:10", "귀빈각 첫 공개"], ["4:05:30", "질의 실록 둘러보기"], ["4:15:30", "톡방 이야기와 소감"], ["4:50:00", "마무리 인사"]],quotes:[["1:28:37", "점수가 아니라 애들을 봐라"], ["1:43:06", "AI는 배우는 것이 아니라 내가 상상한 만큼 쓰는 것이다"], ["3:25:51", "처음부터 어떻게 잘하겠어, 실수하면서 넓히는 거지"], ["3:44:20", "틀린 걸 부끄러워하지 않아"]],fun:[["15:03", "채찍질 끝에 뽑은 그림이 갑자기 호러물로"], ["18:23", "산타 카리나를 모르는 대왕님, 아이돌은 신화에서 멈춤"], ["1:46:00", "카리나를 또 채리나라고 부른 대왕님"], ["2:29:00", "\"조퇴써\"를 모르는 대왕님, 채팅창 웃음바다"], ["3:17:20", "\"와, 내 이름 불렸다!\" 질문 읽어 줄 때마다 터진 환호"]],chat:[]}
 ];
 const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:''};
 const toSec=t=>String(t).split(':').reduce((a,b)=>a*60+(+b||0),0);
@@ -419,29 +423,37 @@ async function showEp(i){curEp=i;const e=EPISODES[i],id=ytId(e.yt),[y,m,d]=e.dat
  $('eps').innerHTML=EPISODES.length>1?EPISODES.map((x,j)=>{const[,mm,dd]=x.date.split('-');return `<button type="button" data-i="${j}" class="${j===i?'on':''}">${+mm}월 ${+dd}일</button>`}).join(''):'';
  $('ep-label').textContent=`${+m}월 ${+d}일 라방`;$('ep-title').textContent=e.title;$('ep-date').textContent=`${y}년 ${+m}월 ${+d}일 목요일 저녁`;
  if(ytPlayer){try{ytPlayer.destroy()}catch(_){}ytPlayer=null}
- $('bar').hidden=!id;if(id&&!$('yt'))$('bar').querySelector('.yt').innerHTML='<div id="yt"></div>';
- chatShown=-1;$('screen').innerHTML=id?`<div class="chathead"><span><b>●</b> ${+m}월 ${+d}일 라방 채팅</span><span id="ctime">0:00</span></div><div class="chatlog" id="chatlog"><div class="wait" style="position:static;margin:auto"><div><b>▶ 재생을 눌러 주세요</b>그날의 채팅이 소리에 맞춰 이 자리에 흐릅니다.</div></div></div>`:`<div class="wait"><div><b>곧 걸립니다</b>${+m}월 ${+d}일 라방이 끝나면 이 액자에 걸어 두겠습니다.</div></div>`;
+ $('bar').hidden=!id;
+ chatShown=-1;$('screen').innerHTML=id?`<div class="chathead"><span><b>●</b> ${+m}월 ${+d}일 라방 채팅</span><span id="ctime">이름은 가렸습니다</span></div><div class="chatlog" id="chatlog"><div class="wait" style="position:static;margin:auto"><div><b>▶ 화면을 누르면 시작합니다</b>그날 채팅이 목소리에 맞춰 이 자리에 흐릅니다.</div></div></div>`:`<div class="wait"><div><b>곧 걸립니다</b>${+m}월 ${+d}일 라방이 끝나면 이 액자에 걸어 두겠습니다.</div></div>`;
  const li=a=>a.map(x=>`<li>${esc(Array.isArray(x)?x[1]:x)}${Array.isArray(x)&&x[0]?`<small>${esc(x[0])}</small>`:''}</li>`).join('');
- $('ep-body').innerHTML=(e.chapters.length?`<div class="pod-h">차례</div><ul class="chap">${e.chapters.map(c=>`<li><button type="button" data-t="${toSec(c[0])}"><span class="ts">${esc(c[0])}</span><span>${esc(c[1])}</span></button></li>`).join('')}</ul>`:'')
+ $('ep-body').innerHTML=(e.chapters.length?`<div class="pod-h">차례</div><ul class="chap">${e.chapters.map((c,j)=>`<li${j>=8?' class="more" hidden':''}><button type="button" data-t="${toSec(c[0])}"><span class="ts">${esc(c[0])}</span><span>${esc(c[1])}</span></button></li>`).join('')}</ul>${e.chapters.length>8?`<button type="button" class="chap-more" id="chap-more">차례 ${e.chapters.length-8}개 더 보기 ▾</button>`:''}`:'')
   +(e.quotes.length?`<div class="pod-h">오늘의 어록</div><ul class="quotes">${li(e.quotes)}</ul>`:'')
   +(e.fun.length?`<div class="pod-h">웃음 실록</div><ul class="quotes">${li(e.fun)}</ul>`:'')
   +(!id?'<p class="pod-empty">차례와 오늘의 어록, 웃음 실록도 라방 뒤에 함께 올라옵니다.</p>':'');
- if(id){await ytApi();ytPlayer=new YT.Player('yt',{videoId:id,playerVars:{rel:0,modestbranding:1,playsinline:1}})}}
+ if(e.chatUrl&&!e.chat.length)fetch(e.chatUrl).then(r=>r.ok?r.json():[]).then(c=>{e.chat=c;chatShown=-2}).catch(()=>{});
+ $('sk').value=e.start||0;$('tm').textContent=fmt(e.start||0);$('dur').textContent='-';$('pl').textContent='▶';
+ if(id){if(!$('yt'))$('ytbox').innerHTML='<div id="yt"></div>';await ytApi();ytPlayer=new YT.Player('yt',{videoId:id,playerVars:{rel:0,playsinline:1,start:e.start||0},events:{onReady:podDur,onStateChange:ev=>{podPlaying=ev.data===1;$('pl').textContent=podPlaying?'❚❚':'▶';podDur()}}})}}
+let podPlaying=false,podDrag=false;
+function podDur(){const d=ytPlayer&&ytPlayer.getDuration?ytPlayer.getDuration():0;if(d>0){$('sk').max=d|0;$('dur').textContent=fmt(d)}}
+function podToggle(){if(!ytPlayer||!ytPlayer.playVideo)return;podPlaying?ytPlayer.pauseVideo():ytPlayer.playVideo()}
 /* 귀빈각 문 암호(고정): 확인값 = sha256("pod|"+암호) 앞 24자 */
 
 /* 채팅 다시보기: 재생 시간에 맞춰 그 시각까지의 채팅을 보여 줌 */
 let chatShown=-1;const PAL=['#e0b25a','#9fc3a0','#d98c7a','#a7b6e0','#d6c38f','#c9a2d1','#8fcac8','#e3a56b'];
 const fmt=t=>{t=Math.max(0,t|0);const h=t/3600|0,mm=(t%3600)/60|0,ss=t%60;return (h?h+':'+String(mm).padStart(2,'0'):mm)+':'+String(ss).padStart(2,'0')};
 function chatTick(){if(!ytPlayer||!ytPlayer.getCurrentTime||!$('chatlog'))return;const t=ytPlayer.getCurrentTime(),ch=EPISODES[curEp].chat||[];
- $('ctime').textContent=fmt(t);let n=0;while(n<ch.length&&ch[n][0]<=t)n++;
+ if(!podDrag){$('tm').textContent=fmt(t);$('sk').value=t|0}let lo=0,hi=ch.length;while(lo<hi){const md=(lo+hi)>>1;if(ch[md][0]<=t)lo=md+1;else hi=md}const n=lo;
  if(n===chatShown)return;const st=ytPlayer.getPlayerState?ytPlayer.getPlayerState():-1;if(n===0&&chatShown===-1&&st!==1)return;
  const from=n>chatShown&&chatShown>0&&n-chatShown<6?chatShown:Math.max(0,n-30);
  const html=ch.slice(from,n).map(c=>`<div class="c"><i style="background:${PAL[c[1]%PAL.length]}">${'甲乙丙丁戊己庚辛壬癸'[c[1]%10]}</i><span><small>익명 선생 · ${fmt(c[0])}</small>${esc(c[2])}</span></div>`).join('');
  const box=$('chatlog');if(from===chatShown&&chatShown>0)box.insertAdjacentHTML('beforeend',html);else box.innerHTML=html||'<div class="wait" style="position:static;margin:auto"><div>아직 채팅이 없습니다.</div></div>';
  while(box.children.length>40)box.firstChild.remove();chatShown=n}
 setInterval(chatTick,400);
+$('pl').addEventListener('click',podToggle);$('screen').addEventListener('click',podToggle);
+$('sk').addEventListener('input',()=>{podDrag=true;$('tm').textContent=fmt(+$('sk').value)});
+$('sk').addEventListener('change',()=>{podDrag=false;chatShown=-2;if(ytPlayer&&ytPlayer.seekTo){ytPlayer.seekTo(+$('sk').value,true);ytPlayer.playVideo()}});
 $('eps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showEp(+b.dataset.i)});
-$('ep-body').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b||!ytPlayer||!ytPlayer.seekTo)return;ytPlayer.seekTo(+b.dataset.t,true);ytPlayer.playVideo();chatShown=-2;$('screen').scrollIntoView({behavior:'smooth',block:'center'})});
+$('ep-body').addEventListener('click',e=>{if(e.target.id==='chap-more'){$('ep-body').querySelectorAll('.chap .more').forEach(x=>x.hidden=false);e.target.remove();return}const b=e.target.closest('button[data-t]');if(!b||!ytPlayer||!ytPlayer.seekTo)return;ytPlayer.seekTo(+b.dataset.t,true);ytPlayer.playVideo();chatShown=-2;$('screen').scrollIntoView({behavior:'smooth',block:'center'})});
 
 /* ---------- 교지 그림 ---------- */
 const HN='〇一二三四五六七八九';
