@@ -24,7 +24,7 @@ h1{font-weight:400;font-size:30px;margin:0 0 4px;letter-spacing:.06em}
 .wait{margin:auto;text-align:center;color:#cbbf9f}
 .wait b{display:block;font-size:20px;color:#efe5cf;font-weight:400;margin-bottom:4px}
 .ctrl{display:flex;gap:12px;align-items:center;margin-top:12px}
-.yt{width:220px;height:124px;flex:none;background:#000}.yt iframe{width:100%;height:100%;border:0;display:block}.hint{color:#cbbf9f;font-size:14px}.hint b{display:block;color:#efe5cf;font-size:17px;font-weight:400}#tm{color:#e06a52}@media(max-width:560px){.ctrl{flex-wrap:wrap}.yt{width:100%;height:auto;aspect-ratio:16/9}}
+.yt{width:220px;height:124px;flex:none;background:#000}.yt iframe{width:100%;height:100%;border:0;display:block}.hint{color:#cbbf9f;font-size:14px}.hint b{display:block;color:#efe5cf;font-size:17px;font-weight:400}#tm{color:#e06a52}.nudge{margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.nudge button{background:#2c2822;color:#efe5cf;border:1px solid #6b4a2c;border-radius:4px;padding:3px 8px;font:inherit;font-size:13px;cursor:pointer}.nudge b{color:#efe5cf;font-weight:400;min-width:48px;text-align:center}@media(max-width:560px){.ctrl{flex-wrap:wrap}.yt{width:100%;height:auto;aspect-ratio:16/9}}
 .ctrl button{background:var(--red);color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:18px;cursor:pointer;flex:none}
 .ctrl input{flex:1;accent-color:var(--red)}
 .ctrl .t{font-variant-numeric:tabular-nums;color:#efe5cf;font-size:14px;min-width:88px;text-align:right}
@@ -48,7 +48,7 @@ h2 small{font-size:13px;color:#8a7658;margin-left:8px}
 <div class="frame">
  <div class="screen"><div class="head"><span><b>●</b> 12월 10일 라방 채팅</span><span>이름은 가렸습니다</span></div>
   <div class="chatlog" id="log"><div class="wait"><div><b>▶ 재생을 눌러 주세요</b>그날 채팅이 시간에 맞춰 이 자리에 흐릅니다.</div></div></div></div>
- <div class="ctrl"><div class="yt"><div id="yt"></div></div><div class="hint"><b>소리로 듣는 라방</b>재생을 누르면 그날 채팅이 시간에 맞춰 위 화면에 흐릅니다. <span id="tm">0:00</span></div></div>
+ <div class="ctrl"><div class="yt"><div id="yt"></div></div><div class="hint"><b>소리로 듣는 라방</b>재생을 누르면 그날 채팅이 시간에 맞춰 위 화면에 흐릅니다. 채팅이 늦으면 −, 빠르면 +를 눌러 맞춰 보세요. <span id="tm">0:00</span><div class="nudge">채팅 맞추기: <button data-n="-10">-10초</button><button data-n="-1">-1초</button><b id="off">0초</b><button data-n="1">+1초</button><button data-n="10">+10초</button></div></div></div>
 </div>
 <h2>차례 <small>누르면 그 대목으로</small></h2>
 <ul class="chap" id="chap"></ul>
@@ -64,17 +64,18 @@ const FUN=[[155,'채찍질 끝에 나온 그림','"저 하나를 뽑기 위해 �
 const PAL=['#e0b25a','#9fc3a0','#d98c7a','#a7b6e0','#d6c38f','#c9a2d1','#8fcac8','#e3a56b'],G='甲乙丙丁戊己庚辛壬癸';
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=t=>{t=Math.max(0,t|0);return (t/60|0)+':'+String(t%60).padStart(2,'0')};
-let t=0,playing=false,shown=-1,P=null;
+let t=0,playing=false,shown=-1,P=null,OFF=+(new URLSearchParams(location.search).get('d')||0);
 function draw(){const n=CHAT.findIndex(c=>c[0]>t);const k=n<0?CHAT.length:n;$('tm').textContent=fmt(t);
  let cur=0;CHAP.forEach((c,i)=>{if(c[0]<=t)cur=i});document.querySelectorAll('.chap li').forEach((li,i)=>li.classList.toggle('on',i===cur&&(playing||t>0)));
  if(k===shown||(!playing&&shown<0))return;const log=$('log');const row=c=>`<div class="c"><i style="background:${PAL[c[1]%8]}">${G[c[1]%10]}</i><span><small>익명 선생 · ${fmt(c[0])}</small>${esc(c[2])}</span></div>`;
  if(shown>=0&&k>shown&&k-shown<8)log.insertAdjacentHTML('beforeend',CHAT.slice(shown,k).map(row).join(''));
  else log.innerHTML=CHAT.slice(Math.max(0,k-30),k).map(row).join('')||'<div class="wait"><div>아직 채팅이 없습니다.</div></div>';
  while(log.children.length>40)log.firstChild.remove();shown=k}
+const showOff=()=>{$('off').textContent=(OFF>0?'+':'')+OFF+'초'};showOff();document.querySelector('.nudge').onclick=e=>{const b=e.target.closest('button');if(!b)return;OFF+=+b.dataset.n;shown=-2;showOff()};
 window.onYouTubeIframeAPIReady=()=>{P=new YT.Player('yt',{videoId:'eP4cyPicErs',playerVars:{playsinline:1,rel:0},events:{onStateChange:e=>{playing=e.data===1}}})};
 const tg=document.createElement('script');tg.src='https://www.youtube.com/iframe_api';document.head.appendChild(tg);
-setInterval(()=>{if(P&&P.getCurrentTime){t=P.getCurrentTime()||0;draw()}},300);
-const go=s=>{t=s;shown=-2;if(P&&P.seekTo){P.seekTo(s,true);P.playVideo()}$('log').scrollIntoView({behavior:'smooth',block:'center'})};
+setInterval(()=>{if(P&&P.getCurrentTime){t=(P.getCurrentTime()||0)-OFF;draw()}},300);
+const go=s=>{t=s;shown=-2;if(P&&P.seekTo){P.seekTo(s+OFF,true);P.playVideo()}$('log').scrollIntoView({behavior:'smooth',block:'center'})};
 $('chap').innerHTML=CHAP.map(c=>`<li data-t="${c[0]}"><time>${fmt(c[0])}</time><span>${c[1]}</span></li>`).join('');
 $('chap').onclick=e=>{const li=e.target.closest('li');if(li)go(+li.dataset.t)};
 $('fun').innerHTML=FUN.map(f=>`<li><b><time data-t="${f[0]}">${fmt(f[0])}</time>${f[1]}</b><span>${esc(f[2])}</span></li>`).join('');
