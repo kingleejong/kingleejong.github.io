@@ -151,7 +151,8 @@ footer{padding:30px 0 50px;text-align:center;color:var(--soft);font-size:14px}
 .quotes{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .quotes li{background:var(--paper);border-left:3px solid var(--seal);padding:8px 14px;border-radius:0 6px 6px 0}
 .quotes li small{color:var(--soft);margin-left:6px}
-.chap-more{all:unset;cursor:pointer;display:block;margin:-10px 0 18px;padding:8px 4px;color:var(--seal);font-size:15px}
+.chap-more{all:unset;cursor:pointer;display:block;box-sizing:border-box;width:100%;text-align:center;margin:-8px 0 18px;padding:10px 4px;color:var(--seal);font-family:"Song Myung",serif;font-size:17px;border:1.5px solid var(--seal);border-radius:6px;background:rgba(181,48,28,.06)}
+.chap-more:hover,.chap-more:focus-visible{background:rgba(181,48,28,.14)}
 .rev-form{display:grid;grid-template-columns:1fr 110px auto;gap:8px}
 .rev-form input{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:#fffdf7;min-width:0}
 .rev-form button{font:inherit;background:var(--seal);color:#fff;border:0;border-radius:6px;padding:0 16px;cursor:pointer}
@@ -449,7 +450,7 @@ async function showEp(i){curEp=i;const e=EPISODES[i],id=ytId(e.yt),[y,m,d]=e.dat
  $('bar').hidden=!id;
  chatShown=-1;$('screen').innerHTML=id?`<div class="chathead"><span><b>●</b> ${+m}월 ${+d}일 라방 채팅</span><span id="ctime">이름은 가렸습니다</span></div><div class="chatlog" id="chatlog"><div class="wait" style="position:static;margin:auto"><div><b>▶ 화면을 누르면 시작합니다</b>그날 채팅이 목소리에 맞춰 이 자리에 흐릅니다.</div></div></div>`:`<div class="wait"><div><b>곧 걸립니다</b>${+m}월 ${+d}일 라방이 끝나면 이 액자에 걸어 두겠습니다.</div></div>`;
  const li=a=>a.map(x=>`<li>${esc(Array.isArray(x)?x[1]:x)}${Array.isArray(x)&&x[0]?`<small>${esc(x[0])}</small>`:''}</li>`).join('');
- $('ep-body').innerHTML=(e.chapters.length?`<div class="pod-h">차례</div><ul class="chap">${e.chapters.map((c,j)=>`<li${j>=8?' class="more" hidden':''}><button type="button" data-t="${toSec(c[0])}"><span class="ts">${esc(c[0])}</span><span>${esc(c[1])}</span></button></li>`).join('')}</ul>${e.chapters.length>8?`<button type="button" class="chap-more" id="chap-more">차례 ${e.chapters.length-8}개 더 보기 ▾</button>`:''}`:'')
+ $('ep-body').innerHTML=(e.chapters.length?`<div class="pod-h">차례</div><ul class="chap">${e.chapters.map((c,j)=>`<li${j>=4?' class="more" hidden':''}><button type="button" data-t="${toSec(c[0])}"><span class="ts">${esc(c[0])}</span><span>${esc(c[1])}</span></button></li>`).join('')}</ul>${e.chapters.length>4?`<button type="button" class="chap-more" id="chap-more">차례 ${e.chapters.length-4}개 더 보기 ▾</button>`:''}`:'')
   +(e.quotes.length?`<div class="pod-h">오늘의 어록</div><ul class="quotes">${li(e.quotes)}</ul>`:'')
   +(e.fun.length?`<div class="pod-h">웃음 실록</div><ul class="quotes">${li(e.fun)}</ul>`:'')
   +(!id?'<p class="pod-empty">차례와 오늘의 어록, 웃음 실록도 라방 뒤에 함께 올라옵니다.</p>':'');
