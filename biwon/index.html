@@ -267,7 +267,7 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
  <div class="kicker">規 式</div>
  <h2>귀빈각의 법도</h2>
  <ul class="rules">
-  <li>암호는 라방이 있는 그 주(월~일)에만 통합니다. 지난 암호로는 문만 열립니다.</li>
+  <li>암호는 라방이 열린 때로부터 하루(24시간) 안에만 품계를 내립니다. 기한이 지나면 통하지 않습니다.</li>
   <li>라방 암호 한 번에 한 계급 오릅니다. 한 회 암호는 한 번만 셉니다.</li>
   <li>호(닉네임)는 늘 같은 이름으로 적어 주세요.</li>
   <li>방금 받은 품계가 공신록에 뜨기까지 몇 분 걸릴 수 있습니다.</li>
@@ -308,7 +308,9 @@ const kst=()=>new Date(Date.now()+9*3600e3);
 const dayNum=iso=>Date.UTC(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10))/DAY;
 const todayNum=()=>{const d=kst();return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())/DAY};
 const started=i=>todayNum()>=dayNum(WEEKS[i][0])-3;           // 그 주 월요일부터
-const open=i=>Math.abs(todayNum()-dayNum(WEEKS[i][0]))<=3;     // 월~일
+const liveMs=i=>dayNum(WEEKS[i][0])*DAY,nowK=()=>Date.now()+9*3600e3;
+const open=i=>{const t=nowK()-liveMs(i);return t>=18*3600e3&&t<42.5*3600e3}; // 라방 날(목) 저녁 6시 ~ 다음 날(금) 저녁 6시 30분, 한국 시각
+const early=i=>nowK()-liveMs(i)<18*3600e3;
 async function hash(code){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('biwon|'+normCode(code)));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
 async function findWeek(code){const h=await hash(code);const i=WEEKS.findIndex(w=>w[1]===h);if(i>=0)return i;
  /* 12/10 첫 라방: 입구 암호(한뒤평남)를 품계 칸에 넣어도 1회로 인정 */
@@ -418,7 +420,7 @@ $('rise-form').addEventListener('submit',async e=>{e.preventDefault();
  if(!c.trim()){note('라방에서 받은 암호를 적어 주세요.');return}
  const w=await findWeek(c);
  if(w<0||!started(w)){note('암호가 맞지 않습니다. 띄어쓰기 없이 다시 넣어 보세요.');return}
- if(!open(w)){note('지난 회 암호입니다. 암호는 라방이 있는 그 주에만 통합니다.');return}
+ if(!open(w)){note(early(w)?'아직 때가 이르옵니다. 이 암호는 라방이 열리는 날 저녁부터 통합니다.':'기한이 다한 암호이옵니다. 품계는 라방이 열린 때로부터 하루(24시간) 안에만 내려집니다.');return}
  const k=keyNick(name),p=roster.get(k);
  if(p&&p.weeks.has(w)){note(`${p.name} 선생은 이번 회 품계를 이미 받으셨습니다.`);LS.set('biwon-nick',name);render();return}
  const used=LS.get('biwon-used',{});
