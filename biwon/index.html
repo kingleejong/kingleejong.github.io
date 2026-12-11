@@ -220,7 +220,7 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
 <section id="pod">
  <div class="kicker">再 聽</div>
  <h2>라방 다시 듣기</h2>
- <p class="lede">목요일 라방을 다시 듣는 곳입니다. 검은 화면을 누르면 그날 목소리가 나오고, 채팅도 시간에 맞춰 다시 흐릅니다. 이름은 모두 가렸습니다. 차례를 누르면 그 대목부터 나옵니다. 듣고 난 뒤 맨 아래 <b>한 줄 평</b>에 소회를 한 줄 적어 남기시면, 귀빈각 사관이 실록에 길이 새겨 두겠습니다.</p>
+ <p class="lede">지난 라방을 다시 듣는 곳입니다. 검은 화면을 누르면 그날 목소리가 나오고, 채팅도 시간에 맞춰 다시 흐릅니다. 이름은 모두 가렸습니다. 차례를 누르면 그 대목부터 나옵니다. 듣고 난 뒤 맨 아래 <b>한 줄 평</b>에 소회를 한 줄 적어 남기시면, 귀빈각 사관이 실록에 길이 새겨 두겠습니다.</p>
  <div id="podbox">
  <div class="eps" id="eps"></div>
  <div class="frame"><div class="label" id="ep-label">이종대왕 라방</div>
@@ -267,7 +267,7 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
  <div class="kicker">規 式</div>
  <h2>귀빈각의 법도</h2>
  <ul class="rules">
-  <li>암호는 라방이 열린 때로부터 하루(24시간) 안에만 품계를 내립니다. 기한이 지나면 통하지 않습니다.</li>
+  <li>품계 암호는 라방 끝에 내려지며, 라방 다음 날 정오까지만 통합니다.</li>
   <li>라방 암호 한 번에 한 계급 오릅니다. 한 회 암호는 한 번만 셉니다.</li>
   <li>호(닉네임)는 늘 같은 이름으로 적어 주세요.</li>
   <li>방금 받은 품계가 공신록에 뜨기까지 몇 분 걸릴 수 있습니다.</li>
@@ -307,10 +307,10 @@ const DAY=864e5;
 const kst=()=>new Date(Date.now()+9*3600e3);
 const dayNum=iso=>Date.UTC(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10))/DAY;
 const todayNum=()=>{const d=kst();return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())/DAY};
-const started=i=>todayNum()>=dayNum(WEEKS[i][0])-3;           // 그 주 월요일부터
+const started=i=>true; // 암호표 날짜는 예정일 뿐이라 날짜로 막지 않음
 const liveMs=i=>dayNum(WEEKS[i][0])*DAY,nowK=()=>Date.now()+9*3600e3;
-const open=i=>{const t=nowK()-liveMs(i);return t>=18*3600e3&&t<42.5*3600e3}; // 라방 날(목) 저녁 6시 ~ 다음 날(금) 저녁 6시 30분, 한국 시각
-const early=i=>nowK()-liveMs(i)<18*3600e3;
+/* 품계 암호는 라방 다음 날 정오(한국 시각)까지만 통함. WEEKS의 날짜 = 실제 라방 날짜(다르면 고칠 것) */
+const open=i=>nowK()<liveMs(i)+36*3600e3;
 async function hash(code){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('biwon|'+normCode(code)));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
 async function findWeek(code){const h=await hash(code);const i=WEEKS.findIndex(w=>w[1]===h);if(i>=0)return i;
  /* 12/10 첫 라방: 입구 암호(한뒤평남)를 품계 칸에 넣어도 1회로 인정 */
@@ -345,7 +345,7 @@ const tsDay=s=>{const n=String(s).match(/\d+/g);if(!n||n.length<3)return'';const
 const todayStr=()=>{const d=kst();return d.toISOString().slice(0,10)};
 function build(rows,iM,iN,iH){const map=new Map();
  rows.forEach((r,ix)=>{if(iH>=0&&(r[iH]||'').trim())return;const v=r[iM]||'',nm=r[iN]||'';let m;
-  if(m=v.match(/^\[비원\]\s*(\d+)회/))addRec(map,nm,+m[1]-1,ix);
+  if(m=v.match(/^\[비원\]\s*(\d+)회/)){addRec(map,nm,+m[1]-1,ix)}
   });
  const base=1e9;mine().forEach(x=>{if(!x.d)addRec(map,x.n,x.w,base+x.t)});
  map.forEach(p=>{p.ev.sort((a,b)=>a[0]-b[0]);let w=0,d=0;p.reach=[];p.ev.forEach(([pos,k])=>{k==='w'?w++:d++;const pts=Math.min(R.length,w*LIVE_STEP);while(p.reach.length<pts)p.reach.push(pos)})});
@@ -420,7 +420,7 @@ $('rise-form').addEventListener('submit',async e=>{e.preventDefault();
  if(!c.trim()){note('라방에서 받은 암호를 적어 주세요.');return}
  const w=await findWeek(c);
  if(w<0||!started(w)){note('암호가 맞지 않습니다. 띄어쓰기 없이 다시 넣어 보세요.');return}
- if(!open(w)){note(early(w)?'아직 때가 이르옵니다. 이 암호는 라방이 열리는 날 저녁부터 통합니다.':'기한이 다한 암호이옵니다. 품계는 라방이 열린 때로부터 하루(24시간) 안에만 내려집니다.');return}
+ if(!open(w)){note('기한이 다한 암호이옵니다. 품계는 라방 다음 날 정오까지만 받을 수 있습니다.');return}
  const k=keyNick(name),p=roster.get(k);
  if(p&&p.weeks.has(w)){note(`${p.name} 선생은 이번 회 품계를 이미 받으셨습니다.`);LS.set('biwon-nick',name);render();return}
  const used=LS.get('biwon-used',{});
@@ -447,7 +447,7 @@ let ytPlayer=null,ytReady=null,curEp=0;
 function ytApi(){if(ytReady)return ytReady;ytReady=new Promise(res=>{window.onYouTubeIframeAPIReady=res;const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)});return ytReady}
 async function showEp(i){curEp=i;const e=EPISODES[i],id=ytId(e.yt),[y,m,d]=e.date.split('-');
  $('eps').innerHTML=EPISODES.length>1?EPISODES.map((x,j)=>{const[,mm,dd]=x.date.split('-');return `<button type="button" data-i="${j}" class="${j===i?'on':''}">${+mm}월 ${+dd}일</button>`}).join(''):'';
- revAll=false;renderRev();if(!$('rev-nick').value)$('rev-nick').value=LS.get('biwon-nick','');$('ep-label').textContent=`${+m}월 ${+d}일 라방`;$('ep-title').textContent=e.title;$('ep-date').textContent=`${y}년 ${+m}월 ${+d}일 목요일 저녁`;
+ revAll=false;renderRev();if(!$('rev-nick').value)$('rev-nick').value=LS.get('biwon-nick','');$('ep-label').textContent=`${+m}월 ${+d}일 라방`;$('ep-title').textContent=e.title;$('ep-date').textContent=`${y}년 ${+m}월 ${+d}일 라방`;
  if(ytPlayer){try{ytPlayer.destroy()}catch(_){}ytPlayer=null}
  $('bar').hidden=!id;
  chatShown=-1;$('screen').innerHTML=id?`<div class="chathead"><span><b>●</b> ${+m}월 ${+d}일 라방 채팅</span><span id="ctime">이름은 가렸습니다</span></div><div class="chatlog" id="chatlog"><div class="wait" style="position:static;margin:auto"><div><b>▶ 화면을 누르면 시작합니다</b>그날 채팅이 목소리에 맞춰 이 자리에 흐릅니다.</div></div></div>`:`<div class="wait"><div><b>곧 걸립니다</b>${+m}월 ${+d}일 라방이 끝나면 이 액자에 걸어 두겠습니다.</div></div>`;
