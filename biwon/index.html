@@ -294,7 +294,7 @@ const LIVE_STEP=1; // 라방 암호 1번 = 1계급
 /* 하사품: 품계 번호(1~18) → 상품 이름. 비워 두면 '하사품 준비 중'으로 보임 */
 const GIFTS={6:'',13:'',22:'',25:''};
 /* 기록: '다녀갑니다' 구글폼·시트를 같이 씀. "한 줄"에 "[비원] N회 · 품계" , "이름"에 호 */
-const SHEET='https://docs.google.com/spreadsheets/d/1RLmuF3rKL16aN-twWl0K_79Hdk2RAxY88DI24-mMD6w/gviz/tq?tqx=out:csv&gid=1067524102';
+const SHEET='https://docs.google.com/spreadsheets/d/1RLmuF3rKL16aN-twWl0K_79Hdk2RAxY88DI24-mMD6w/gviz/tq?tqx=out:csv&gid=1067524102&tq='+encodeURIComponent("select * where not (B starts with '[찾기]')");
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLScX5I1nGmVZToViRBBhc1Cg4B4nRfcEtGcAtpdCdseJYU6NLg/formResponse';
 const E_MSG='entry.1518430132',E_NAME='entry.396763364';
 

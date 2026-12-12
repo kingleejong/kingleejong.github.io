@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>사관 일지 · 이종실록</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="theme-color" content="#1c1a17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1e8d4;--paper:#f8f2e4;--ink:#1c1a17;--soft:#5b5345;--line:#cbbd9f;--seal:#b5301c;--jjok:#2b3d61}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Gowun Batang",serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2{font-family:"Song Myung",serif;font-weight:400;margin:0;line-height:1.25}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(5vw,16px)}
+.top{background:var(--ink);color:#efe5cf;padding:12px 0}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top a{color:inherit;text-decoration:none;font-family:"Song Myung",serif;font-size:19px}
+.top button{background:none;border:1px solid #efe5cf88;color:#efe5cf;border-radius:6px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
+input,button{font:inherit}
+#door{min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#2a2620,#14120e);color:#efe5cf;padding:24px}
+#door .box{max-width:380px;width:100%;text-align:center}
+#door h1{font-size:34px;margin:6px 0 8px}
+#door p{opacity:.8;margin:0 0 18px}
+#door input{width:100%;padding:12px 14px;border:1px solid #cbbd9f;background:#fffaf0;border-radius:6px;font-size:18px;text-align:center}
+.btn{background:var(--seal);color:#fff4e6;border:0;border-radius:6px;padding:12px 22px;font-family:"Song Myung",serif;font-size:19px;cursor:pointer;margin-top:12px;width:100%}
+.note{min-height:1.7em;margin:10px 0 0;color:#f0a08f}
+main{padding:28px 0 60px}
+.kicker{font-family:"Song Myung",serif;color:var(--seal);letter-spacing:.2em;font-size:14px}
+h1.t{font-size:clamp(28px,6vw,38px);margin:2px 0 6px}
+.lede{color:var(--soft);margin:0 0 18px;font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tabs button{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:5px 16px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#efe5cf}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 26px}
+.sum div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.sum b{display:block;font-family:"Song Myung",serif;font-size:32px;font-weight:400;line-height:1.1;color:var(--jjok)}
+.sum span{font-size:14px;color:var(--soft)}
+section{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 18px 14px;margin:0 0 18px}
+section h2{font-size:23px;margin:0 0 4px}
+section p.d{margin:0 0 12px;color:var(--soft);font-size:14px}
+ol.bars{list-style:none;margin:0;padding:0}
+ol.bars li{display:grid;grid-template-columns:1.8em minmax(5em,9em) 1fr 3.2em;gap:8px;align-items:center;padding:3px 0;font-size:16px}
+ol.bars li i{font-style:normal;color:var(--soft);font-size:13px;text-align:right}
+ol.bars li .bar{height:12px;background:var(--jjok);border-radius:2px;min-width:2px}
+ol.bars.red li .bar{background:var(--seal)}
+ol.bars li em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.days{display:flex;align-items:flex-end;gap:4px;height:130px;border-bottom:1px solid var(--line);padding-top:16px}
+.days div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--soft)}
+.days div s{text-decoration:none;color:var(--ink)}
+.days div u{display:block;width:100%;max-width:26px;background:var(--jjok);border-radius:2px 2px 0 0}
+.dl{display:flex;gap:4px;font-size:11px;color:var(--soft)}.dl span{flex:1;text-align:center}
+ul.recent{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}
+ul.recent li{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:16px}
+ul.recent li small{color:var(--soft);min-width:7.5em;font-size:13px;padding-top:3px}
+ul.recent li span{flex:1}
+ul.recent li em{font-style:normal;font-size:13px;color:var(--soft);padding-top:3px}
+ul.recent li em.z{color:var(--seal)}
+.empty{color:var(--soft);font-size:15px;margin:4px 0}
+.foot{font-size:13px;color:var(--soft);margin-top:20px}
+@media(max-width:560px){ol.bars li{grid-template-columns:1.6em 6.5em 1fr 2.6em}ul.recent li small{min-width:5.5em}}
+</style>
+</head>
+<body>
+<div id="door"><div class="box">
+ <div class="kicker" style="color:#e9a593">史官日誌</div>
+ <h1>사관 일지</h1>
+ <p>주인만 여는 문입니다.</p>
+ <form id="df"><input id="pw" type="password" placeholder="암호" autocomplete="current-password" aria-label="암호"><button class="btn">열기</button></form>
+ <div class="note" id="dn"></div>
+</div></div>
+
+<div id="room" hidden>
+<div class="top"><div class="wrap"><a href="/">← 이종실록</a><button type="button" id="lock">이 기기에서 잠그기</button></div></div>
+<main><div class="wrap">
+ <div class="kicker">史官日誌</div>
+ <h1 class="t">질의 실록 검색 기록</h1>
+ <p class="lede">선생님들이 질의 실록에서 무엇을 찾았는지 적은 기록입니다. 누가 찾았는지는 남기지 않습니다. 몇 분 늦게 쌓일 수 있습니다.</p>
+ <div class="tabs" id="tabs"><button type="button" data-r="all" aria-pressed="true">전체</button><button type="button" data-r="7">최근 7일</button><button type="button" data-r="1">오늘</button></div>
+ <div class="sum" id="sum"></div>
+ <section><h2>많이 찾은 낱말</h2><p class="d">띄어쓰기는 달라도 같은 말로 묶었습니다.</p><ol class="bars" id="top"></ol></section>
+ <section><h2>찾았는데 답이 없던 낱말</h2><p class="d">질의 실록에 새로 채우면 좋을 물음들입니다.</p><ol class="bars red" id="zero"></ol></section>
+ <section><h2>많이 누른 분류</h2><p class="d">'먹는 것', '학부모' 같은 분류 단추를 누른 횟수입니다.</p><ol class="bars" id="cats"></ol></section>
+ <section><h2>날짜별 검색 수</h2><p class="d">최근 14일 (한국 시간)</p><div class="days" id="days"></div><div class="dl" id="dl"></div></section>
+ <section><h2>최근 검색</h2><p class="d">새것부터 100개</p><ul class="recent" id="recent"></ul></section>
+ <p class="foot" id="foot"></p>
+</div></main>
+</div>
+
+<script>
+const LOCK={salt:'NwBHE78AYG8PH/K5JVZrVA==',iv:'tJkmxUil0mkeXKAu',key:'bOvd7G4+lEid6SjBrKPoyTEmTSQbG2uF7p4nuGA6YlbBn5vvPn9nzIS1X/Bf+8J7axmip1nOzP76/7ZbH3ZOgIGAODHy580wr5piFUoeKaE30yDAKggYuqLYlsFFhRjs8I1Lfb4aQwqPZPmmllF1LH5yyUFDu3mmL50bHlZ/SfT/bPSwPs7kDX/YvqGSwk8DVjQ1ylZyNEe6ig=='};
+const SHEET='https://docs.google.com/spreadsheets/d/1RLmuF3rKL16aN-twWl0K_79Hdk2RAxY88DI24-mMD6w/gviz/tq?tqx=out:csv&gid=1067524102&tq='+encodeURIComponent("select A,B where B starts with '[찾기]'");
+const S=crypto.subtle,ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function openKey(pw){const base=await S.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ const k=await S.deriveKey({name:'PBKDF2',salt:ub(LOCK.salt),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ const raw=await S.decrypt({name:'AES-GCM',iv:ub(LOCK.iv)},k,ub(LOCK.key));
+ return S.importKey('pkcs8',raw,{name:'ECDH',namedCurve:'P-256'},false,['deriveKey'])}
+async function unseal(priv,b){const u=ub(b);
+ const ep=await S.importKey('raw',u.slice(0,65),{name:'ECDH',namedCurve:'P-256'},false,[]);
+ const k=await S.deriveKey({name:'ECDH',public:ep},priv,{name:'AES-GCM',length:256},false,['decrypt']);
+ return JSON.parse(new TextDecoder().decode(await S.decrypt({name:'AES-GCM',iv:u.slice(65,77)},k,u.slice(77))))}
+function csv(t){const rows=[];let r=[],v='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c==='"'){if(t[i+1]==='"'){v+='"';i++}else q=false}else v+=c}
+ else if(c==='"')q=true;else if(c===','){r.push(v);v=''}
+ else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(v);rows.push(r);r=[];v=''}else v+=c}
+ if(v||r.length){r.push(v);rows.push(r)}return rows}
+/* 시트 시각 → 한국 날짜·시각 (시트는 한국 시간으로 적힘) */
+function when(s){const n=String(s).match(/\d+/g);if(!n||n.length<3)return null;let y,m,d;
+ if(n[0].length===4){[y,m,d]=n}else{[m,d,y]=n}let h=+(n[3]||0),mi=+(n[4]||0);
+ if(/오후|PM/i.test(s)&&h<12)h+=12;if(/오전|AM/i.test(s)&&h===12)h=0;
+ const p=x=>String(x).padStart(2,'0');return{day:`${y}-${p(m)}-${p(d)}`,label:`${+m}/${+d} ${p(h)}:${p(mi)}`,ord:`${y}${p(m)}${p(d)}${p(h)}${p(mi)}`}}
+const nz=s=>String(s).toLowerCase().replace(/\s+/g,'');
+let ALL=[],range='all';
+const kday=(o=0)=>new Date(Date.now()+9*3600e3-o*864e5).toISOString().slice(0,10);
+function bars(el,map,max=30,red){const a=[...map.values()].sort((x,y)=>y.n-x.n).slice(0,max);
+ if(!a.length){el.innerHTML='<li class="empty" style="display:block">아직 없습니다.</li>';return}
+ const top=a[0].n;el.innerHTML=a.map((x,i)=>`<li><i>${i+1}</i><span>${esc(x.w)}</span><span class="bar" style="width:${Math.max(2,x.n/top*100)}%"></span><em>${x.n}회</em></li>`).join('')}
+function render(){const from=range==='all'?'':kday(+range-1);const E=ALL.filter(e=>!from||e.day>=from);
+ const qs=E.filter(e=>e.q),cs=E.filter(e=>e.c),visits=new Set(E.map(e=>e.row)).size;
+ const words=new Map(),zero=new Map(),cats=new Map();
+ const bump=(m,k,w)=>{const x=m.get(k)||{w,n:0};x.n++;m.set(k,x)};
+ qs.forEach(e=>{bump(words,nz(e.q),e.q);if(!e.n)bump(zero,nz(e.q),e.q)});cs.forEach(e=>bump(cats,e.c,e.c));
+ document.getElementById('sum').innerHTML=[[qs.length,'검색한 횟수'],[words.size,'서로 다른 낱말'],[visits,'검색이 있었던 방문'],[[...zero.values()].reduce((s,x)=>s+x.n,0),'답이 없던 검색']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
+ bars(document.getElementById('top'),words);bars(document.getElementById('zero'),zero,30,1);bars(document.getElementById('cats'),cats,20);
+ const ds=[];for(let i=13;i>=0;i--)ds.push(kday(i));const cnt=d=>ALL.filter(e=>e.q&&e.day===d).length,mx=Math.max(1,...ds.map(cnt));
+ document.getElementById('days').innerHTML=ds.map(d=>{const c=cnt(d);return`<div><s>${c||''}</s><u style="height:${c/mx*100}%"></u></div>`}).join('');
+ document.getElementById('dl').innerHTML=ds.map(d=>`<span>${+d.slice(8)}</span>`).join('');
+ document.getElementById('recent').innerHTML=qs.slice().sort((a,b)=>b.ord.localeCompare(a.ord)).slice(0,100).map(e=>`<li><small>${esc(e.label)}</small><span>${esc(e.q)}</span><em class="${e.n?'':'z'}">${e.n?e.n+'개':'답 없음'}</em></li>`).join('')||'<li class="empty">아직 없습니다.</li>';
+ document.getElementById('foot').textContent=`이 기기에서 한 검색은 세지 않습니다. 마지막으로 불러온 때: ${new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}`}
+async function load(priv){const t=await fetch(SHEET+'&t='+Date.now()).then(r=>r.ok?r.text():'').catch(()=>'');
+ if(!t||t.trim().startsWith('<')){document.getElementById('foot').textContent='기록을 불러오지 못했습니다. 잠시 뒤 새로 고침해 주세요.';return}
+ const rows=csv(t).slice(1),out=[];
+ for(let i=0;i<rows.length;i++){const r=rows[i],w=when(r[0]);const m=(r[1]||'').match(/^\[찾기\]\s*([\s\S]*)$/);if(!w||!m)continue;
+  for(const b of m[1].trim().split(/\s+/)){try{const o=await unseal(priv,b);if(o&&(o.q||o.c))out.push({...o,...w,row:i})}catch(_){}}}
+ ALL=out;render()}
+async function enter(pw,quiet){const dn=document.getElementById('dn');if(!quiet)dn.textContent='여는 중…';
+ let priv;try{priv=await openKey(pw)}catch(_){if(!quiet)dn.textContent='암호가 맞지 않습니다.';localStorage.removeItem('sg-pw');return}
+ try{localStorage.setItem('sg-pw',pw);localStorage.setItem('sg-me','1')}catch(_){}
+ document.getElementById('door').hidden=true;document.getElementById('room').hidden=false;
+ document.getElementById('foot').textContent='불러오는 중…';await load(priv);setInterval(()=>{if(!document.hidden)load(priv)},120000)}
+document.getElementById('df').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('pw').value.trim();if(v)enter(v)});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;range=b.dataset.r;
+ document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+document.getElementById('lock').onclick=()=>{localStorage.removeItem('sg-pw');location.reload()};
+try{const s=localStorage.getItem('sg-pw');if(s)enter(s,true)}catch(_){}
+</script>
+</body>
+</html>
