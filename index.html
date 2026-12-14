@@ -3106,13 +3106,15 @@ const qi=document.getElementById('q'),ql=document.getElementById('qlist'),ch=doc
 ch.innerHTML=tags.map(t=>`<button type="button" aria-pressed="${t===cur}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
 const qh=document.getElementById('qhint'),QH=`어떤 낱말을 넣어도 질문과 답 ${QA.length}개 전체에서 찾아 드립니다. 비슷한 말(분실·잃어버림·도난 등)도 함께 찾아요.`;qh.textContent=QH;
 const qm=document.getElementById('qmore'),qc=document.getElementById('qcount');
-const nz=s=>String(s).toLowerCase().replace(/[\s·.,!?~'"“”‘’()\-]/g,'');
+const nz=s=>String(s).toLowerCase().replace(/[\s·.,!?~'"“”‘’()\-]/g,'').replace(/(테|타|태)(블|불)(릿|렛)/g,'태블릿');
 QA.forEach(x=>x._n=nz(x.h+x.a+x.t+(x.k||'')));
-const SYN=[['분실','잃어버','잃어','없어졌','없어지','없어진','도난','훔','도둑','범인','분실물'],['다툼','다투','싸우','싸움','싸워','몸싸움'],['학부모','부모','엄마','아빠','민원'],['휴대폰','핸드폰','폰','스마트폰'],['급식','밥','반찬','잔반'],['욕','비속어','욕설'],['놀이','게임'],['지각','늦게','늦어']];
-const syn=w=>{for(const g of SYN)if(g.some(v=>w.includes(v)||v===w))return g.includes(w)?g:[w,...g];return[w]};
+const SYN=[['분실','잃어버','잃어','없어졌','없어지','없어진','도난','훔','도둑','범인','분실물'],['다툼','다투','싸우','싸움','싸워','몸싸움'],['학부모','부모','엄마','아빠','민원'],['휴대폰','핸드폰','폰','스마트폰'],['급식','밥','반찬','잔반'],['욕','비속어','욕설'],['놀이','게임'],['지각','늦게','늦어'],['태블릿','아이패드','갤럭시탭','갤탭','크롬북','스마트기기','노트북']];
+const AL={'패드':'태블릿','탭':'태블릿','탭북':'태블릿'};
+const syn=w=>{w=AL[w]||w;for(const g of SYN)if(g.some(v=>w.includes(v)||v===w))return g.includes(w)?g:[w,...g];return[w]};
 const has=(n,w)=>syn(w).some(v=>n.includes(v));
 const hit=(x,k)=>{if(!k)return true;const all=nz(k);if(all&&has(x._n,all))return true;const ws=k.split(/\s+/).map(nz).filter(Boolean);return ws.length>1&&ws.every(w=>has(x._n,w))};
-function renderQ(){const k=qi.value.trim();const kn=nz(k);const r=QA.filter(x=>(k||cur==='전체'||x.t===cur)&&hit(x,k)).map(x=>[x,kn?(nz(x.h).includes(kn)?4:0)+(x._n.includes(kn)?2:0)+(has(nz(x.h),kn)?1:0):0]).sort((a,b)=>b[1]-a[1]).map(z=>z[0]);window.QN=r.length;
+const fold=t=>t.replace(/[가-힣]/g,c=>{const i=c.charCodeAt(0)-44032,j=(i%588)/28|0,m={5:1,7:3,15:10,11:10}[j];return m==null?c:String.fromCharCode(c.charCodeAt(0)+(m-j)*28)});
+function renderQ(){const k=qi.value.trim();const kn=nz(k);let r=QA.filter(x=>(k||cur==='전체'||x.t===cur)&&hit(x,k));if(k&&!r.length){const fk=fold(k);r=QA.filter(x=>{x._f=x._f||fold(x._n);return hit({_n:x._f},fk)})}r=r.map(x=>[x,kn?(nz(x.h).includes(kn)?4:0)+(x._n.includes(kn)?2:0)+(has(nz(x.h),kn)?1:0):0]).sort((a,b)=>b[1]-a[1]).map(z=>z[0]);window.QN=r.length;
  ql.innerHTML=r.length?r.slice(0,shown).map(x=>`<article class="q"><span class="tag">${esc(x.t)}</span><h3>${esc(x.h)}</h3><p>${esc(x.a)}</p><span class="who">이종대왕 답${x.d?' · '+esc(x.d):''}</span></article>`).join(''):'<div class="empty">찾는 질문이 아직 없습니다. 다른 낱말로 찾아보세요.</div>';
  const v=Math.min(shown,r.length),left=r.length-v;qc.textContent=r.length?(k?`'${k}' 관련 ${r.length}개 · ${v}개 보는 중`:`${r.length}개 중 ${v}개`):'';qm.hidden=left<=0;qh.innerHTML=k?(r.length?`<b>'${esc(k)}'</b> 관련 질문 <b>${r.length}개</b>를 찾았습니다.${left>0?' 아래 더 보기로 모두 볼 수 있어요.':''}`:QH):QH;qm.textContent=`더 보기 (${left}개 남음)`}
 qm.addEventListener('click',()=>{shown+=STEP;renderQ()});
