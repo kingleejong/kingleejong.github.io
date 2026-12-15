@@ -3676,6 +3676,8 @@ const HJ_WEEKEND=["쉬는 날에도 걸음해 주신/단단 관원들께~깊은 
 "쉬는 날의 그대가/다음 주의 교실을 살리노라.~푹 쉬는 것이 곧 충성이로다.",
 "걸음해 준 그 마음/짐이 고이 받노라.~오늘도 평안하기를 바라노라.",
 "단단 관원들이 모인 이 뜰에/웃음이 그치지 않기를.~한 주 동안 참으로 수고하였도다."];
+/* 특정 날 한 줄: "yymmdd":[문장, 작은 줄 링크] */
+const HJ_DAY={"261216":["눈 내리는 방학에도/배움의 불씨는 꺼지지 않으니,/온싸미에서 그대를 기다리노라.~겨울 온싸미 신청, 12월 30일까지","https://ssam.teacherville.co.kr/ssam/meet/12024.edu"]};
 const HJ_SEASON=[[101,'winter'],[215,'prep'],[302,'mar'],[401,'gen'],[715,'end'],[725,'summer'],[821,'sem2'],[911,'gen'],[1201,'dec']];
 {
  const k=new Date(Date.now()+9*3600e3),y=k.getUTCFullYear(),mo=k.getUTCMonth()+1,da=k.getUTCDate(),md=mo*100+da;
@@ -3691,9 +3693,13 @@ const HJ_SEASON=[[101,'winter'],[215,'prep'],[302,'mar'],[401,'gen'],[715,'end']
  if(k.getUTCDay()==0&&Date.UTC(y,mo-1,da)>=Date.UTC(2026,11,13)&&![1225,1231,101].includes(md)){
   const w=Math.floor((Date.UTC(y,mo-1,da)-Date.UTC(2026,11,13))/(7*864e5));line=HJ_WEEKEND[w%HJ_WEEKEND.length];
  }
+ const dk=String(y%100)+String(md).padStart(4,'0'),dd=HJ_DAY[dk];
+ if(dd)line=dd[0];
  const [m,sub]=line.split('~');
  document.getElementById('hj-main').innerHTML=m.split('/').join('<br>');
- document.getElementById('hj-sub').textContent=sub+' — 이종대왕';
+ const hs=document.getElementById('hj-sub');
+ if(dd&&dd[1]){hs.innerHTML='';const a=document.createElement('a');a.href=dd[1];a.target='_blank';a.rel='noopener';a.textContent=sub+' →';a.style.cssText='color:var(--seal);font-weight:700;text-decoration:none;border-bottom:1px solid currentColor';hs.append(a,' — 이종대왕');}
+ else hs.textContent=sub+' — 이종대왕';
 }
 
 const EXTRA={"261212":"주말입니다./교실 생각은/교실에/두고 오세요.",
