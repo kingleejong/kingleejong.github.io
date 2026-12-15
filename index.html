@@ -132,6 +132,12 @@ body:has(.reader[open]){overflow:hidden}
 .shelf{background:color-mix(in srgb,var(--jjok) 10%,var(--bg))}
 .shelfhint{margin:0 0 12px;font-size:15px;color:var(--soft)}
 .shelfbar{display:flex;justify-content:space-between;align-items:center;gap:14px 20px;flex-wrap:wrap;margin-bottom:16px}.shelfbar .shelfhint{margin:0;flex:1 1 280px}
+.onssami{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:10px 16px 10px 12px;font-family:"Song Myung",serif;font-size:19px;color:var(--seal);text-decoration:none;border-left:4px solid var(--seal);background:color-mix(in srgb,var(--seal) 9%,transparent);transition:background .15s;width:fit-content;max-width:100%;box-sizing:border-box}
+.onssami:hover,.onssami:focus-visible{background:color-mix(in srgb,var(--seal) 16%,transparent)}.onssami:hover .mb-go{transform:translateX(3px)}
+.onssami .os-tag{flex:none;font-size:14px;border:1.5px solid var(--seal);padding:1px 6px;border-radius:2px}
+.onssami .os-t{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;line-height:1.35}
+.onssami small{font-family:"Gowun Batang",serif;font-size:14px;color:var(--soft)}
+.onssami.closed{display:none}
 .madeball{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;font-family:"Song Myung",serif;font-size:19px;letter-spacing:.02em;color:var(--seal);text-decoration:none;border-left:4px solid var(--seal);background:color-mix(in srgb,var(--seal) 9%,transparent);white-space:nowrap;transition:background .15s}
 .madeball:hover,.madeball:focus-visible{background:color-mix(in srgb,var(--seal) 16%,transparent)}.madeball:hover .mb-go,.madeball:focus-visible .mb-go{transform:translateX(3px)}.madeball:focus-visible{outline:2px solid var(--seal);outline-offset:3px}.mb-go{display:inline-block;transition:transform .15s}
 .mb-ball{width:28px;height:28px;flex:none}
@@ -365,6 +371,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="jobo band" id="jobo" style="padding-top:0"><div class="wrap">
   <div class="sechead" style="border:0;margin-bottom:12px"><h2>조보</h2><p>이종실록과 집현전의 새 소식을 알립니다.</p></div>
   <div class="list">
+    <a class="notice" data-end="2026-12-30" href="https://ssam.teacherville.co.kr/ssam/meet/12024.edu" target="_blank" rel="noopener"><div class="t"><b>경연</b><span>12.15 ~ 12.30</span></div><h3>겨울방학 온라인 노릿말싸미 모집</h3><p>집현전 학자와 단단크루가 준비한 65개 온라인 연수. 1월 4일부터 2월 26일까지 줌으로 만납니다. 한 번 신청으로 1·2월 강의를 모두 들을 수 있습니다.</p><i class="go">신청하러 가기 →</i></a>
     <a class="notice" href="#qa"><div class="t"><b>질의 실록</b><span>12월 11일</span></div><h3>2024·2025 톡방 질의 792편 증보</h3><p>재작년과 작년 단단톡방에서 오간 물음과 답을 새로 엮어 올리고, 옛 물음 222편에는 새 요령을 덧붙였습니다. 이제 질의 실록은 모두 2,544편입니다.</p><i class="go">질의 실록 펼치기 →</i></a>
     <article class="notice" data-end="2026-12-11"><div class="t"><b>집현전</b><span>12월 11일 마감</span></div><h3>겨울 온라인 노릿말싸미</h3><p>역대 처음 겨울방학에 열리는 온싸미. 단단크루 선생님 중 특별 게스트를 모집합니다.</p></article>
     <a class="notice" data-end="2026-12-25" href="https://forms.gle/oBZFdXcwfSGjAXpW6" target="_blank" rel="noopener"><div class="t"><b>집현전</b><span>11.25 ~ 12.25</span></div><h3>2027 신규 회원 모집</h3><p>교실을 널리 이롭게 할 선생님을 찾습니다. 아래 신청서로 지원하세요.</p><i class="go">신청서 쓰기 →</i></a>
@@ -442,6 +449,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="courses band" id="courses"><div class="wrap">
   <div class="sechead"><h2>경연 <small class="hanja">經筵</small></h2><p>마주 앉아 함께 배우던 경연처럼, 배움에는 위아래가 없습니다. 교실의 고민을 함께 풀어 가는 자리입니다.</p></div>
+  <a class="onssami" data-end="2026-12-30" href="https://ssam.teacherville.co.kr/ssam/meet/12024.edu" target="_blank" rel="noopener"><span class="os-tag">모집</span><span class="os-t">겨울방학 온라인 노릿말싸미<small>12월 30일까지 · 1·2월 65개 연수</small></span><span class="mb-go" aria-hidden="true">→</span></a>
   <div class="cgrid">
     <a class="course" href="https://ssam.teacherville.co.kr/ssam/contents/view.edu?contentsSeq=28252" target="_blank" rel="noopener">
       <span class="cthumb"><b>단단한 학급경영</b><img src="https://ssamcache.teacherville.co.kr/contents/28252/thumnail/65e5fb14-9027-4b96-8d05-11af9a9a2f9b.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
@@ -3988,7 +3996,7 @@ const GEN=["주말입니다./교실의 일은/교실에/두고 오세요.",
 <script>
 /* 조보: data-end 날짜(한국 시간)가 지나면 '마감' 표시 후 맨 뒤로 */
 (function(){const k=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);const L=document.querySelector('.jobo .list');if(!L)return;
-L.querySelectorAll('.notice[data-end]').forEach(n=>{if(k>n.dataset.end){n.classList.add('closed');const s=n.querySelector('.t span');if(s)s.textContent='마감';L.appendChild(n)}})})();
+document.querySelectorAll('.onssami[data-end]').forEach(n=>{if(k>n.dataset.end)n.classList.add('closed')});L.querySelectorAll('.notice[data-end]').forEach(n=>{if(k>n.dataset.end){n.classList.add('closed');const s=n.querySelector('.t span');if(s)s.textContent='마감';L.appendChild(n)}})})();
 </script>
 <script>
 /* 긴 목록 접기: 처음엔 n개만, "더 보기"로 펼침 (휴대폰은 더 적게) */
