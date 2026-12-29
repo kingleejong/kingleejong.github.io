@@ -202,10 +202,10 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
 <section id="rise">
  <div class="kicker">出 仕</div>
  <h2>오늘의 품계 받기</h2>
- <p class="lede">라방에서 받은 <b>이번 주 암호</b>와 내 호(닉네임)를 넣으면 <b>한 계급</b> 오르고 교지를 받습니다.</p>
+ <p class="lede">라방 끝에 받은 <b>품계 암호</b>와 내 호(닉네임)를 넣으면 <b>한 계급</b> 오르고 교지를 받습니다.</p>
  <form class="form" id="rise-form" autocomplete="off">
   <div><label for="nick">호 (닉네임, 늘 같은 이름으로)</label><input id="nick" maxlength="16" placeholder="예: 단단쌤"></div>
-  <div><label for="code">이번 주 암호</label><input id="code" placeholder="라방에서 받은 암호" autocapitalize="off"></div>
+  <div><label for="code">품계 암호</label><input id="code" placeholder="라방 끝에 받은 품계 암호" autocapitalize="off"></div>
   <button class="btn" type="submit">품계 받기</button>
  </form>
  <p class="note" id="rise-note"></p>
@@ -244,7 +244,7 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
 <section id="ladder-sec">
  <div class="kicker">品 階</div>
  <h2>품계 사다리</h2>
- <p class="lede">조선의 30계 품계입니다. 라방 암호 한 번에 한 칸씩 정1품 어전까지 오릅니다.</p>
+ <p class="lede">조선의 30계 품계입니다. 품계 암호 한 번에 한 칸씩 정1품 어전까지 오릅니다.</p>
  <div class="court" id="ladder" role="img" aria-label="품계 사다리"></div>
  <div class="court-legend"><span><i style="background:#5a3a22;height:5px"></i>오른 칸</span><span><i style="background:#b5301c;height:5px"></i>지금 내 자리</span><span><i style="background:#d8c6a4;height:5px"></i>앞으로</span><span style="color:#a8812f">賜 하사품</span></div>
  <div class="feast">
@@ -268,7 +268,7 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
  <h2>귀빈각의 법도</h2>
  <ul class="rules">
   <li>품계 암호는 라방 끝에 내려지며, 라방 다음 날 정오까지만 통합니다.</li>
-  <li>라방 암호 한 번에 한 계급 오릅니다. 한 회 암호는 한 번만 셉니다.</li>
+  <li>품계 암호 한 번에 한 계급 오릅니다. 한 회 암호는 한 번만 셉니다.</li>
   <li>호(닉네임)는 늘 같은 이름으로 적어 주세요.</li>
   <li>방금 받은 품계가 공신록에 뜨기까지 몇 분 걸릴 수 있습니다.</li>
   <li>교지는 그림으로 저장해 두세요. 휴대폰은 그림을 길게 눌러 저장합니다.</li>
@@ -290,7 +290,7 @@ dialog::backdrop{background:rgba(20,18,14,.78)}
 const WEEKS=[["2026-12-10","60f0f9a85d91fa457f5601db"],["2026-12-17","0d986c95339ad2b78e1fbd7a"],["2026-12-24","df6582a78d8a59e3e88fda94"],["2026-12-29","84795f003492a19c05387d37"],["2027-01-07","e9906b269c2424ac2b111de7"],["2027-01-14","b914d71740b0e744fdae885f"],["2027-01-21","a5c663f11a0b0b759c5f6df1"],["2027-01-28","a1a6eb0108bc081e47a9b238"],["2027-02-04","0f3656355569e0f47162101d"],["2027-02-11","9ba658694ab3c268eae52620"],["2027-02-18","59d5d78b4199887086ae3418"],["2027-02-25","a3657dd1d787ca91144d9161"],["2027-03-04","b9a0755058cef5a8fd1ab833"],["2027-03-11","01cadc061fa954d435b192bd"],["2027-03-18","15f0818d1aaab82d820baf33"],["2027-03-25","12cbb0391d429adfc6d3868a"],["2027-04-01","d758ab4c26c46b8dff4fcf1d"],["2027-04-08","f70569ef8199d923da149730"],["2027-04-15","a01be284374ce060459209d2"],["2027-04-22","d6fafa643324f84ef5af4169"],["2027-04-29","68d9f691c3cb57510b277900"],["2027-05-06","58b05b6dff20c5b95cb42c13"],["2027-05-13","55ca0ef3a6d9de1f04229aba"],["2027-05-20","1d1dafc8c9c6ecdf49142f7f"],["2027-05-27","17c57b99647bb5ca4a9f4d80"],["2027-06-03","6e0be1ff71327a6cabdd2b62"],["2027-06-10","4b7842adfda6ed6bd221d457"],["2027-06-17","e606829a6045205ad8ee7ef2"],["2027-06-24","65b8a7c8f9c6d0229d28b21c"],["2027-07-01","36091f1afcb2b87d59866816"],["2027-07-08","bfaa9cc882a9ebe1877abbb9"],["2027-07-15","f1c8bcc4ec76d0e9ca0313be"],["2027-07-22","102a648db5cbd3db7c739cec"],["2027-07-29","e7a293ede397948cd3df92f5"],["2027-08-05","4d981a61767ddc026ad2fae7"],["2027-08-12","564ce54aa23fb4c8c74bf1c3"],["2027-08-19","a72101d095b458f1a99cf6eb"],["2027-08-26","2fe5be32206f33808fa25081"],["2027-09-02","25e94710a3bc34cab7628a9f"],["2027-09-09","eddec19f32a929701dd33024"]];
 /* 품계: [품, 관직, 교지에 쓸 읽기] */
 const R=[['종9품','장사랑','종구품'],['정9품','종사랑','정구품'],['종8품','승사랑','종팔품'],['정8품','통사랑','정팔품'],['종7품','계공랑','종칠품'],['정7품','무공랑','정칠품'],['종6품','선무랑','종육품'],['종6품','선교랑','종육품'],['정6품','승훈랑','정육품'],['정6품','승의랑','정육품'],['종5품','봉훈랑','종오품'],['종5품','봉직랑','종오품'],['정5품','통선랑','정오품'],['정5품','통덕랑','정오품'],['종4품','조봉대부','종사품'],['종4품','조산대부','종사품'],['정4품','봉렬대부','정사품'],['정4품','봉정대부','정사품'],['종3품','중훈대부','종삼품'],['종3품','중직대부','종삼품'],['정3품','통훈대부','정삼품'],['정3품','통정대부','정삼품'],['종2품','가선대부','종이품'],['종2품','가정대부','종이품'],['정2품','자헌대부','정이품'],['정2품','정헌대부','정이품'],['종1품','숭정대부','종일품'],['종1품','숭록대부','종일품'],['정1품','보국숭록대부','정일품'],['정1품','대광보국숭록대부','정일품']];
-const LIVE_STEP=1; // 라방 암호 1번 = 1계급
+const LIVE_STEP=1; // 품계 암호 1번 = 1계급
 /* 하사품: 품계 번호(1~18) → 상품 이름. 비워 두면 '하사품 준비 중'으로 보임 */
 const GIFTS={6:'',13:'',22:'',25:''};
 /* 기록: '다녀갑니다' 구글폼·시트를 같이 씀. "한 줄"에 "[비원] N회 · 품계" , "이름"에 호 */
@@ -417,7 +417,7 @@ let warned='';
 $('rise-form').addEventListener('submit',async e=>{e.preventDefault();
  const name=normNick($('nick').value),c=$('code').value;
  if(!name){note('호(닉네임)를 적어 주세요.');return}
- if(!c.trim()){note('라방에서 받은 암호를 적어 주세요.');return}
+ if(!c.trim()){note('라방 끝에 받은 품계 암호를 적어 주세요.');return}
  const w=await findWeek(c);
  if(w===-2){note('그것은 귀빈각 문 암호이옵니다. 품계 암호는 라방 끝에 따로 알려 드립니다.');return}
  if(w<0||!started(w)){note('암호가 맞지 않습니다. 띄어쓰기 없이 다시 넣어 보세요.');return}
@@ -539,7 +539,7 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 let booted=false;
 function boot(){if(booted)return;booted=true;
  showEp(0);
- const nk=LS.get('biwon-nick','');if(nk){$('nick').value=nk;$('hello').innerHTML=`<b>어서 오시오, ${esc(nk)} 선생.</b> 다시 귀빈각을 찾아 주셨구려. 라방에서 받은 이번 주 암호를 넣으면 한 단계 더 오릅니다.`}
+ const nk=LS.get('biwon-nick','');if(nk){$('nick').value=nk;$('hello').innerHTML=`<b>어서 오시오, ${esc(nk)} 선생.</b> 다시 귀빈각을 찾아 주셨구려. 라방 끝에 받은 품계 암호를 넣으면 한 단계 더 오릅니다.`}
  rebuild();load();setInterval(()=>{if(!document.hidden)load()},60000)}
 if(document.body.classList.contains('in'))boot();
 </script>
