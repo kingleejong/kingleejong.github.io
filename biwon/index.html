@@ -113,9 +113,15 @@ footer{padding:30px 0 50px;text-align:center;color:var(--soft);font-size:14px}
 .rnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .rnav a{font-family:"Song Myung",serif;text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 14px;font-size:15px}
 /* 라방 다시 듣기 */
-.eps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-.eps button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:4px 12px;cursor:pointer;color:var(--ink)}
-.eps button.on{background:var(--ink);color:var(--bandink);border-color:var(--ink)}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:0 0 18px}
+.eps button{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--seal);border-radius:6px;padding:12px 14px;color:var(--ink)}
+.eps button:hover,.eps button:focus-visible{background:#efe3c8}
+.eps button.on{background:var(--ink);color:#efe5cf;border-color:var(--ink);border-left-color:var(--seal)}
+.eps .no{font-family:"Song Myung",serif;color:var(--seal);font-size:14px;letter-spacing:.08em}
+.eps button.on .no{color:#e98a72}
+.eps .tt{display:block;font-family:"Song Myung",serif;font-size:19px;line-height:1.35;margin:3px 0 4px}
+.eps .mt{font-size:13px;opacity:.75}
+@media(max-width:560px){.eps{grid-template-columns:1fr 1fr;gap:8px}.eps .tt{font-size:16px}}
 .frame{position:relative;background:#e9dcbf;padding:18px 18px 18px 58px;border:6px solid #5a2a1c;outline:2px solid #5a2a1c;outline-offset:-14px;box-shadow:0 6px 22px rgba(40,25,10,.25)}
 .frame .label{position:absolute;left:14px;top:22px;bottom:22px;width:30px;background:#f8f2e4;border:1px solid #8a6a4a;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-family:"Song Myung",serif;font-size:16px;letter-spacing:.15em;color:var(--ink)}
 .screen{position:relative;aspect-ratio:16/10;background:#1c1a17;border:1px solid #3a2a1c;overflow:hidden}
@@ -440,6 +446,7 @@ $('me-gyoji').addEventListener('click',()=>{const p=roster.get(keyNick(LS.get('b
 
 /* ---------- 라방 다시 듣기: start = 처음 재생할 초, chatUrl = 채팅 파일(같은 폴더), chat = [[유튜브 시각(초), 사람 번호, '채팅'],...] 이름은 넣지 않음. 회차를 위에 추가. yt = 유튜브 주소(일부 공개), chapters = [['0:00','제목'],...], quotes = 명언, fun = 웃긴 순간 ---------- */
 const EPISODES=[
+ {date:'2026-12-29',title:'두 번째 라방',yt:'',start:0,chapters:[],quotes:[],fun:[],chat:[]},
  {date:'2026-12-10',title:'첫 라방, 귀빈각의 문을 열다',yt:'https://youtu.be/eP4cyPicErs',start:748,chatUrl:'ep1-chat.json',chapters:[["12:28", "여는 인사, \"목소리 들리시나요?\""], ["14:28", "오늘의 그림 제목 맞히기: 100일의 거짓말"], ["15:03", "AI에 채찍질해 뽑은 그림, 갑자기 납량특집"], ["16:43", "\"오늘 중요한 거 있어요\" 예고"], ["18:23", "산타 카리나 소동"], ["19:38", "아이돌 하면 신화?"], ["31:40", "내년 학년 쓰기, 기피 학년도 괜찮다"], ["39:00", "결석·지각 연락과 나이스"], ["54:00", "하이톡 닫기"], ["59:00", "고고전진 묻고 답하기"], ["1:10:45", "고고전진 \"너너너너너\""], ["1:28:10", "점수가 아니라 아이들을 봐라"], ["1:39:30", "AI(클로드)로 문제 만들기"], ["1:46:00", "카리나 말고 채리나"], ["1:46:40", "셀프 스피드 퀴즈"], ["2:09:30", "후기왕 시상"], ["2:21:30", "학부모 연락과 사건반장"], ["2:30:20", "쉬는 시간 뺏기"], ["2:37:50", "수업 중 이름 부르기, 포켓몬 카드"], ["2:43:40", "연필 다툼과 솔로몬의 판결"], ["3:00:00", "교실의 주도권"], ["3:16:30", "학부모 요구에 답하는 법, 질문 읽기"], ["3:21:00", "학폭과 알림장"], ["3:33:30", "모자 쓰는 아이"], ["3:38:30", "위생 지도"], ["3:41:40", "용기 있게 인정하기"], ["3:49:45", "이종실록 첫 공개"], ["3:55:10", "귀빈각 첫 공개"], ["4:05:30", "질의 실록 둘러보기"], ["4:15:30", "톡방 이야기와 소감"], ["4:50:00", "마무리 인사"]],quotes:[["1:28:37", "점수가 아니라 애들을 봐라"], ["1:43:06", "AI는 배우는 것이 아니라 내가 상상한 만큼 쓰는 것이다"], ["3:25:51", "처음부터 어떻게 잘하겠어, 실수하면서 넓히는 거지"], ["3:44:20", "틀린 걸 부끄러워하지 않아"]],fun:[["15:03", "채찍질 끝에 뽑은 그림이 갑자기 호러물로"], ["18:23", "산타 카리나를 모르는 대왕님, 아이돌은 신화에서 멈춤"], ["1:46:00", "카리나를 또 채리나라고 부른 대왕님"], ["2:29:00", "\"조퇴써\"를 모르는 대왕님, 채팅창 웃음바다"], ["3:17:20", "\"와, 내 이름 불렸다!\" 질문 읽어 줄 때마다 터진 환호"]],chat:[]}
 ];
 const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:''};
@@ -447,7 +454,7 @@ const toSec=t=>String(t).split(':').reduce((a,b)=>a*60+(+b||0),0);
 let ytPlayer=null,ytReady=null,curEp=0;
 function ytApi(){if(ytReady)return ytReady;ytReady=new Promise(res=>{window.onYouTubeIframeAPIReady=res;const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)});return ytReady}
 async function showEp(i){curEp=i;const e=EPISODES[i],id=ytId(e.yt),[y,m,d]=e.date.split('-');
- $('eps').innerHTML=EPISODES.length>1?EPISODES.map((x,j)=>{const[,mm,dd]=x.date.split('-');return `<button type="button" data-i="${j}" class="${j===i?'on':''}">${+mm}월 ${+dd}일</button>`}).join(''):'';
+ $('eps').innerHTML=EPISODES.length>1?EPISODES.map((x,j)=>{const[,mm,dd]=x.date.split('-'),no=EPISODES.length-j,ready=!!ytId(x.yt);return `<button type="button" data-i="${j}" class="${j===i?'on':''}"><span class="no">${+mm}월 ${+dd}일 라방</span><span class="tt">${esc(x.title)}</span><span class="mt">${ready?`▶ 다시 듣기 · 차례 ${x.chapters.length}`:'곧 걸립니다'}</span></button>`}).join(''):'';
  revAll=false;renderRev();if(!$('rev-nick').value)$('rev-nick').value=LS.get('biwon-nick','');$('ep-label').textContent=`${+m}월 ${+d}일 라방`;$('ep-title').textContent=e.title;$('ep-date').textContent=`${y}년 ${+m}월 ${+d}일 라방`;
  if(ytPlayer){try{ytPlayer.destroy()}catch(_){}ytPlayer=null}
  $('bar').hidden=!id;
@@ -485,7 +492,7 @@ $('rev-form').addEventListener('submit',async ev=>{ev.preventDefault();const e=E
 $('pl').addEventListener('click',podToggle);$('screen').addEventListener('click',podToggle);
 $('sk').addEventListener('input',()=>{podDrag=true;$('tm').textContent=fmt(+$('sk').value)});
 $('sk').addEventListener('change',()=>{podDrag=false;chatShown=-2;if(ytPlayer&&ytPlayer.seekTo){ytPlayer.seekTo(+$('sk').value,true);ytPlayer.playVideo()}});
-$('eps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showEp(+b.dataset.i)});
+$('eps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){showEp(+b.dataset.i);$('screen').scrollIntoView({behavior:'smooth',block:'center'})}});
 $('ep-body').addEventListener('click',e=>{if(e.target.id==='chap-more'){$('ep-body').querySelectorAll('.chap .more').forEach(x=>x.hidden=false);e.target.remove();return}const b=e.target.closest('button[data-t]');if(!b||!ytPlayer||!ytPlayer.seekTo)return;ytPlayer.seekTo(+b.dataset.t,true);ytPlayer.playVideo();chatShown=-2;$('screen').scrollIntoView({behavior:'smooth',block:'center'})});
 
 /* ---------- 교지 그림 ---------- */
@@ -538,7 +545,7 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 /* ---------- 시작 ---------- */
 let booted=false;
 function boot(){if(booted)return;booted=true;
- showEp(0);
+ showEp(Math.max(0,EPISODES.findIndex(x=>ytId(x.yt))));
  const nk=LS.get('biwon-nick','');if(nk){$('nick').value=nk;$('hello').innerHTML=`<b>어서 오시오, ${esc(nk)} 선생.</b> 다시 귀빈각을 찾아 주셨구려. 라방 끝에 받은 품계 암호를 넣으면 한 단계 더 오릅니다.`}
  rebuild();load();setInterval(()=>{if(!document.hidden)load()},60000)}
 if(document.body.classList.contains('in'))boot();
