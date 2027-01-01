@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="병오년 소회록 · 이종실록">
-<meta property="og:description" content="열쇠를 가진 이만 펼쳐 보는 책입니다.">
+<meta property="og:description" content="26년 단단 톡방을 닫으며 선생님들이 남긴 소회를 모은 책입니다.">
 <meta property="og:image" content="https://kingleejong.github.io/og.png">
 <meta name="theme-color" content="#1c1a17">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,28 +48,15 @@ article p+p{margin-top:1.4em;padding-top:1.2em;border-top:1px dashed var(--line)
 article .pic{font-size:16px;color:var(--soft);margin-top:12px;border:0;padding:0}
 .end{text-align:center;padding:40px 0 90px;font-family:"Song Myung",serif;font-size:24px}
 .end small{display:block;font-family:"Gowun Batang",serif;font-size:17px;color:var(--soft);margin-top:8px}
-#door{min-height:100svh;display:grid;place-items:center;background:#1c1a17;color:var(--bandink);padding:24px;text-align:center}
-#door form{max-width:400px;width:100%}
-#door h1{font-size:clamp(42px,12vw,60px)}
-#door p{color:#c9b88f}
-#door input{width:100%;padding:13px;text-align:center;font-size:20px;border:0;border-radius:6px;background:#f8f2e4;color:#1c1a17}
-#door button{width:100%;margin-top:10px;padding:12px;border:0;border-radius:6px;background:var(--seal);color:#fff4e6;font-family:"Song Myung",serif;font-size:20px}
-#door button:disabled{opacity:.6}
-#door a{color:#c9b88f;font-size:15px}
-#msg{min-height:1.7em}
-body.in #door,body:not(.in) #book{display:none}
+#wait{min-height:100svh;display:grid;place-items:center;margin:0;padding:24px;text-align:center;font-size:20px}
+.note{margin-top:14px!important;font-size:16px!important}
+.note a{color:var(--seal)}
+body.in #wait,body:not(.in) #book{display:none}
 @media(max-width:520px){:root{--fs:20px}.top a span:last-child{display:none}}
 </style>
 </head>
 <body>
-<div id="door"><form id="f">
-  <h1>소회록</h1>
-  <p>열쇠를 가진 이만 펼쳐 보는 책입니다.</p>
-  <input id="k" inputmode="numeric" autocomplete="off" aria-label="열쇠 숫자" placeholder="열쇠 숫자 열두 자리">
-  <button id="go">책 펼치기</button>
-  <p id="msg" role="status"></p>
-  <a href="../">이종실록으로 돌아가기</a>
-</form></div>
+<p id="wait" role="status">책을 펼치는 중입니다…</p>
 
 <div id="book">
 <div class="top"><div class="wrap">
@@ -81,7 +68,8 @@ body.in #door,body:not(.in) #book{display:none}
   <div class="head">
     <h1>병오년 소회록</h1>
     <div class="han">丙午年 所懷錄</div>
-    <p>병오년(26년) 12월 30일과 31일, 단단 톡방을 닫으며 선생님들이 남긴 소회를 한 자도 고치지 않고 옮겨 적었습니다.</p>
+    <p>병오년(26년) 12월 31일, 단단 톡방을 닫으며 선생님들이 남긴 소회를 그대로 옮겨 적었습니다.</p>
+    <p class="note" id="note"></p>
     <button type="button" id="resume" hidden></button>
   </div>
   <div id="list"></div>
@@ -91,7 +79,7 @@ body.in #door,body:not(.in) #book{display:none}
 <script>
 (()=>{
 const $=i=>document.getElementById(i), LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const KEY='sogam-key',POS='sogam-pos2',FS='sogam-fs';
+const KEY='sogam-key',POS='sogam-pos3',FS='sogam-fs';
 async function open(pw){
   const r=await fetch('sogam.bin');if(!r.ok)throw Error('net');
   const b=new Uint8Array(await r.arrayBuffer()),s=crypto.subtle;
@@ -101,19 +89,22 @@ async function open(pw){
   return JSON.parse(new TextDecoder().decode(d));
 }
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-function show(D){
+function show(D,all){
+  const n=$('note');
+  if(all){n.textContent='이름까지 보이는 대왕님 전용 화면입니다. ';const v=el('a','','방문자에게 보이는 화면 보기');v.href='?v=open';n.append(v)}
+  else n.textContent='남긴 분의 이름은 적지 않았고, 누구인지 드러날 만한 대목은 ○○로 가렸습니다.';
   const L=$('list'),F=document.createDocumentFragment(),A=[];let sec='';
-  const pre=D.filter(c=>c.d===30).length,name=i=>i<pre?'30일 제'+(i+1)+'편':'제'+(i-pre+1)+'편';
+  const name=i=>'제'+(i+1)+'편';
   D.forEach((c,i)=>{
-    const s='12월 '+(c.d||31)+'일 · '+c.r+'번방';if(s!==sec){sec=s;F.append(el('h2','room',s))}
-    const a=el('article'),h=el('header'),[H,M]=c.t.split(':').map(Number);
-    h.append(el('span','no',name(i)),el('span','who',c.n),el('time','',(H<12?'오전 ':'오후 ')+(H%12||12)+':'+String(M).padStart(2,'0')));
+    const s='12월 31일 · '+c.r+'번방';if(s!==sec){sec=s;F.append(el('h2','room',s))}
+    const a=el('article'),h=el('header'),[H,M]=(c.t||'').split(':').map(Number);
+    h.append(el('span','no',name(i)));if(c.n)h.append(el('span','who',c.n),el('time','',(H<12?'오전 ':'오후 ')+(H%12||12)+':'+String(M).padStart(2,'0')));
     a.append(h);c.x.forEach(t=>a.append(el('p','',t)));
     if(c.p)a.append(el('p','pic','(톡방에 사진 '+c.p+'장을 함께 올리셨습니다)'));
     F.append(a);A.push(a);
   });
   L.append(F);document.body.classList.add('in');
-  const N=A.length,old=LS.get('sogam-pos'),saved=Math.min(LS.get(POS)!==null?+LS.get(POS)||0:+old?+old+pre:0,N-1);let cur=0,wait=saved>0,tick=0;
+  const N=A.length,mid=LS.get('sogam-pos2'),old=mid!==null?mid-53:LS.get('sogam-pos'),saved=Math.max(0,Math.min(+(LS.get(POS)??old)||0,N-1));let cur=0,wait=saved>0,tick=0;
   const jump=i=>A[i].scrollIntoView({block:'start'});
   if(saved>0){const b=$('resume');b.hidden=false;b.textContent='읽던 '+name(saved)+'부터 이어 읽기';
     b.onclick=()=>{wait=false;jump(saved);b.hidden=true}}
@@ -129,18 +120,15 @@ function show(D){
   $('sm').onclick=()=>step(-2);$('lg').onclick=()=>step(2);
   calc();
 }
-async function tryOpen(pw,typed){
-  pw=pw.replace(/\D/g,'');if(!pw){$('msg').textContent='열쇠 숫자를 적어 주세요.';return}
-  $('go').disabled=true;$('msg').textContent='책을 펼치는 중입니다…';
-  try{const D=await open(pw);LS.set(KEY,pw);show(D)}
-  catch(e){$('msg').textContent=e.message==='key'?'열쇠가 맞지 않습니다. 숫자를 다시 살펴 주세요.':'책을 가져오지 못했습니다. 잠시 뒤 다시 눌러 주세요.'}
-  $('go').disabled=false;
+async function start(pw){
+  if(pw)try{const D=await open(pw);LS.set(KEY,pw);return show(D,true)}catch(e){}
+  try{const r=await fetch('open.json');if(!r.ok)throw 0;show(await r.json())}
+  catch(e){$('wait').textContent='책을 가져오지 못했습니다. 잠시 뒤 다시 열어 주세요.'}
 }
-$('f').onsubmit=e=>{e.preventDefault();tryOpen($('k').value)};
 history.scrollRestoration='manual';
 const h=location.hash.replace(/\D/g,'');
 if(h)history.replaceState(null,'',location.pathname);
-const k=h||LS.get(KEY);if(k){$('k').value=k;tryOpen(k)}
+start(/[?&]v=open/.test(location.search)?'':h||LS.get(KEY));
 })();
 </script>
 </body>
