@@ -513,19 +513,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 
 <section class="counsel band" id="counsel"><div class="wrap">
-  <div class="sechead"><h2>비밀 서찰</h2><p style="word-break:keep-all">교실에서 혼자 끙끙 앓는 일, 이름 없이 털어놓으세요.</p></div>
+  <div class="sechead"><h2>비밀 서찰</h2><p style="word-break:keep-all">이런 게 있으면 좋겠다는 제안, 응원 한마디, 지금 대왕께 하고 싶은 말. 가볍게 한 장 띄워 주세요.</p></div>
   <div class="counsel-grid">
     <div class="counsel-promise">
       <h3>이렇게 받습니다</h3>
       <ul>
         <li>이름도, 프로필도 묻지 않습니다.</li>
-        <li>보내 주신 고민은 <b>대왕만 읽습니다.</b> 이 사이트 어디에도 올라가지 않습니다.</li>
+        <li>보내 주신 서찰은 <b>대왕만 읽습니다.</b> 이 사이트 어디에도 올라가지 않습니다.</li>
         <li>답장은 적어 주신 이메일로 서찰처럼 띄웁니다. 이름이 드러나지 않는 주소여도 괜찮습니다.</li>
       </ul>
     </div>
     <form id="cs-form" class="counsel-form">
-      <label for="cs-msg">고민</label>
-      <textarea id="cs-msg" rows="7" maxlength="3000" placeholder="학년, 상황, 지금 가장 힘든 점을 편하게 적어 주세요." required></textarea>
+      <label for="cs-msg">서찰</label>
+      <textarea id="cs-msg" rows="7" maxlength="3000" placeholder="이런 연수나 놀이가 있으면 좋겠어요, 이런 자리를 만들어 주세요, 그냥 고맙다는 말까지. 무엇이든 좋습니다." required></textarea>
       <label for="cs-mail">답장 받을 이메일</label>
       <input id="cs-mail" type="email" maxlength="100" placeholder="답장 받을 주소 (실명 주소가 아니어도 됩니다)" autocomplete="email" required>
       <button class="btn" type="submit">서찰 보내기</button>
@@ -3205,7 +3205,7 @@ renderS();
  if(!CS.form){b.disabled=true;note.textContent='서찰함을 준비하고 있습니다. 곧 열립니다.'}
  f.addEventListener('submit',async e=>{e.preventDefault();if(!CS.form)return;
   const m=document.getElementById('cs-msg').value.trim(),em=document.getElementById('cs-mail').value.trim();
-  if(!m){note.textContent='고민을 적어 주세요.';return}
+  if(!m){note.textContent='서찰 내용을 적어 주세요.';return}
   if(!em){note.textContent='답장 받을 이메일을 적어 주세요.';return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){note.textContent='이메일 주소를 다시 확인해 주세요.';return}
   b.disabled=true;note.textContent='보내는 중…';
