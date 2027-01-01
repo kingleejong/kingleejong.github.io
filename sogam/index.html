@@ -36,7 +36,7 @@ button{cursor:pointer}
 .head p{margin:0 auto;max-width:31em;color:var(--soft);font-size:18px}
 #resume{display:block;margin:24px auto 0;background:var(--seal);color:#fff4e6;border:0;border-radius:6px;padding:12px 24px;font-family:"Song Myung",serif;font-size:20px}
 #resume[hidden]{display:none}
-.room{display:flex;align-items:center;gap:16px;margin:44px 0 20px;font-size:28px}
+.room{display:flex;align-items:center;gap:16px;margin:44px 0 20px;font-size:clamp(22px,5vw,28px)}
 .room::before,.room::after{content:"";flex:1;height:3px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
 article{background:var(--paper);border:1px solid var(--line);padding:20px clamp(18px,4vw,34px) 24px;margin:0 0 18px}
 article header{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
@@ -81,7 +81,7 @@ body.in #door,body:not(.in) #book{display:none}
   <div class="head">
     <h1>병오년 소회록</h1>
     <div class="han">丙午年 所懷錄</div>
-    <p>병오년(26년) 12월 마지막 날, 단단 톡방을 닫으며 선생님들이 남긴 소회를 한 자도 고치지 않고 옮겨 적었습니다.</p>
+    <p>병오년(26년) 12월 30일과 31일, 단단 톡방을 닫으며 선생님들이 남긴 소회를 한 자도 고치지 않고 옮겨 적었습니다.</p>
     <button type="button" id="resume" hidden></button>
   </div>
   <div id="list"></div>
@@ -91,7 +91,7 @@ body.in #door,body:not(.in) #book{display:none}
 <script>
 (()=>{
 const $=i=>document.getElementById(i), LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const KEY='sogam-key',POS='sogam-pos',FS='sogam-fs';
+const KEY='sogam-key',POS='sogam-pos2',FS='sogam-fs';
 async function open(pw){
   const r=await fetch('sogam.bin');if(!r.ok)throw Error('net');
   const b=new Uint8Array(await r.arrayBuffer()),s=crypto.subtle;
@@ -102,19 +102,20 @@ async function open(pw){
 }
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 function show(D){
-  const L=$('list'),F=document.createDocumentFragment(),A=[];let room=0;
+  const L=$('list'),F=document.createDocumentFragment(),A=[];let sec='';
+  const pre=D.filter(c=>c.d===30).length,name=i=>i<pre?'30일 제'+(i+1)+'편':'제'+(i-pre+1)+'편';
   D.forEach((c,i)=>{
-    if(c.r!==room){room=c.r;F.append(el('h2','room',room+'번방'))}
+    const s='12월 '+(c.d||31)+'일 · '+c.r+'번방';if(s!==sec){sec=s;F.append(el('h2','room',s))}
     const a=el('article'),h=el('header'),[H,M]=c.t.split(':').map(Number);
-    h.append(el('span','no','제'+(i+1)+'편'),el('span','who',c.n),el('time','',(H<12?'오전 ':'오후 ')+(H%12||12)+':'+String(M).padStart(2,'0')));
+    h.append(el('span','no',name(i)),el('span','who',c.n),el('time','',(H<12?'오전 ':'오후 ')+(H%12||12)+':'+String(M).padStart(2,'0')));
     a.append(h);c.x.forEach(t=>a.append(el('p','',t)));
     if(c.p)a.append(el('p','pic','(톡방에 사진 '+c.p+'장을 함께 올리셨습니다)'));
     F.append(a);A.push(a);
   });
   L.append(F);document.body.classList.add('in');
-  const N=A.length,saved=Math.min(+LS.get(POS)||0,N-1);let cur=0,wait=saved>0,tick=0;
+  const N=A.length,old=LS.get('sogam-pos'),saved=Math.min(LS.get(POS)!==null?+LS.get(POS)||0:+old?+old+pre:0,N-1);let cur=0,wait=saved>0,tick=0;
   const jump=i=>A[i].scrollIntoView({block:'start'});
-  if(saved>0){const b=$('resume');b.hidden=false;b.textContent='읽던 제'+(saved+1)+'편부터 이어 읽기';
+  if(saved>0){const b=$('resume');b.hidden=false;b.textContent='읽던 '+name(saved)+'부터 이어 읽기';
     b.onclick=()=>{wait=false;jump(saved);b.hidden=true}}
   const calc=()=>{tick=0;let lo=0,hi=N-1;
     while(lo<hi){const m=(lo+hi+1)>>1;A[m].getBoundingClientRect().top<=120?lo=m:hi=m-1}
