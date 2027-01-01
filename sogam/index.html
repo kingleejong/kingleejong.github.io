@@ -36,6 +36,7 @@ button{cursor:pointer}
 .head p{margin:0 auto;max-width:31em;color:var(--soft);font-size:18px}
 #resume{display:block;margin:24px auto 0;background:var(--seal);color:#fff4e6;border:0;border-radius:6px;padding:12px 24px;font-family:"Song Myung",serif;font-size:20px}
 #resume[hidden]{display:none}
+article .rm{color:var(--soft);font-size:15px}
 .room{display:flex;align-items:center;gap:16px;margin:44px 0 20px;font-size:clamp(22px,5vw,28px)}
 .room::before,.room::after{content:"";flex:1;height:3px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
 article{background:var(--paper);border:1px solid var(--line);padding:20px clamp(18px,4vw,34px) 24px;margin:0 0 18px}
@@ -79,7 +80,7 @@ body.in #wait,body:not(.in) #book{display:none}
 <script>
 (()=>{
 const $=i=>document.getElementById(i), LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const KEY='sogam-key',POS='sogam-pos3',FS='sogam-fs';
+const KEY='sogam-key',POS='sogam-pos4',FS='sogam-fs';
 async function open(pw){
   const r=await fetch('sogam.bin');if(!r.ok)throw Error('net');
   const b=new Uint8Array(await r.arrayBuffer()),s=crypto.subtle;
@@ -93,18 +94,22 @@ function show(D,all){
   const n=$('note');
   if(all){n.textContent='이름까지 보이는 대왕님 전용 화면입니다. ';const v=el('a','','방문자에게 보이는 화면 보기');v.href='?v=open';n.append(v)}
   else n.textContent='남긴 분의 이름은 적지 않았고, 누구인지 드러날 만한 대목은 ○○로 가렸습니다.';
-  const L=$('list'),F=document.createDocumentFragment(),A=[];let sec='';
+  // 자료는 1번방 전부 → 2번방 전부 순서. 화면에서는 번갈아 놓는다.
+  const one=D.filter(c=>c.r===1),two=D.filter(c=>c.r===2);D=[];
+  for(let i=0;i<Math.max(one.length,two.length);i++){if(one[i])D.push(one[i]);if(two[i])D.push(two[i])}
+  const L=$('list'),F=document.createDocumentFragment(),A=[];
   const name=i=>'제'+(i+1)+'편';
+  F.append(el('h2','room','12월 31일'));
   D.forEach((c,i)=>{
-    const s='12월 31일 · '+c.r+'번방';if(s!==sec){sec=s;F.append(el('h2','room',s))}
     const a=el('article'),h=el('header'),[H,M]=(c.t||'').split(':').map(Number);
-    h.append(el('span','no',name(i)));if(c.n)h.append(el('span','who',c.n),el('time','',(H<12?'오전 ':'오후 ')+(H%12||12)+':'+String(M).padStart(2,'0')));
+    h.append(el('span','no',name(i)));if(c.n)h.append(el('span','who',c.n));h.append(el('span','rm',c.r+'번방'));
+    if(c.t)h.append(el('time','',(H<12?'오전 ':'오후 ')+(H%12||12)+':'+String(M).padStart(2,'0')));
     a.append(h);c.x.forEach(t=>a.append(el('p','',t)));
     if(c.p)a.append(el('p','pic','(톡방에 사진 '+c.p+'장을 함께 올리셨습니다)'));
     F.append(a);A.push(a);
   });
   L.append(F);document.body.classList.add('in');
-  const N=A.length,mid=LS.get('sogam-pos2'),old=mid!==null?mid-53:LS.get('sogam-pos'),saved=Math.max(0,Math.min(+(LS.get(POS)??old)||0,N-1));let cur=0,wait=saved>0,tick=0;
+  const N=A.length,saved=Math.max(0,Math.min(+LS.get(POS)||0,N-1));let cur=0,wait=saved>0,tick=0;
   const jump=i=>A[i].scrollIntoView({block:'start'});
   if(saved>0){const b=$('resume');b.hidden=false;b.textContent='읽던 '+name(saved)+'부터 이어 읽기';
     b.onclick=()=>{wait=false;jump(saved);b.hidden=true}}
